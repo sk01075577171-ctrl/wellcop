@@ -182,9 +182,8 @@
         showToast('🎉 <b>웰캅LAB</b>을 설치했습니다. 홈 화면에서 열어 보세요.');
         closeModal();
       } else {
-        renderGuide();
-        if (modal) modal.classList.add('show');
-        showToast('설치를 취소했습니다. 나중에 <b>⋮ → 홈 화면에 추가</b>로 언제든 설치할 수 있습니다.', { ms: 7000 });
+        // 설치 창을 닫았을 때는 안내 모달을 겹쳐 띄우지 않고, 짧은 안내만 남깁니다.
+        showToast('설치를 취소했습니다. 브라우저 메뉴의 <b>앱 설치 · 홈 화면에 추가</b>로 언제든 설치할 수 있습니다.', { ms: 7000 });
       }
     }).catch(function () {});
     return true;
