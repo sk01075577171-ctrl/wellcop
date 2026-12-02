@@ -890,7 +890,7 @@
         '</tr>';
     }).join('');
 
-    var autoProvide = state.items.filter(function (it) { return it.name; })
+    var autoProvide = state.items.filter(function (it) { return it.name && !it.oneTime; })
       .map(function (it) { return it.name + (it.spec ? '(' + it.spec.split('/')[0].trim() + ')' : ''); }).join(', ');
     var provide = f.provide || autoProvide;
     var note = f.note || '작업 일정은 3일 전에 통보하며, 소독 후 소독증명서를 제출합니다.';
@@ -949,10 +949,10 @@
       '</div>' +
 
       '<table class="qp-supplier">' +
-      '<colgroup><col style="width:9mm"/><col style="width:24mm"/><col/><col style="width:16mm"/><col style="width:30mm"/><col style="width:15mm"/><col style="width:22mm"/></colgroup>' +
+      '<colgroup><col style="width:8mm"/><col style="width:26mm"/><col/><col style="width:14mm"/><col style="width:34mm"/><col style="width:19mm"/><col style="width:34mm"/></colgroup>' +
       '<tr><td class="vert" rowspan="4">공급자</td>' +
       '<th>사업자등록번호</th><td>' + C.biz + '</td><th>상 호</th><td>' + C.name + '</td><th>대표이사</th>' +
-      '<td class="seal">(인)<img src="' + C.seal + '" alt="법인 직인" /></td></tr>' +
+      '<td class="seal"><span class="seal-name">' + C.ceo + '</span><span class="seal-mark">(인)</span><img src="' + C.seal + '" alt="법인 직인" /></td></tr>' +
       '<tr><th>본점소재지</th><td colspan="5">' + C.addr + '</td></tr>' +
       '<tr><th>전화번호</th><td colspan="2">' + C.tel + ' &nbsp; H. ' + C.hp + ' &nbsp; FAX. ' + C.fax + '</td>' +
       '<th>E-MAIL</th><td colspan="2">' + C.mail + '</td></tr>' +
