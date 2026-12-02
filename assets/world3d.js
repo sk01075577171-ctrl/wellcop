@@ -1,6 +1,6 @@
 /* ============================================================================
    WELLCOP LAB · world3d.js  (three.js r160 · 로컬 번들 · 외부 CDN 없음)
-   - 4×3 그리드 12개 존 + 브리지, 12월 크리스마스 장식(트리·선물·리스·가랜드·눈·산타모자)
+   - 4×3 그리드 12개 존 + 입찰 참여 관리실(13번째 존) + 브리지, 12월 크리스마스 장식(트리·선물·리스·가랜드·눈·산타모자)
    - 드래그 회전 · 휠/핀치 줌 · 카메라 프리셋 · 조명 무드 · 자동 회전 · 전체화면
    - WASD/모바일 조이스틱 산책, 모니터·게시판 클릭 → HUD 패널
    - 양산 날씨(Open-Meteo → wttr.in 폴백)에 따라 하늘·비/눈 변경
@@ -197,7 +197,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
     { id: 'bid', col: 2, row: 2, floor: 0x2c2519, accent: 0xd9b26a },
     { id: 'quote', col: 3, row: 1, floor: 0x262b22, accent: 0xd9b26a },
     { id: 'legal', col: 3, row: 0, floor: 0x2a2418, accent: 0xe8c67a },
-    { id: 'gongsa', col: 3, row: 2, floor: 0x1b2a33, accent: 0x7fb6d9 }
+    { id: 'gongsa', col: 3, row: 2, floor: 0x1b2a33, accent: 0x7fb6d9 },
+    { id: 'bidroom', col: 4, row: 1, floor: 0x241d24, accent: 0xe0645a }
   ];
 
   const zones = {};
@@ -335,7 +336,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
           (c - (cols - 1) / 2) * (w + gap), 1.95 + r * (h + gap), baseZ);
         g.add(frame);
         const screenMat = new THREE.MeshStandardMaterial({
-          map: screenTexture(r === 0 && c === 0 ? [title || 'WELLCOP LAB', '실시간 관제 · 12개 존'] : ['LIVE', 'CAM ' + (r * cols + c + 1) + ' · 정상'],
+          map: screenTexture(r === 0 && c === 0 ? [title || 'WELLCOP LAB', '실시간 관제 · 13개 존'] : ['LIVE', 'CAM ' + (r * cols + c + 1) + ' · 정상'],
             '#7ee0b8'), emissive: new THREE.Color(0x2f9e7e), emissiveIntensity: 0.55, roughness: 0.6
         });
         const screen = box(w, h, 0.03, screenMat, (c - (cols - 1) / 2) * (w + gap), 1.95 + r * (h + gap), baseZ + 0.06);
@@ -1105,6 +1106,117 @@ const U = window.WELLCOP && window.WELLCOP.util;
       garland(g, 6.4, 3.45, -5.7);
       addInteractive(g, def, 0, 1.9, -3.7, '웰캅 공사일정 · 현장');
     }
+
+    /* ---------------------------------------------------------------- 🎯 입찰 참여 관리실 */
+    if (def.id === 'bidroom') {
+      backdrop(g, def, 6.8, 2.8);
+
+      /* 대형 입찰 상황판 */
+      const bidTex = canvasTex(900, 560, (ctx, w, h) => {
+        const grd = ctx.createLinearGradient(0, 0, w, h);
+        grd.addColorStop(0, '#101c26');
+        grd.addColorStop(1, '#0a131a');
+        ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#e0645a'; ctx.lineWidth = 5; ctx.strokeRect(14, 14, w - 28, h - 28);
+        ctx.fillStyle = '#f6efe1'; ctx.font = '700 36px system-ui, sans-serif';
+        ctx.fillText('입찰 참여 상황판', 40, 66);
+        ctx.fillStyle = 'rgba(224,100,90,.95)'; ctx.fillRect(40, 82, 300, 4);
+        ctx.fillStyle = 'rgba(246,239,225,.55)'; ctx.font = '19px system-ui, sans-serif';
+        ctx.fillText('투찰 · 개찰 · 시공 단계  |  금액 없이 상태만', 40, 112);
+        const rows = [
+          ['장마 행복문화복합센터', '투찰완료', '#7ee0b8'],
+          ['사천 공공산후조리원', '개찰대기', '#e8c67a'],
+          ['한국나노마이스터고', '개찰대기', '#e8c67a'],
+          ['전기공사공제조합 신사옥', '개찰대기', '#e8c67a'],
+          ['진주 노후정수장', '시공중', '#8fb7ff'],
+          ['양산 숲애서 방역소독', '제출완료', '#a9c0ff']
+        ];
+        ctx.font = '18px system-ui, sans-serif';
+        ctx.fillStyle = 'rgba(246,239,225,.42)';
+        ctx.fillText('공고', 48, 152);
+        ctx.fillText('단계', w - 210, 152);
+        rows.forEach((r, i) => {
+          const y = 200 + i * 56;
+          ctx.fillStyle = 'rgba(246,239,225,.9)'; ctx.font = '23px system-ui, sans-serif';
+          ctx.fillText(r[0], 48, y);
+          ctx.font = '700 19px system-ui, sans-serif';
+          const tw = ctx.measureText(r[1]).width;
+          ctx.fillStyle = r[2];
+          ctx.fillRect(w - 70 - tw - 30, y - 25, tw + 44, 34);
+          ctx.fillStyle = '#0b1a15';
+          ctx.fillText(r[1], w - 70 - tw - 8, y);
+          ctx.strokeStyle = 'rgba(224,100,90,.18)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(44, y + 16); ctx.lineTo(w - 44, y + 16); ctx.stroke();
+        });
+        /* 도장 워터마크 */
+        ctx.globalAlpha = 0.1; ctx.strokeStyle = '#e0645a'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(w - 128, h - 78, 54, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+      const bigBoard = box(5.5, 3.42, 0.1, new THREE.MeshStandardMaterial({
+        map: bidTex, emissive: new THREE.Color(0x3a1416), emissiveIntensity: 0.42, roughness: 0.72
+      }), 0, 2.16, -5.58);
+      bigBoard.userData.interactive = true; bigBoard.userData.hud = true;
+      g.add(bigBoard);
+
+      /* 투찰 모니터 데스크 */
+      g.add(box(4.4, 0.16, 1.45, mat('bidDeskTop', 0x33262a), 0, 1.0, 1.15));
+      [[-2.0, 0.62], [2.0, 0.62], [-2.0, 1.7], [2.0, 1.7]].forEach(([x, z]) => {
+        g.add(box(0.1, 1.0, 0.1, mat('bidDeskLeg', 0x241b1e), x, 0.5, z));
+      });
+      desktop(-1.05, 1.72, 0.86, g, '미르입찰 · 공고', 0, 0.74);
+      desktop(0.95, 1.72, 0.86, g, '나라장터 · 투찰', 0, 0.74);
+      laptop(1.95, 1.1, 1.35, g, 0.4, 0.95);
+      /* 서류 트레이 — 공고문·산출내역서 */
+      for (let i = 0; i < 3; i++) {
+        g.add(box(0.86, 0.07, 0.62, mat('bidTray' + i, [0xe9e2d3, 0xf6f2e8, 0xdfe7ef][i]), -1.75, 1.11 + i * 0.08, 1.45));
+      }
+      /* 투찰 도장 */
+      const stamp = new THREE.Group();
+      stamp.add(cyl(0.05, 0.05, 0.3, 10, mat('stampBody', 0x8a3a34, { roughness: 0.5 }), 0, 0.15, 0));
+      stamp.add(box(0.26, 0.1, 0.26, mat('stampHead', 0xa8453c, { roughness: 0.55 }), 0, 0.33, 0));
+      stamp.position.set(1.62, 1.09, 1.08);
+      g.add(stamp);
+
+      /* 미르입찰 안내판 (입간판) */
+      const guideTex = canvasTex(420, 300, (ctx, w, h) => {
+        ctx.fillStyle = '#0c1720'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#e0645a'; ctx.lineWidth = 4; ctx.strokeRect(10, 10, w - 20, h - 20);
+        ctx.fillStyle = '#f6efe1'; ctx.font = '700 34px system-ui, sans-serif';
+        ctx.fillText('미르입찰', 32, 62);
+        ctx.fillStyle = 'rgba(246,239,225,.62)'; ctx.font = '20px system-ui, sans-serif';
+        ctx.fillText('공고 검색 · 개찰 결과', 32, 98);
+        ctx.fillStyle = '#e0645a'; ctx.fillRect(32, 116, 200, 3);
+        ctx.fillStyle = 'rgba(246,239,225,.8)'; ctx.font = '19px system-ui, sans-serif';
+        ['공고문·과업지시서 확인', '마감·개찰일 입력', '투찰 전 확인 5단계', '결과 → 상태 변경'].forEach((t, i) => {
+          ctx.fillStyle = '#e8c67a'; ctx.fillText('·', 32, 158 + i * 36);
+          ctx.fillStyle = 'rgba(246,239,225,.85)'; ctx.fillText(t, 50, 158 + i * 36);
+        });
+      });
+      const guide = box(1.9, 1.45, 0.06, new THREE.MeshStandardMaterial({ map: guideTex, emissive: new THREE.Color(0x2a1214), emissiveIntensity: 0.3, roughness: 0.8 }), 4.55, 1.5, -2.4);
+      guide.rotation.y = -0.42;
+      guide.userData.interactive = true; guide.userData.hud = true;
+      g.add(guide);
+      g.add(box(0.07, 1.5, 0.07, mat('guidePole', 0x2a2a2a), 4.55, 0.75, -2.4));
+
+      /* 투찰함 — 붉은 우체통 */
+      const boxG = new THREE.Group();
+      boxG.add(box(0.72, 1.05, 0.5, mat('bidPostBox', 0xa8232f, { roughness: 0.6 }), 0, 0.62, 0));
+      boxG.add(box(0.42, 0.05, 0.02, mat('bidPostSlot', 0x2a0b0d), 0, 0.95, 0.26));
+      boxG.add(box(0.72, 0.12, 0.5, mat('bidPostCap', 0x8f1c26), 0, 1.18, 0));
+      boxG.position.set(-4.5, 0, 2.6);
+      boxG.rotation.y = 0.35;
+      g.add(boxG);
+      const boxTag = spriteLabel('투찰함', { height: 0.34, y: 1.72, bg: 'rgba(4,32,26,.8)', color: '#ffd3d6', size: 38 });
+      boxTag.position.set(-4.5, 1.72, 2.6);
+      g.add(boxTag);
+
+      chair(0, 2.3, g, Math.PI);
+      plant(-4.8, 3.9, g, 0.9);
+      tree(4.8, 3.9, 0.6, g);
+      garland(g, 6.6, 3.5, -5.7);
+      addInteractive(g, def, 0, 1.8, -3.6, '입찰 참여 사업 관리 · D-Day');
+    }
   }
 
   /* 클릭용 투명 판 (존 전체 클릭) */
@@ -1142,7 +1254,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     return g;
   }
 
-  /* 바닥 러그 · 포인트 조명 · 전면 명패 · 볼라드 — 12개 존 공통 */
+  /* 바닥 러그 · 포인트 조명 · 전면 명패 · 볼라드 — 13개 존 공통 */
   function dressZone(g, def) {
     const meta = D.zones.filter(z => z.id === def.id)[0] || { name: def.id, emoji: '•' };
     const rug = new THREE.Mesh(
@@ -1585,7 +1697,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     return base * Math.min(1.9, Math.pow(1.2 / Math.max(a, 0.5), 0.65));
   };
 
-  /* 전체 보기 거리 — 12개 존이 화면 안에 모두 들어오게, 좁은 화면은 더 멀리 */
+  /* 전체 보기 거리 — 13개 존이 화면 안에 모두 들어오게, 좁은 화면은 더 멀리 */
   const fitOverview = () => {
     const a = camera.aspect || 1;
     return 104 * Math.max(1, 1.05 / Math.max(a, 0.5));
@@ -1713,6 +1825,15 @@ const U = window.WELLCOP && window.WELLCOP.util;
         '<span aria-hidden="true">📅</span><span>웰캅 공사일정 표 열기</span><span class="out" aria-hidden="true">↗</span></a></div>';
       return html;
     }
+    if (zoneId === 'bidroom') {
+      const B = window.WELLCOP && window.WELLCOP.bid;
+      if (B) {
+        return '<p>' + escHtml(meta.desc) + '</p>' + B.hudHtml();
+      }
+      html += '<h5>입찰 참여 사업</h5><p>공고·마감·개찰 상태를 D-Day로 관리합니다. 투찰 금액은 다루지 않습니다.</p>';
+      html += '<div class="hud-links"><a href="#bidroom" data-goto="bidroom"><span aria-hidden="true">🎯</span><span>입찰 참여 사업 관리 전체 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      return html;
+    }
     if (zoneId === 'aihub') {
       html += '<h5>자동화 파이프라인</h5><ul>' + D.automations.map(a => '<li>' + a.emoji + ' ' + escHtml(a.name) + ' — ' + a.status + ' · ' + escHtml(a.schedule.label) + '</li>').join('') + '</ul>';
       return html;
@@ -1722,6 +1843,10 @@ const U = window.WELLCOP && window.WELLCOP.util;
       const list = D.projects.filter(p => p.cat === cat);
       html += '<h5>이 방의 프로젝트</h5><ul>' + list.map(p => '<li>' + escHtml(p.title) + ' — ' + p.status + ' · ' + p.progress + '%</li>').join('') + '</ul>';
       html += '<h5>다음 할 일</h5><p>' + escHtml(list[0] ? list[0].next : '-') + '</p>';
+      if (zoneId === 'bid') {
+        html += '<div class="hud-links"><a href="#bidroom" data-goto="bidroom">' +
+          '<span aria-hidden="true">🎯</span><span>입찰 참여 사업 관리 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      }
     }
     return html;
   }

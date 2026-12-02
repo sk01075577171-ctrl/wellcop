@@ -565,6 +565,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 </style>
 <link rel="stylesheet" href="./assets/quote-room.css" />
 <link rel="stylesheet" href="./assets/renewal-room.css" />
+<link rel="stylesheet" href="./assets/bid-room.css" />
 </head>
 <body class="is-christmas">
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
@@ -584,6 +585,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <span class="chip" id="hdr-today">오늘 <b>0</b>건</span>
       <span class="chip" id="hdr-dday">마감 <b>D-0</b></span>
       <span class="chip" id="hdr-renewal">⚖️ 갱신 <b>–</b></span>
+      <span class="chip" id="hdr-bid">🎯 입찰 <b>–</b></span>
       <span class="chip" id="hdr-weather">☁️ 날씨 확인 중</span>
     </div>
     <div class="header-actions">
@@ -591,6 +593,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <button class="btn small" id="jump-world" type="button">🌐 3D 월드</button>
       <button class="btn small" id="jump-quote" type="button">📋 웰캅견적실</button>
       <button class="btn small" id="jump-renewal" type="button">⚖️ 법인 갱신</button>
+      <button class="btn small" id="jump-bid" type="button">🎯 입찰 관리</button>
       <button class="btn small" id="meeting-btn-top" type="button">📢 회의 소집</button>
       <button class="btn small ghost" id="print-btn" type="button">🖨️ 인쇄</button>
       <button class="btn small ghost" id="settings-btn" type="button" aria-haspopup="dialog">⚙️ AI 두뇌</button>
@@ -657,6 +660,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
             <button class="hotspot" type="button" data-target="guestbook" style="left:84%;top:56%">🌲 트리 · 일촌평</button>
             <button class="hotspot link" type="button" data-target="quote" style="left:29%;top:82%">📋 웰캅견적실 · 견적서</button>
             <button class="hotspot" type="button" data-target="renewal" style="left:7%;top:29%">⚖️ 법인 갱신 관리</button>
+            <button class="hotspot" type="button" data-target="bidroom" style="left:20%;top:48%">🎯 입찰 참여 사업</button>
             <a class="hotspot link" href="https://wellcop-gongsa-schedule.sk01075577171.chatgpt.site/" target="_blank" rel="noopener noreferrer" style="left:9%;top:64%" title="웰캅 공사일정 — 새 탭에서 열기">📅 공사일정 표</a>
           </div>
         </div>
@@ -739,7 +743,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <section class="section" id="world" aria-labelledby="world-title">
     <div class="section-head">
       <h2 class="section-title" id="world-title"><span class="num">04</span>3D 미니월드</h2>
-      <p class="section-desc">12개 존 · 부서별 테마 인테리어 · 미니봇 순찰 · WASD·조이스틱 산책</p>
+      <p class="section-desc">13개 존 · 부서별 테마 인테리어 · 미니봇 순찰 · WASD·조이스틱 산책</p>
       <div class="spacer"></div>
       <span class="chip" id="world-status">three.js r160 · 로컬 번들</span>
     </div>
@@ -1118,6 +1122,35 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
     <p class="rn-foot">체크·상태·메모는 이 브라우저에만 저장됩니다. 이 화면에는 견적·계약 금액, 계좌·연락처 같은 민감정보를 넣지 않습니다.</p>
   </section>
 
+  <!-- ============================================================ 🎯 입찰 참여 사업 관리 -->
+  <section class="section" id="bidroom" aria-labelledby="bidroom-title">
+    <div class="section-head">
+      <h2 class="section-title" id="bidroom-title"><span class="num">09</span>🎯 입찰 참여 사업 관리</h2>
+      <p class="section-desc">공고명·발주처·공종·마감·상태만 — 투찰 금액·기초금액은 담지 않습니다</p>
+      <div class="spacer"></div>
+      <span class="chip" id="bd-nearest">가장 급한 일정 –</span>
+      <span class="chip" id="bd-count">0건</span>
+      <button class="btn small primary" id="bd-add" type="button">＋ 새 공고</button>
+      <button class="btn small ghost" id="bd-reset" type="button">초기값 복원</button>
+    </div>
+    <div class="bd-summary" id="bd-summary" aria-label="입찰 요약"></div>
+    <div class="bd-links">
+      <a class="bd-mirbtn" href="https://www.mirbid.co.kr/" target="_blank" rel="noopener noreferrer" title="미르입찰 — 새 탭에서 열기">
+        <span aria-hidden="true">🔗</span><span>미르입찰 바로가기</span><small>공고·개찰 결과 확인 (새 탭)</small>
+      </a>
+    </div>
+    <div class="toolbar">
+      <div class="bd-tabs" id="bd-tabs" role="tablist" aria-label="입찰 상태 필터"></div>
+      <div class="spacer"></div>
+      <label class="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="bd-search" placeholder="공고·발주처·공종 검색" aria-label="입찰 공고 검색" />
+      </label>
+    </div>
+    <div class="bd-grid" id="bd-grid"></div>
+    <p class="bd-foot">확인 항목·상태·메모·마감일은 이 브라우저에만 저장됩니다. 마감·개찰일을 넣으면 D-Day가 자동 계산됩니다. 투찰 금액·기초금액·계좌·연락처 같은 민감정보는 이 화면에 넣지 않습니다.</p>
+  </section>
+
   <!-- ============================================================ 인쇄용 요약 -->
   <section class="section print-only" aria-label="인쇄 요약">
     <div class="card">
@@ -1260,6 +1293,89 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   </div>
 </div>
 
+<!-- ============================================================ 입찰 상세 -->
+<div class="modal" id="bidroom-modal" role="dialog" aria-modal="true" aria-labelledby="bd-modal-title" aria-hidden="true">
+  <div class="modal-card bd-modal-card">
+    <div class="bd-modal-head">
+      <span class="bd-badge st-검토중" id="bd-modal-badge">검토중</span>
+      <button class="hud-close" type="button" id="bd-modal-close" aria-label="닫기">✕</button>
+    </div>
+    <h3 id="bd-modal-title">입찰 참여 사업</h3>
+    <p class="lead" id="bd-modal-meta">–</p>
+    <div class="bd-modal-dday" id="bd-modal-dday"></div>
+    <div class="bd-status-row" id="bd-status-row"></div>
+    <h4 class="bd-sub">투찰 전 필수 확인 <span id="bd-modal-progress"></span></h4>
+    <ul class="bd-checklist" id="bd-modal-checklist"></ul>
+    <label class="bd-memo-label">메모
+      <textarea id="bd-modal-memo" rows="2" placeholder="예: 개찰일 확인 → 결과 나오면 상태 변경"></textarea>
+    </label>
+    <p class="bd-modal-link"><a class="bd-mirbtn" href="https://www.mirbid.co.kr/" target="_blank" rel="noopener noreferrer">
+      <span aria-hidden="true">🔗</span><span>미르입찰에서 공고 보기</span><small>새 탭</small></a></p>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="bd-modal-delete">사업 삭제</button>
+      <button class="btn primary" type="button" id="bd-modal-save">저장하고 닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ 입찰 새 공고 -->
+<div class="modal" id="bidroom-new-modal" role="dialog" aria-modal="true" aria-labelledby="bd-new-title-label" aria-hidden="true">
+  <div class="modal-card" style="width:min(580px,100%)">
+    <div class="bd-modal-head">
+      <h3 id="bd-new-title-label" style="margin:0;font-family:var(--font);font-size:16px">🎯 새 입찰 공고</h3>
+      <button class="hud-close" type="button" id="bd-new-close" aria-label="닫기">✕</button>
+    </div>
+    <p class="lead">공고명·발주처·공종·마감일만 적으면 D-Day가 자동으로 계산됩니다. 투찰·견적 금액, 계좌·연락처는 적지 마세요.</p>
+    <div class="bd-form">
+      <label class="full">공고명
+        <input type="text" id="bd-new-title" placeholder="예: ○○시 공공청사 CCTV 설치공사" maxlength="90" autocomplete="off" />
+      </label>
+      <label>발주처 · 원도급
+        <input type="text" id="bd-new-org" placeholder="예: ○○시 · 컨설팅사" maxlength="40" autocomplete="off" />
+      </label>
+      <label>공종
+        <select id="bd-new-trade">
+          <option value="통신공사">통신공사</option>
+          <option value="통신설비공사">통신설비공사</option>
+          <option value="정보통신공사">정보통신공사</option>
+          <option value="CCTV">CCTV</option>
+          <option value="무인경비">무인경비</option>
+          <option value="소독방역">소독방역</option>
+          <option value="기타">기타</option>
+        </select>
+      </label>
+      <label>지역
+        <input type="text" id="bd-new-region" placeholder="예: 경남 양산" maxlength="20" autocomplete="off" />
+      </label>
+      <label>투찰일
+        <input type="date" id="bd-new-submitted" />
+      </label>
+      <label>마감 · 개찰일
+        <input type="date" id="bd-new-due" />
+      </label>
+      <label>상태
+        <select id="bd-new-status">
+          <option value="검토중">검토중</option>
+          <option value="투찰준비">투찰준비</option>
+          <option value="투찰완료">투찰완료</option>
+          <option value="개찰대기">개찰대기</option>
+          <option value="낙찰">낙찰</option>
+          <option value="유찰">유찰</option>
+          <option value="시공중">시공중</option>
+          <option value="제출완료">제출완료</option>
+        </select>
+      </label>
+      <label class="full">투찰 전 확인 항목 (한 줄에 하나)
+        <textarea id="bd-new-checklist" placeholder="기초금액·사정률 분석&#10;면허·직접생산확인 유효 확인&#10;공동도급 협정 확인&#10;입찰보증금 납부 확인&#10;나라장터 투찰서 제출"></textarea>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn ghost" type="button" id="bd-new-cancel">취소</button>
+      <button class="btn primary" type="button" id="bd-new-add">추가</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============================================================ 프로젝트 상세 -->
 <div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
   <div class="modal-card">
@@ -1303,6 +1419,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 <script src="./assets/bots-voice.js" defer></script>
 <script src="./assets/quote-room.js" defer></script>
 <script src="./assets/renewal-room.js" defer></script>
+<script src="./assets/bid-room.js" defer></script>
 <script src="./assets/pwa.js" defer></script>
 <script type="module" src="./assets/world3d.js" onerror="window.__wellcopWorldFailed && window.__wellcopWorldFailed()"></script>
 </body>

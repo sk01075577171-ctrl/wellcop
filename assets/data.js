@@ -21,7 +21,7 @@
       assistantFace: './assets/secretary-avatar.png',
       assistantMood: '오늘도 활짝, 생기 충전!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.4.0',
+      version: '1.5.0',
       season: '2026 Christmas Edition',
       updated: '2026-12-02'
     },
@@ -685,7 +685,7 @@
       }
     ],
 
-    /* ---------------------------------------------------------------- 12개 존 */
+    /* ---------------------------------------------------------------- 13개 존 */
     zones: [
       { id: 'ceo', name: '웰캅 대표실', emoji: '🪑', desc: 'L자 책상 · 모니터 3대 · 노트북 2대 · 네온사인', focus: 'ceo' },
       { id: 'control', name: '현장·관제실', emoji: '📹', desc: 'CCTV 모니터월 · 보안관제 · 현장 일정', focus: 'control' },
@@ -696,6 +696,7 @@
       { id: 'care', name: '케어테크 R&D실', emoji: '🧩', desc: '치매 GPS · 실버케어 프로토타입', focus: 'care' },
       { id: 'aihub', name: 'AI 자동화 허브', emoji: '⚙️', desc: 'AI Studio · API · 피클 드라이브 보관함', focus: 'aihub' },
       { id: 'bid', name: '입찰·경영 전략실', emoji: '📊', desc: '나라장터 · 재무 · 인증 관리', focus: 'bid' },
+      { id: 'bidroom', name: '입찰 참여 관리실', emoji: '🎯', desc: '투찰 상황판 · 개찰 대기 · D-Day · 미르입찰', focus: 'bidroom' },
       { id: 'quote', name: '웰캅견적실', emoji: '📋', desc: '도면 · 견적 입력 · 공식 견적서 출력', focus: 'quote' },
       { id: 'legal', name: '법인 갱신 관리', emoji: '⚖️', desc: '공동인증서 · 직접생산확인 · 경비업허가 · 임대차 D-Day', focus: 'legal' },
       { id: 'gongsa', name: '웰캅 공사일정', emoji: '📅', desc: '현장 공사 일정표 · 진행 현황 · 공사일정 사이트', focus: 'gongsa' }

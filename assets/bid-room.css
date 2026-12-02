@@ -1,0 +1,187 @@
+/* ============================================================================
+   WELLCOP LAB · 🎯 입찰 참여 사업 관리 (bid-room.css)
+   투찰 상황판 테마 — 다크 에메랄드 바탕에 골드·크림슨. 금액은 담지 않습니다.
+   ========================================================================== */
+
+#bidroom{scroll-margin-top:100px}
+.bd-summary{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.bd-sum{position:relative;display:flex;align-items:center;gap:10px;text-align:left;padding:12px 13px;border-radius:14px;
+  border:1px solid var(--line-soft);background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.018));
+  color:var(--cream);box-shadow:var(--shadow);transition:border-color .18s,transform .18s,background .18s;min-width:0}
+.bd-sum::after{content:"";position:absolute;left:12px;right:12px;bottom:8px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(217,178,106,.55),transparent)}
+.bd-sum:hover{border-color:var(--line);transform:translateY(-2px)}
+.bd-sum.is-active{border-color:var(--gold);background:linear-gradient(165deg,rgba(217,178,106,.2),rgba(217,178,106,.05));
+  box-shadow:0 0 0 1px rgba(217,178,106,.25),var(--shadow)}
+.bd-sum-ico{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border-radius:10px;
+  background:rgba(0,0,0,.24);border:1px solid var(--line-soft);font-size:16px}
+.bd-sum-body{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.bd-sum-body b{font-family:var(--font-display);font-size:23px;color:var(--gold-soft);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.bd-sum-body span{font-size:11.5px;color:var(--cream-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-sum-body small{font-size:10px;color:rgba(246,239,225,.4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd-sum:nth-child(3) .bd-sum-body b{color:#ffb3b8}
+.bd-sum:nth-child(4) .bd-sum-body b{color:#bdf3dc}
+.bd-sum:nth-child(5) .bd-sum-body b{color:#f3d59a}
+
+#bidroom .toolbar{margin-top:2px}
+.bd-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.bd-tab{padding:7px 11px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(0,0,0,.2);
+  color:var(--cream-dim);font-size:12px;transition:border-color .18s,background .18s,color .18s}
+.bd-tab b{color:var(--gold-soft);font-variant-numeric:tabular-nums;margin-left:2px}
+.bd-tab:hover{border-color:var(--line);color:var(--cream)}
+.bd-tab.is-active{border-color:var(--gold);background:rgba(217,178,106,.18);color:#fff;font-weight:600}
+
+.bd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:12px}
+.bd-card{position:relative;padding:14px 15px 12px;border-radius:16px;border:1px solid var(--line-soft);
+  background:linear-gradient(168deg,rgba(255,255,255,.065),rgba(255,255,255,.018));
+  box-shadow:var(--shadow);cursor:pointer;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s;min-width:0}
+.bd-card::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;
+  background:var(--gold);opacity:.72}
+.bd-card[data-bucket="ready"]::before{background:#f0b45c}
+.bd-card[data-bucket="submitted"]::before{background:#7ee0b8}
+.bd-card[data-bucket="opening"]::before{background:#e8c67a}
+.bd-card[data-bucket="lost"]::before{background:var(--crimson-soft)}
+.bd-card[data-bucket="won"]::before{background:#7ee0b8}
+.bd-card[data-bucket="etc"]::before{background:#8fb7ff}
+.bd-card:hover,.bd-card:focus-visible{transform:translateY(-3px);border-color:var(--line);
+  box-shadow:0 16px 38px rgba(0,0,0,.34),0 0 0 1px rgba(217,178,106,.18);outline:none}
+.bd-card.bd-pulse{animation:bdPulse .7s ease}
+@keyframes bdPulse{0%{box-shadow:0 0 0 0 rgba(217,178,106,.45)}100%{box-shadow:0 0 0 14px rgba(217,178,106,0)}}
+.bd-card-top{display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.bd-card-top .bd-dday{margin-left:auto}
+.bd-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:10.5px;
+  font-weight:600;letter-spacing:.02em;border:1px solid transparent;white-space:nowrap}
+.bd-badge.st-검토중{color:#e6dcc8;background:rgba(255,255,255,.08);border-color:rgba(246,239,225,.22)}
+.bd-badge.st-투찰준비{color:#ffe6b8;background:rgba(217,178,106,.22);border-color:rgba(217,178,106,.45)}
+.bd-badge.st-투찰완료{color:#bdf3dc;background:rgba(47,158,126,.28);border-color:rgba(126,224,184,.45)}
+.bd-badge.st-개찰대기{color:#2a1d06;background:linear-gradient(160deg,#f3cf8f,#d9b26a);border-color:#f0d9a8}
+.bd-badge.st-낙찰{color:#04201a;background:linear-gradient(160deg,#9ff0c9,#4bc79a);border-color:#a7f2d2}
+.bd-badge.st-유찰{color:#ffd3d6;background:rgba(168,35,47,.34);border-color:rgba(212,87,95,.55)}
+.bd-badge.st-시공중{color:#c9ecff;background:rgba(47,132,180,.3);border-color:rgba(104,194,232,.45)}
+.bd-badge.st-제출완료{color:#dfe7ff;background:rgba(90,120,200,.28);border-color:rgba(143,183,255,.45)}
+.bd-dday{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:4px 9px;border-radius:9px;
+  font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;
+  border:1px solid rgba(246,239,225,.16);background:rgba(0,0,0,.25);color:var(--cream-dim);white-space:nowrap}
+.bd-dday.over{color:#ffc9cd;border-color:rgba(212,87,95,.6);background:rgba(168,35,47,.28)}
+.bd-dday.urgent{color:#fff;border-color:rgba(212,87,95,.75);background:linear-gradient(160deg,#c8444c,#8f1c26);
+  box-shadow:0 0 14px rgba(200,68,76,.35)}
+.bd-dday.soon{color:#2a1d06;border-color:#f0d9a8;background:linear-gradient(160deg,#f3cf8f,#d9b26a)}
+.bd-dday.ok{color:#bdf3dc;border-color:rgba(126,224,184,.4);background:rgba(47,158,126,.18)}
+.bd-dday.none{color:rgba(246,239,225,.45)}
+.bd-card-title{margin:0 0 5px;font-size:14.5px;line-height:1.35;color:var(--cream);font-weight:600;letter-spacing:-.01em;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bd-card-meta{margin:0 0 9px;font-size:11px;color:rgba(246,239,225,.55);line-height:1.5;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bd-card-dates{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:10.5px;color:rgba(246,239,225,.42);margin-bottom:8px}
+.bd-card-dates b{font-size:11.5px;color:var(--cream-dim);font-variant-numeric:tabular-nums;letter-spacing:.02em;font-weight:600}
+.bd-card-dates .none b{color:rgba(246,239,225,.4);font-weight:400}
+.bd-bar{height:6px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden;border:1px solid rgba(255,255,255,.05)}
+.bd-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#2f9e7e,#7ee0b8);
+  box-shadow:0 0 10px rgba(126,224,184,.35);transition:width .25s}
+.bd-card-foot{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:10.5px;color:rgba(246,239,225,.45)}
+.bd-card-foot .bd-count b{color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.bd-card-foot .bd-next{margin-left:auto;max-width:64%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.bd-empty{grid-column:1/-1;padding:34px 18px;text-align:center;border:1px dashed var(--line-soft);border-radius:16px;
+  background:rgba(0,0,0,.14);color:rgba(246,239,225,.55);font-size:12.5px;line-height:1.8}
+.bd-empty b{display:block;color:var(--gold-soft);font-size:13.5px;margin-bottom:4px}
+.bd-foot{margin:10px 2px 0;font-size:10.5px;color:rgba(246,239,225,.36);line-height:1.6}
+.bd-links{display:flex;gap:8px;flex-wrap:wrap;margin:0 2px 12px}
+.bd-mirbtn{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:600;
+  border:1px solid rgba(217,178,106,.5);background:linear-gradient(160deg,rgba(217,178,106,.2),rgba(217,178,106,.05));
+  color:var(--cream);text-decoration:none}
+.bd-mirbtn:hover{background:rgba(217,178,106,.3);text-decoration:none;border-color:var(--gold)}
+.bd-mirbtn small{font-weight:400;font-size:10.5px;color:rgba(246,239,225,.55)}
+
+/* ------------------------------------------------------------------ 상세 모달 */
+.bd-modal-card{width:min(620px,100%);max-height:86vh;overflow:auto}
+.bd-modal-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bd-modal-head .hud-close{margin-left:auto}
+.bd-modal-card h3{font-family:var(--font);font-size:17px;font-weight:700;line-height:1.35;margin:0 0 4px}
+.bd-modal-dday{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;margin:10px 0 10px;
+  background:rgba(0,0,0,.22);border:1px solid var(--line-soft);flex-wrap:wrap}
+.bd-modal-dday .bd-dday{font-size:16px;min-width:72px;padding:6px 12px}
+.bd-modal-due{font-size:11.5px;color:rgba(246,239,225,.5)}
+.bd-modal-due b{color:var(--cream-dim);font-variant-numeric:tabular-nums;margin-left:3px}
+.bd-dueform{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:10.5px;color:rgba(246,239,225,.45)}
+.bd-dueform input[type=date]{padding:5px 8px;border-radius:8px;border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.94);color:var(--ink);font-size:12px}
+.bd-dueform button{padding:5px 9px;border-radius:8px;border:1px solid var(--line);font-size:11px;color:var(--cream)}
+.bd-status-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+.bd-status-label{font-size:11px;color:rgba(246,239,225,.5);margin-right:2px}
+.bd-status{padding:5px 11px;border-radius:999px;border:1px solid var(--line-soft);background:rgba(0,0,0,.2);
+  font-size:11.5px;color:var(--cream-dim)}
+.bd-status:hover{border-color:var(--line);color:var(--cream)}
+.bd-status.is-active{border-color:var(--gold);background:rgba(217,178,106,.2);color:#fff;font-weight:600}
+.bd-sub{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gold-soft);margin:0 0 8px;font-weight:600}
+.bd-sub span{margin-left:auto;font-size:10.5px;color:rgba(246,239,225,.45);font-weight:400}
+.bd-checklist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.bd-check label{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:10px;
+  border:1px solid var(--line-soft);background:rgba(0,0,0,.16);cursor:pointer;transition:border-color .16s,background .16s}
+.bd-check label:hover{border-color:var(--line);background:rgba(217,178,106,.07)}
+.bd-check input{position:absolute;opacity:0;width:1px;height:1px}
+.bd-check-box{flex:0 0 auto;width:18px;height:18px;border-radius:6px;border:1.5px solid rgba(217,178,106,.5);
+  background:rgba(0,0,0,.3);margin-top:1px;position:relative;transition:background .16s,border-color .16s}
+.bd-check-box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;
+  border:solid #06251c;border-width:0 2px 2px 0;transform:rotate(42deg);opacity:0;transition:opacity .12s}
+.bd-check.done .bd-check-box{background:linear-gradient(160deg,#7ee0b8,#2f9e7e);border-color:#7ee0b8}
+.bd-check.done .bd-check-box::after{opacity:1}
+.bd-check.done .bd-check-text{color:rgba(246,239,225,.5);text-decoration:line-through;text-decoration-color:rgba(126,224,184,.6)}
+.bd-check input:focus-visible + .bd-check-box{outline:2px solid var(--gold);outline-offset:2px}
+.bd-check-text{font-size:12.5px;line-height:1.55;color:var(--cream-dim)}
+.bd-check-empty{padding:10px;font-size:12px;color:rgba(246,239,225,.4);text-align:center}
+.bd-memo-label{display:block;font-size:11px;color:rgba(246,239,225,.55);margin-bottom:12px}
+.bd-memo-label textarea{width:100%;margin-top:5px;padding:9px 10px;border-radius:9px;border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.94);color:var(--ink);font-size:12.5px;line-height:1.5;resize:vertical}
+.bd-modal-link{margin:-4px 0 8px}
+
+/* 새 공고 폼 */
+.bd-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd-form .full{grid-column:1/-1}
+.bd-form label{display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:rgba(246,239,225,.7)}
+.bd-form input,.bd-form select,.bd-form textarea{padding:9px 10px;border-radius:9px;border:1px solid var(--line-soft);
+  background:rgba(255,255,255,.94);color:var(--ink);font-size:13px;line-height:1.4}
+.bd-form textarea{min-height:84px;resize:vertical}
+.bd-form small{font-size:10px;color:rgba(246,239,225,.4)}
+
+/* 3D HUD 안 요약 */
+#hud-body[data-bd-hud="1"] .bd-hud-sum{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}
+#hud-body .bd-hud-sum .bad{padding:3px 8px;border-radius:999px;font-size:10.5px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.25)}
+#hud-body .bd-hud-sum .bad.red{color:#ffc9cd;border-color:rgba(212,87,95,.45)}
+#hud-body .bd-hud-sum .bad.gold{color:#f3d59a;border-color:rgba(217,178,106,.4)}
+#hud-body .bd-hud-sum .bad.green{color:#bdf3dc;border-color:rgba(126,224,184,.4)}
+#hud-body .bd-hud-sum .bad.blue{color:#c9ecff;border-color:rgba(104,194,232,.4)}
+#hud-body .bd-hud-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+#hud-body .bd-hud-list li{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 9px;border-radius:9px;
+  border:1px solid rgba(217,178,106,.16);background:rgba(0,0,0,.2)}
+#hud-body .bd-hud-t{font-size:11.5px;line-height:1.45;flex:1 1 100%;color:var(--cream-dim)}
+#hud-body .bd-hud-t .bd-badge{font-size:9.5px;padding:2px 7px;margin-right:3px}
+#hud-body .bd-hud-list .bd-dday{font-size:10.5px;min-width:44px;padding:2px 7px}
+#hud-body .bd-hud-p{font-size:10px;color:rgba(246,239,225,.45);margin-left:auto}
+
+/* 모바일 */
+@media (max-width:900px){
+  .bd-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bd-sum:nth-child(4),.bd-sum:nth-child(5){grid-column:span 1}
+}
+@media (max-width:640px){
+  .bd-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bd-sum{padding:10px}
+  .bd-sum-body b{font-size:20px}
+  .bd-grid{grid-template-columns:1fr}
+  .bd-form{grid-template-columns:1fr}
+  #bidroom .section-head .btn{font-size:11px}
+  .bd-modal-card{margin:2vh auto;max-height:94vh}
+  .bd-dueform{margin-left:0}
+}
+
+/* 인쇄 */
+@media print{
+  .bd-summary{grid-template-columns:repeat(5,1fr);gap:4mm}
+  .bd-sum{border:1px solid #bbb !important;background:#fff !important;color:#111 !important}
+  .bd-sum-body b{color:#111 !important}
+  .bd-grid{grid-template-columns:repeat(2,1fr)}
+  .bd-card{border:1px solid #bbb !important;background:#fff !important;box-shadow:none !important;color:#111 !important}
+  .bd-card-title{color:#111 !important}
+  .bd-badge,.bd-dday{color:#111 !important;border-color:#999 !important;background:#f2f2f2 !important}
+  .bd-bar{border:1px solid #bbb}
+}
