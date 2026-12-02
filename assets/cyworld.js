@@ -67,7 +67,7 @@
       var hm = util.pad(date.getHours()) + ':' + util.pad(date.getMinutes());
       var dayDiff = Math.round((new Date(date.getFullYear(), date.getMonth(), date.getDate()) -
         new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
-      if (dayDiff === 0) return (diff >= 0 ? '오늘 ' : '오늘 ') + hm;
+      if (dayDiff === 0) return hm;
       if (dayDiff === 1) return '내일 ' + hm;
       if (dayDiff === -1) return '어제 ' + hm;
       return (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hm;

@@ -252,7 +252,7 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .day-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:rgba(246,239,225,.55);letter-spacing:.04em}
 .day-head b{font-family:var(--font-display);font-size:14px;color:var(--cream);letter-spacing:.02em}
 .day.today .day-head b{color:var(--gold-soft)}
-.ev{border-left:2px solid var(--line);padding-left:6px;font-size:11px;line-height:1.35;color:rgba(246,239,225,.8)}
+.ev{border-left:2px solid var(--line);padding-left:6px;font-size:11px;line-height:1.35;color:rgba(246,239,225,.8);word-break:keep-all;overflow-wrap:break-word}
 .ev time{display:block;color:var(--gold-soft);font-size:10px;letter-spacing:.03em;font-variant-numeric:tabular-nums}
 .ev.cat-ai{border-color:#7c9cf0}.ev.cat-bid{border-color:var(--gold)}
 .ev.cat-field{border-color:#2f9e7e}.ev.cat-care{border-color:#c2544f}
@@ -505,6 +505,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 </header>
 
 <main>
+  <h1 class="sr-only">WELLCOP LAB — 박재필 대표 · AI 비서 인절미 개인 업무 현황판</h1>
   <!-- ============================================================ 싸이월드 프레임 -->
   <section class="section" id="home" aria-labelledby="home-title">
     <h2 class="sr-only" id="home-title">오늘의 미니홈피</h2>

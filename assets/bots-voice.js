@@ -28,7 +28,7 @@
   /* ====================================================================== 봇 */
   function nextLabel(bot) {
     var next = U.nextRun(bot.schedule);
-    if (!next) return '상시 대기';
+    if (!next) return '상시';
     return U.relLabel(next);
   }
 
