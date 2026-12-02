@@ -618,7 +618,9 @@
   }
 
   /* ------------------------------------------------------------------ 대표실 빠른 링크 */
-  /* 프로필 카드와 미니룸(대표실)에 D.links 의 바로가기를 그린다. 새 탭으로 연다. */
+  /* 프로필 카드에 D.links 의 바로가기를 그린다. 새 탭으로 연다.
+     미니룸 안에는 같은 링크를 다시 그리지 않는다 — 화면에 공사일정이 두 개로 보이지 않게
+     바로가기는 프로필 카드 한 곳만 쓴다. */
   function renderLinks() {
     var links = D.links || [];
     if (!links.length) return;
@@ -633,25 +635,6 @@
           (l.desc ? '<small>' + util.esc(l.desc) + '</small>' : '') + '</span>' +
           '<span class="out" aria-hidden="true">↗</span></a>';
       }).join('');
-    }
-
-    /* 미니룸(대표실) 안 — 핫스팟 버튼과 같은 모양의 바로가기 */
-    var mini = util.el('miniroom');
-    if (mini) {
-      var spots = [{ left: 27, top: 75 }, { left: 21, top: 59 }, { left: 36, top: 84 }];
-      links.forEach(function (l, i) {
-        var s = spots[i % spots.length];
-        var a = document.createElement('a');
-        a.className = 'hotspot link';
-        a.href = l.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.style.left = s.left + '%';
-        a.style.top = s.top + '%';
-        a.title = l.label + ' — 새 탭에서 열기';
-        a.innerHTML = '<span aria-hidden="true">' + util.esc(l.emoji) + '</span><span>' + util.esc(l.short || l.label) + '</span>';
-        mini.appendChild(a);
-      });
     }
   }
 
