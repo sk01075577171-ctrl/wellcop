@@ -142,6 +142,9 @@
 #hud-body .rn-hud-t .rn-cycle{font-size:9.5px;padding:2px 7px;margin-right:3px}
 #hud-body .rn-hud-list .rn-dday{font-size:10.5px;min-width:44px;padding:2px 7px}
 #hud-body .rn-hud-p{font-size:10px;color:rgba(246,239,225,.45);margin-left:auto}
+#hud-body .rn-hud-cycle{gap:5px}
+#hud-body .rn-hud-cycle li{padding:5px 8px;gap:4px}
+#hud-body .rn-hud-cycle .rn-hud-t{flex:1 1 auto;font-size:11px}
 
 /* 모바일 */
 @media (max-width:900px){

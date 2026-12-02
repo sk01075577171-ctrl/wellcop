@@ -605,24 +605,24 @@
   /* ---------------------------------------------------------------- 3D HUD */
   function hudHtml() {
     var c = counts();
-    var list = sortedItems().filter(function (it) { return it.bucket !== 'done' && it.dday !== null; }).slice(0, 4);
+    var list = sortedItems().filter(function (it) { return it.bucket !== 'done' && it.dday !== null; }).slice(0, 3);
     var cycles = sortedItems().filter(function (it) { return it.cycleLabel && it.bucket !== 'done'; });
     var html = '<h5>갱신 현황</h5>' +
       '<p class="rn-hud-sum"><span class="bad red">만료 ' + c.expired + '</span>' +
       '<span class="bad gold">임박 ' + c.soon + '</span>' +
       '<span class="bad blue">진행 ' + c.active + '</span>' +
       '<span class="bad green">정상 ' + c.normal + '</span></p>';
+    if (cycles.length) {
+      html += '<h5>정기 서류 · 경찰서 보고</h5><ul class="rn-hud-list rn-hud-cycle">' + cycles.map(function (it) {
+        return '<li><span class="rn-hud-t">' + cycleChip(it) + ' ' + esc(it.title) + '</span>' +
+          '<span class="rn-hud-p">' + it.doneCount + '/' + it.checklist.length + '</span></li>';
+      }).join('') + '</ul>';
+    }
     html += '<h5>가까운 마감</h5><ul class="rn-hud-list">' + list.map(function (it) {
       return '<li><span class="rn-hud-t">' + badge(it) + ' ' + esc(it.title) + '</span>' +
         '<span class="rn-dday ' + ddayClass(it.dday) + '">' + ddayText(it.dday) + '</span>' +
         '<span class="rn-hud-p">서류 ' + it.doneCount + '/' + it.checklist.length + '</span></li>';
     }).join('') + '</ul>';
-    if (cycles.length) {
-      html += '<h5>정기 서류 · 경찰서 보고</h5><ul class="rn-hud-list">' + cycles.map(function (it) {
-        return '<li><span class="rn-hud-t">' + cycleChip(it) + ' ' + esc(it.title) + '</span>' +
-          '<span class="rn-hud-p">서류 ' + it.doneCount + '/' + it.checklist.length + '</span></li>';
-      }).join('') + '</ul>';
-    }
     html += '<div class="hud-links"><a href="#renewal" data-goto="renewal">' +
       '<span aria-hidden="true">⚖️</span><span>법인 갱신 관리 전체 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
     return html;
