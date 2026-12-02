@@ -1009,6 +1009,8 @@
     if (wasHidden) page.style.display = 'block';
     var cs = window.getComputedStyle(page);
     var avail = page.clientHeight - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
+    /* 인쇄할 때 글자 메트릭이 조금 달라지므로 12mm 안전 여백을 두고 맞춥니다. */
+    avail -= 12 * (96 / 25.4);
     var need = body.scrollHeight;
     if (!avail || !need) return;
     if (need > avail + 2) {
@@ -1369,6 +1371,7 @@
       state.tab = tab;
       if (q) q.setAttribute('aria-selected', String(tab === 'quote'));
       if (p) p.setAttribute('aria-selected', String(tab === 'plan'));
+      setTimeout(fitQuotePage, 0);
       var doc = el('q-doc');
       if (doc) doc.className = 'quote-doc ' + (tab === 'plan' ? 'view-plan' : 'view-quote');
       el('q-preview-note').textContent = tab === 'plan' ? '2쪽 · 설치 평면도 (A4)' : '1쪽 · 공식 견적서 (A4)';
