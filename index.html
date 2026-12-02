@@ -563,6 +563,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 }
 .print-only{display:none}
 </style>
+<link rel="stylesheet" href="./assets/quote-room.css" />
 </head>
 <body class="is-christmas">
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
@@ -586,6 +587,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
     <div class="header-actions">
       <button class="btn small install-btn" id="install-btn" type="button" aria-haspopup="dialog" title="홈 화면·바탕화면에 앱처럼 설치"><span aria-hidden="true">📲</span><span class="lbl">앱 설치</span></button>
       <button class="btn small" id="jump-world" type="button">🌐 3D 월드</button>
+      <button class="btn small" id="jump-quote" type="button">📋 웰캅견적실</button>
       <button class="btn small" id="meeting-btn-top" type="button">📢 회의 소집</button>
       <button class="btn small ghost" id="print-btn" type="button">🖨️ 인쇄</button>
       <button class="btn small ghost" id="settings-btn" type="button" aria-haspopup="dialog">⚙️ AI 두뇌</button>
@@ -650,6 +652,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
             <button class="hotspot" type="button" data-target="automations" style="left:62%;top:63%">💻 노트북 · 자동화</button>
             <button class="hotspot" type="button" data-target="week" style="left:76%;top:26%">🕰️ 벽시계 · 이번 주</button>
             <button class="hotspot" type="button" data-target="guestbook" style="left:84%;top:56%">🌲 트리 · 일촌평</button>
+            <button class="hotspot link" type="button" data-target="quote" style="left:29%;top:82%">📋 웰캅견적실 · 견적서</button>
           </div>
         </div>
         <div class="cy-strip">
@@ -836,6 +839,256 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
     </div>
   </section>
 
+  <!-- ============================================================ 웰캅견적실 -->
+  <section class="section" id="quote" aria-labelledby="quote-title">
+    <div class="section-head">
+      <h2 class="section-title" id="quote-title"><span class="num">07</span>📋 웰캅견적실</h2>
+      <p class="section-desc">도면 올리고 견적 입력 → 공식 웰캅견적서·설치 평면도가 바로 나옵니다</p>
+      <div class="spacer"></div>
+      <span class="chip" id="q-total-chip">총액 <b>–</b></span>
+      <button class="btn small primary" id="q-sample" type="button">📥 상북 로컬푸드 예시</button>
+      <button class="btn small ghost" id="q-new" type="button">🆕 새 견적</button>
+    </div>
+
+    <div class="quote-room">
+      <!-- 1) 견적 내용 -->
+      <div class="qcard">
+        <div class="qcard-head">
+          <span class="qstep">1</span><h3>견적 내용</h3>
+          <div class="spacer"></div>
+          <span class="qpill">계약 <b id="q-contract-pill">12개월</b></span>
+          <span class="qpill">VAT <b id="q-vat-pill">포함</b></span>
+        </div>
+        <div class="qgrid three">
+          <div class="qf span2">
+            <label for="q-client">상호 (받는 곳)</label>
+            <input type="text" id="q-client" placeholder="예: 상북 양산 로컬 푸드 통합 센터" autocomplete="off" />
+          </div>
+          <div class="qf">
+            <label for="q-task">과업명</label>
+            <input type="text" id="q-task" placeholder="비우면 ‘OO 방역소독 용역’" autocomplete="off" />
+          </div>
+          <div class="qf span2">
+            <label for="q-site">설치 주소 (현장)</label>
+            <input type="text" id="q-site" placeholder="예: 경상남도 양산시 상북면 석계리 477-41" autocomplete="off" />
+          </div>
+          <div class="qf">
+            <label for="q-start">계약 개시일</label>
+            <input type="date" id="q-start" />
+          </div>
+          <div class="qf">
+            <label for="q-scale">규모 (선택)</label>
+            <input type="text" id="q-scale" placeholder="예: 1층 전 구역 4,370㎡" autocomplete="off" />
+          </div>
+          <div class="qf">
+            <label for="q-months">계약기간</label>
+            <select id="q-months">
+              <option value="12">1년 (12개월)</option>
+              <option value="36">3년 (36개월)</option>
+              <option value="custom">직접 입력</option>
+            </select>
+          </div>
+          <div class="qf hidden" id="q-months-custom-wrap">
+            <label for="q-months-custom">개월 수</label>
+            <input type="number" id="q-months-custom" min="1" max="120" step="1" value="24" inputmode="numeric" />
+          </div>
+          <div class="qf">
+            <label for="q-vat">부가세 기준</label>
+            <select id="q-vat">
+              <option value="incl">부가세 포함</option>
+              <option value="excl">부가세 별도</option>
+            </select>
+          </div>
+          <div class="qf">
+            <label for="q-monthly">월 사용료 (원)</label>
+            <input type="number" id="q-monthly" min="0" step="1000" value="0" inputmode="numeric" />
+            <span class="hint" id="q-monthly-hint">품목 月 합계 0원</span>
+          </div>
+          <div class="qf">
+            <label for="q-fee">초기 시설비 (원, 1회)</label>
+            <input type="number" id="q-fee" min="0" step="10000" value="0" inputmode="numeric" />
+            <span class="hint" id="q-fee-hint">1회성 품목 합계 0원</span>
+          </div>
+        </div>
+
+        <div class="qrow" style="margin:14px 0 4px">
+          <strong style="font-size:12.5px;color:var(--cream)">품목</strong>
+          <span class="quote-badge">월 금액 = 수량 × 월 단가 · 기간 금액 = 월 금액 × 개월</span>
+          <div class="spacer"></div>
+          <select id="q-add-preset" aria-label="품목 추가" style="padding:6px 8px;border-radius:8px;border:1px solid var(--line-soft);background:rgba(255,255,255,.94);color:var(--ink);font-size:12px">
+            <option value="">＋ 품목 추가…</option>
+            <option value="sanitize">정기 방역소독 (실내·외)</option>
+            <option value="ulv">초미립자 분무 (ULV)</option>
+            <option value="extRat">외부 쥐트랩</option>
+            <option value="inRat">실내 쥐트랩</option>
+            <option value="fly">실내 포충기</option>
+            <option value="roach">바퀴 트랩</option>
+            <option value="setup">초기 시설비 (1회)</option>
+            <option value="custom">직접 입력</option>
+          </select>
+          <button class="btn small ghost" id="q-items-sync" type="button" title="도면 마커 수량을 품목 수량에 넣습니다">📐 도면 수량 반영</button>
+          <button class="btn small ghost" id="q-items-autosum" type="button" title="품목 합계를 월 사용료·초기 시설비에 넣습니다">🧮 품목 합계 반영</button>
+        </div>
+        <div class="q-items-wrap">
+          <table class="q-items">
+            <thead>
+              <tr>
+                <th style="min-width:120px">품명</th>
+                <th style="min-width:190px">규격 및 수행기준</th>
+                <th style="width:64px">수량</th>
+                <th style="width:64px">단위</th>
+                <th style="width:96px">월 단가</th>
+                <th style="width:92px">월 금액</th>
+                <th style="width:96px">기간 금액</th>
+                <th style="width:38px" title="1회성(초기) 비용">1회</th>
+                <th style="width:34px"></th>
+              </tr>
+            </thead>
+            <tbody id="q-items"></tbody>
+          </table>
+        </div>
+
+        <div class="qgrid" style="margin-top:12px">
+          <div class="qf">
+            <label for="q-provide">제공업무 (비우면 품목에서 자동)</label>
+            <textarea id="q-provide" placeholder="예: 건물 실내·외 방역소독 월 1회, 쥐트랩·바퀴 트랩 관리, 소독증명서 교부"></textarea>
+          </div>
+          <div class="qf">
+            <label for="q-note">비고 · 특기사항</label>
+            <textarea id="q-note" placeholder="예: 작업 3일 전 일정 통보, 소독 후 소독증명서 제출, 설치 위치는 첨부 평면도 기준"></textarea>
+          </div>
+        </div>
+        <div class="qwarn" id="q-form-warn"></div>
+      </div>
+
+      <!-- 2) 도면 -->
+      <div class="qcard">
+        <div class="qcard-head">
+          <span class="qstep">2</span><h3>도면 · 설치 위치</h3>
+          <div class="spacer"></div>
+          <button class="btn small" id="q-plan-upload" type="button">🖼️ 도면 올리기</button>
+          <button class="btn small ghost" id="q-plan-sample" type="button">상북 도면</button>
+          <button class="btn small ghost" id="q-plan-undo" type="button">↩ 되돌리기</button>
+          <button class="btn small ghost" id="q-plan-clear" type="button">🧹 마커 지우기</button>
+          <input type="file" id="q-plan-file" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf" hidden />
+        </div>
+        <div class="q-plan-palette" id="q-plan-palette" role="group" aria-label="장비 선택">
+          <button class="q-tool" type="button" data-tool="extRat" aria-pressed="true">
+            <span class="sw" style="background:#C92924"></span>외부 쥐트랩 <span class="cnt" data-cnt="extRat">0</span>
+          </button>
+          <button class="q-tool" type="button" data-tool="inRat" aria-pressed="false">
+            <span class="sw" style="background:#1C5CAD"></span>실내 쥐트랩 <span class="cnt" data-cnt="inRat">0</span>
+          </button>
+          <button class="q-tool" type="button" data-tool="fly" aria-pressed="false">
+            <span class="sw round" style="background:#ED9E0D"></span>실내 포충기 <span class="cnt" data-cnt="fly">0</span>
+          </button>
+          <button class="q-tool" type="button" data-tool="roach" aria-pressed="false">
+            <span class="sw round" style="background:#1A8C4D"></span>바퀴 트랩 <span class="cnt" data-cnt="roach">0</span>
+          </button>
+          <button class="q-tool erase" type="button" data-tool="erase" aria-pressed="false">
+            <span class="sw"></span>지우개
+          </button>
+        </div>
+        <div class="q-plan-stage" id="q-plan-stage">
+          <canvas id="q-plan-canvas" width="900" height="640" aria-label="도면에 장비 위치를 표시하는 편집기"></canvas>
+          <div class="q-plan-empty" id="q-plan-empty">
+            <div>
+              <b>도면을 올려 주세요</b>
+              도면 이미지(PNG·JPG)를 끌어다 놓거나 <b style="display:inline">🖼️ 도면 올리기</b>를 누르면<br/>
+              그 위에 장비를 하나씩 찍을 수 있습니다.
+              <div class="row">
+                <button class="btn small primary" type="button" data-plan-pick>도면 올리기</button>
+                <button class="btn small" type="button" data-plan-sample>상북 도면으로 해 보기</button>
+              </div>
+              <div style="font-size:10.5px;color:rgba(246,239,225,.45);margin-top:8px">PDF는 화면 캡처(PNG)로 올리거나 인절미에게 “도면 PDF를 PNG로 바꿔 줘”라고 하면 됩니다.</div>
+            </div>
+          </div>
+        </div>
+        <div class="q-plan-auto">
+          <div class="qf"><label for="q-auto-ext">외부</label><input type="number" id="q-auto-ext" min="0" max="60" value="8" inputmode="numeric" /></div>
+          <div class="qf"><label for="q-auto-in">실내</label><input type="number" id="q-auto-in" min="0" max="60" value="9" inputmode="numeric" /></div>
+          <div class="qf"><label for="q-auto-fly">포충기</label><input type="number" id="q-auto-fly" min="0" max="60" value="6" inputmode="numeric" /></div>
+          <div class="qf"><label for="q-auto-roach">바퀴</label><input type="number" id="q-auto-roach" min="0" max="99" value="20" inputmode="numeric" /></div>
+          <button class="btn small" id="q-plan-auto" type="button">📐 수량대로 자동 배치</button>
+        </div>
+        <p class="qcard-note">도면 위를 누르면 선택한 장비가 그 자리에 찍힙니다. 찍힌 마커는 끌어서 옮기고, <b>지우개</b>를 골라 누르면 지워집니다. 장비 4종은 견적서 품목 수량과도 연결됩니다.</p>
+      </div>
+
+      <!-- 3) 미리보기 -->
+      <div class="qcard quote-preview-card">
+        <div class="qcard-head no-print">
+          <span class="qstep">3</span><h3>공식 견적서 · 설치 평면도</h3>
+          <div class="spacer"></div>
+          <span class="qpill" id="q-doc-no">문서번호 –</span>
+        </div>
+        <div class="quote-tabs no-print">
+          <button class="tab" type="button" id="q-tab-quote" aria-selected="true">1쪽 견적서</button>
+          <button class="tab" type="button" id="q-tab-plan" aria-selected="false">2쪽 설치 평면도</button>
+          <div class="spacer" style="flex:1"></div>
+          <span class="quote-badge" id="q-preview-note">입력하면 바로 반영됩니다</span>
+        </div>
+        <div class="quote-stage" id="q-stage">
+          <div class="quote-scale" id="q-scale">
+            <div class="quote-doc" id="q-doc"></div>
+          </div>
+        </div>
+        <div class="quote-actions no-print">
+          <button class="btn primary" id="q-print" type="button">🖨️ 인쇄 / PDF 저장</button>
+          <button class="btn" id="q-png" type="button">🖼️ 평면도 PNG</button>
+          <button class="btn ghost" id="q-download-json" type="button">💾 견적 데이터(JSON)</button>
+          <span class="spacer" style="flex:1"></span>
+          <span class="quote-badge">A4 · 1쪽 견적서 + 2쪽 평면도</span>
+        </div>
+      </div>
+
+      <!-- 4) 드라이브 저장 -->
+      <div class="qcard q-drive">
+        <div class="qcard-head">
+          <span class="qstep">4</span><h3>내 구글 드라이브에 저장</h3>
+          <div class="spacer"></div>
+          <span class="qpill">저장 위치 <b>피클/03_업무·자료</b></span>
+        </div>
+        <p class="qcard-note">이 화면은 정적 사이트라 혼자 힘으로 구글 드라이브에 올릴 수는 없습니다. 아래 <b>두 가지 실제 경로</b> 중 하나로 저장합니다. (과장 없이, 실제로 동작하는 방식만 넣었습니다.)</p>
+        <div class="qrow" style="margin-top:10px">
+          <button class="btn primary" id="q-gas-send" type="button">☁️ 드라이브로 보내기 (PDF·평면도)</button>
+          <button class="btn" id="q-brief" type="button">📋 인절미에게 맡기기 (요약 복사)</button>
+          <button class="btn ghost" id="q-inbox" type="button">📥 지시함에 담기</button>
+        </div>
+        <div class="q-save-state" id="q-save-state"></div>
+        <details style="margin-top:10px">
+          <summary>경로 1 · Apps Script 주소 넣기 (한 번만 설정)</summary>
+          <div class="body">
+            <div class="qf">
+              <label for="q-gas-url">Apps Script 웹앱 URL</label>
+              <input type="url" id="q-gas-url" placeholder="https://script.google.com/macros/s/AKfy…/exec" autocomplete="off" />
+              <span class="hint">이 브라우저에만 저장됩니다. 주소를 바꾸면 다시 저장해 주세요.</span>
+            </div>
+            <div class="qrow">
+              <button class="btn small" id="q-gas-save" type="button">주소 저장</button>
+              <button class="btn small ghost" id="q-gas-copy" type="button">설치용 코드 복사</button>
+              <button class="btn small ghost" id="q-gas-test" type="button">연결 확인</button>
+            </div>
+            <ol>
+              <li><a href="https://script.google.com/home" target="_blank" rel="noopener noreferrer">script.google.com</a> → <b>새 프로젝트</b></li>
+              <li>아래 <b>설치용 코드</b>를 붙여넣고 저장 (Ctrl+S)</li>
+              <li><b>배포 → 새 배포 → 웹앱</b> · 실행 <code>나</code> · 액세스 <code>모든 사용자</code> → 배포</li>
+              <li>나온 <code>…/exec</code> 주소를 위 칸에 붙여넣고 <b>주소 저장</b></li>
+              <li>이제 <b>드라이브로 보내기</b>를 누르면 <code>피클/03_업무·자료</code>에 PDF와 PNG가 저장됩니다.</li>
+            </ol>
+            <textarea class="q-gas-code" id="q-gas-code" readonly aria-label="Apps Script 설치용 코드"></textarea>
+          </div>
+        </details>
+        <details style="margin-top:8px">
+          <summary>경로 2 · 인절미에게 맡기기 (복사해서 붙여넣기)</summary>
+          <div class="body">
+            <p class="qcard-note" style="margin-top:0">요약을 복사해 인절미 앱 대화창에 붙여넣으면, 인절미가 공식 XLSX·PDF를 만들어 드라이브 <b>피클/03_업무·자료</b>에 저장하고 링크를 드립니다. 도면 이미지는 함께 전달되지 않으니, 필요하면 “도면은 웰캅견적실에 올려 둔 상북 도면”처럼 알려 주세요.</p>
+            <div class="qrow"></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================================================ 인쇄용 요약 -->
   <section class="section print-only" aria-label="인쇄 요약">
     <div class="card">
@@ -954,6 +1207,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 <script src="./assets/data.js"></script>
 <script src="./assets/cyworld.js" defer></script>
 <script src="./assets/bots-voice.js" defer></script>
+<script src="./assets/quote-room.js" defer></script>
 <script src="./assets/pwa.js" defer></script>
 <script type="module" src="./assets/world3d.js" onerror="window.__wellcopWorldFailed && window.__wellcopWorldFailed()"></script>
 </body>

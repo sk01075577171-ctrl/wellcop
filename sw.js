@@ -7,7 +7,7 @@
    ============================================================================ */
 'use strict';
 
-var CACHE_NAME = 'wellcop-lab-v1.2.2';
+var CACHE_NAME = 'wellcop-lab-v1.3.0';
 var CACHE_PREFIX = 'wellcop-lab-';
 var BASE_URL = new URL('./', self.location.href);
 var OFFLINE_URL = new URL('index.html', BASE_URL).href;
@@ -20,6 +20,8 @@ var CORE_ASSETS = [
   './assets/data.js',
   './assets/cyworld.js',
   './assets/bots-voice.js',
+  './assets/quote-room.js',
+  './assets/quote-room.css',
   './assets/world3d.js',
   './assets/pwa.js',
   './assets/icon-192.png',
@@ -27,7 +29,10 @@ var CORE_ASSETS = [
   './assets/icon-maskable-192.png',
   './assets/icon-maskable-512.png',
   './assets/apple-touch-icon.png',
-  './assets/secretary-avatar.png'
+  './assets/secretary-avatar.png',
+  './assets/wellcop-logo.png',
+  './assets/wellcop-seal.png',
+  './assets/sample-plan.png'
 ];
 
 self.addEventListener('install', function (event) {

@@ -194,7 +194,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
     { id: 'school', col: 2, row: 1, floor: 0x1a2438, accent: 0x7c9cf0 },
     { id: 'care', col: 0, row: 2, floor: 0x20301f, accent: 0xa7e3a0 },
     { id: 'aihub', col: 1, row: 2, floor: 0x16222f, accent: 0x8fb7ff },
-    { id: 'bid', col: 2, row: 2, floor: 0x2c2519, accent: 0xd9b26a }
+    { id: 'bid', col: 2, row: 2, floor: 0x2c2519, accent: 0xd9b26a },
+    { id: 'quote', col: 3, row: 1, floor: 0x262b22, accent: 0xd9b26a }
   ];
 
   const zones = {};
@@ -812,6 +813,56 @@ const U = window.WELLCOP && window.WELLCOP.util;
       garland(g, 6.0, 3.3, -5.7);
       addInteractive(g, def, 0, 1.6, -3.6, '입찰·경영 전략실 · 결과');
     }
+
+    if (def.id === 'quote') {
+      backdrop(g, def, 6.6, 2.7);
+      /* 견적서·평면도 게시판 */
+      const sheetTex = canvasTex(760, 520, (ctx, w, h) => {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#1E293B'; ctx.font = '700 28px system-ui, sans-serif';
+        ctx.fillText('견 적 서', 30, 52);
+        ctx.fillStyle = '#F26B21'; ctx.fillRect(24, 68, 430, 5);
+        ctx.fillStyle = '#333'; ctx.font = '18px system-ui, sans-serif';
+        ctx.fillText('(주) 웰캅  ·  방역소독 용역', 30, 104);
+        const rows = [['정기 방역소독', '280,000'], ['쥐트랩·포충기', '68,000'], ['바퀴 트랩', '56,000']];
+        rows.forEach((r, i) => {
+          ctx.fillStyle = '#666'; ctx.font = '16px system-ui, sans-serif';
+          ctx.fillText(r[0], 34, 150 + i * 34);
+          ctx.textAlign = 'right'; ctx.fillText(r[1], 300, 150 + i * 34); ctx.textAlign = 'left';
+        });
+        /* 미니 평면도 */
+        ctx.strokeStyle = '#bbb'; ctx.lineWidth = 2; ctx.strokeRect(332, 96, 396, 280);
+        ctx.strokeStyle = '#ddd'; ctx.strokeRect(356, 120, 150, 110);
+        ctx.strokeRect(520, 120, 180, 90);
+        ctx.strokeRect(356, 250, 340, 100);
+        [['#C92924', 344, 138], ['#1C5CAD', 420, 210], ['#ED9E0D', 600, 168], ['#1A8C4D', 540, 292], ['#1A8C4D', 640, 300]].forEach(([c, x, y]) => {
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        });
+        ctx.fillStyle = '#999'; ctx.font = '15px system-ui, sans-serif';
+        ctx.fillText('설치 평면도  1:200', 356, 424);
+        ctx.strokeStyle = '#d9b26a'; ctx.lineWidth = 3; ctx.strokeRect(10, 10, w - 20, h - 20);
+      });
+      const board = box(4.8, 3.3, 0.1, new THREE.MeshStandardMaterial({
+        map: sheetTex, emissive: new THREE.Color(0x2a2a22), emissiveIntensity: 0.3
+      }), 0, 2.1, -5.6);
+      board.userData.interactive = true; board.userData.hud = true;
+      g.add(board);
+      /* 견적 책상 + 서류 · 도장 */
+      g.add(box(3.8, 0.16, 1.4, mat('qDesk', 0x3a2e22), 0, 1.0, 1.2));
+      [[-1.7, 0.6], [1.7, 0.6], [-1.7, 2.0], [1.7, 2.0]].forEach(([x, z]) => {
+        g.add(box(0.1, 1.0, 0.1, mat('qDeskLeg', 0x2f251b), x, 0.5, z));
+      });
+      for (let i = 0; i < 3; i++) g.add(box(0.52, 0.03, 0.74, mat('qPaper', 0xf6f2e8), -0.8 + i * 0.7, 1.09, 1.2));
+      g.add(box(0.42, 0.12, 0.42, mat('qInk', 0xa8232f), 1.1, 1.14, 1.35));
+      g.add(cyl(0.09, 0.09, 0.16, 12, mat('qStamp', 0xd9b26a, { metalness: 0.6, roughness: 0.3 }), 0.35, 1.16, 1.0));
+      chair(0, 2.3, g, Math.PI);
+      plant(-4.6, 3.4, g, 1);
+      tree(4.6, 3.8, 0.62, g);
+      gift(3.9, 4.4, 0.8, 0xd9b26a, g);
+      garland(g, 6.2, 3.3, -5.7);
+      addInteractive(g, def, 0, 1.7, -3.8, '웰캅견적실 · 공식 견적서');
+    }
   }
 
   /* 클릭용 투명 판 (존 전체 클릭) */
@@ -1255,6 +1306,17 @@ const U = window.WELLCOP && window.WELLCOP.util;
       }
       return html;
     }
+    if (zoneId === 'quote') {
+      var q = null;
+      try { q = JSON.parse(localStorage.getItem('wellcop.quote') || 'null'); } catch (e) { q = null; }
+      html += '<h5>이 방에서 하는 일</h5><p>도면을 올리고 견적을 넣으면 공식 견적서(1쪽)와 설치 평면도(2쪽)가 바로 만들어집니다.</p>';
+      if (q && q.form && q.form.client) {
+        var cnt = Array.isArray(q.markers) ? q.markers.length : 0;
+        html += '<h5>최근 작업</h5><p>' + escHtml(q.form.client) + ' · 도면 마커 ' + cnt + '개소</p>';
+      }
+      html += '<div class="hud-links"><a href="#quote" data-goto="quote"><span aria-hidden="true">📋</span><span>웰캅견적실 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      return html;
+    }
     if (zoneId === 'aihub') {
       html += '<h5>자동화 파이프라인</h5><ul>' + D.automations.map(a => '<li>' + a.emoji + ' ' + escHtml(a.name) + ' — ' + a.status + ' · ' + escHtml(a.schedule.label) + '</li>').join('') + '</ul>';
       return html;
@@ -1279,6 +1341,14 @@ const U = window.WELLCOP && window.WELLCOP.util;
     $('hud-title').textContent = title || (meta ? meta.emoji + ' ' + meta.name : '존 정보');
     $('hud-body').innerHTML = zoneInfo(zoneId);
     hud.classList.add('show');
+    $('hud-body').querySelectorAll('[data-goto]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var t = document.getElementById(a.getAttribute('data-goto'));
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        hud.classList.remove('show');
+      });
+    });
   }
 
   function pick(e) {

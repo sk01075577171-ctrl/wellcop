@@ -21,7 +21,7 @@
       assistantFace: './assets/secretary-avatar.png',
       assistantMood: '오늘도 활짝, 생기 충전!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.2.1',
+      version: '1.3.0',
       season: '2026 Christmas Edition',
       updated: '2026-12-02'
     },
@@ -695,7 +695,8 @@
       { id: 'school', name: '동명대 창업방', emoji: '🎓', desc: '강의 · 스터디 · 로컬콘텐츠', focus: 'school' },
       { id: 'care', name: '케어테크 R&D실', emoji: '🧩', desc: '치매 GPS · 실버케어 프로토타입', focus: 'care' },
       { id: 'aihub', name: 'AI 자동화 허브', emoji: '⚙️', desc: 'AI Studio · API · 피클 드라이브 보관함', focus: 'aihub' },
-      { id: 'bid', name: '입찰·경영 전략실', emoji: '📊', desc: '나라장터 · 재무 · 인증 관리', focus: 'bid' }
+      { id: 'bid', name: '입찰·경영 전략실', emoji: '📊', desc: '나라장터 · 재무 · 인증 관리', focus: 'bid' },
+      { id: 'quote', name: '웰캅견적실', emoji: '📋', desc: '도면 · 견적 입력 · 공식 견적서 출력', focus: 'quote' }
     ],
 
     /* ---------------------------------------------------------------- 방명록 씨앗 */
