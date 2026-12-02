@@ -7,7 +7,7 @@
    ============================================================================ */
 'use strict';
 
-var CACHE_NAME = 'wellcop-lab-v1.2.0';
+var CACHE_NAME = 'wellcop-lab-v1.2.1';
 var CACHE_PREFIX = 'wellcop-lab-';
 var BASE_URL = new URL('./', self.location.href);
 var OFFLINE_URL = new URL('index.html', BASE_URL).href;
@@ -26,7 +26,8 @@ var CORE_ASSETS = [
   './assets/icon-512.png',
   './assets/icon-maskable-192.png',
   './assets/icon-maskable-512.png',
-  './assets/apple-touch-icon.png'
+  './assets/apple-touch-icon.png',
+  './assets/secretary-avatar.png'
 ];
 
 self.addEventListener('install', function (event) {

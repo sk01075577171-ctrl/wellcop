@@ -187,6 +187,18 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
   border-color:var(--gold-soft);text-decoration:none;transform:translate(-50%,-50%) scale(1.06)}
 .profile-stats{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-soft);display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:rgba(246,239,225,.6)}
 .profile-stats b{display:block;color:var(--cream);font-size:14px;font-variant-numeric:tabular-nums}
+/* 비서 인절미 — 얼굴 아바타 카드 (항상 밝고 생기 있는 표정) */
+.secretary-card{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid rgba(217,178,106,.4);border-radius:14px;
+  padding:9px 10px;background:linear-gradient(150deg,rgba(217,178,106,.16),rgba(126,224,184,.08) 55%,rgba(0,0,0,.24));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.secretary-face{position:relative;flex:0 0 auto;width:56px;height:56px;border-radius:50%;padding:2px;
+  background:linear-gradient(140deg,var(--gold),#7ee0b8 55%,var(--gold));box-shadow:0 0 0 3px rgba(217,178,106,.13),0 4px 12px rgba(0,0,0,.35)}
+.secretary-face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 34%;background:#0b3529}
+.secretary-face .spark{position:absolute;right:-4px;top:-5px;font-size:12px;line-height:1;color:#ffe6ab;text-shadow:0 0 6px rgba(255,214,140,.8);animation:twinkle 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.86) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(6deg)}}
+.secretary-name{font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--cream)}
+.secretary-role{font-size:10.5px;color:rgba(246,239,225,.58);margin-top:1px}
+.secretary-mood{font-size:10.5px;color:#bfe9d6;margin-top:4px;line-height:1.35}
 .bgm{border:1px solid var(--line-soft);border-radius:14px;background:rgba(0,0,0,.22);padding:11px;min-width:0}
 .bgm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:rgba(246,239,225,.68);letter-spacing:.06em}
 .bgm-title{font-size:12px;color:var(--gold-soft);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -314,7 +326,7 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .auto-name{font-size:13.5px;font-weight:600;line-height:1.25}
 .auto-sched{font-size:11px;color:var(--gold-soft)}
 .auto-state{margin-left:auto;font-size:10.5px;padding:2px 7px;border-radius:999px;border:1px solid currentColor}
-.auto-state.가동{color:#8fe3c0}.auto-state.점검{color:#ffd79a}.auto-state.대기{color:rgba(246,239,225,.5)}
+.auto-state.가동{color:#8fe3c0}.auto-state.점검{color:#ffd79a}.auto-state.대기{color:rgba(246,239,225,.5)}.auto-state.활짝{color:#bfe9d6}
 .auto-desc{font-size:11.5px;color:rgba(246,239,225,.65);line-height:1.45;margin:0}
 .auto-metric{font-size:11.5px;color:var(--cream);background:rgba(0,0,0,.22);border-radius:7px;padding:5px 8px}
 .auto-outputs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
@@ -375,7 +387,9 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .bot:hover{border-color:var(--line);transform:translateY(-1px)}
 .bot.active{border-color:var(--gold);background:linear-gradient(180deg,rgba(217,178,106,.16),rgba(217,178,106,.03))}
 .bot-head{display:flex;align-items:center;gap:7px}
-.bot-face{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:rgba(0,0,0,.3);border:1px solid var(--line-soft)}
+.bot-face{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:rgba(0,0,0,.3);border:1px solid var(--line-soft);overflow:hidden}
+.bot-face.has-photo{border-radius:50%;border:1.5px solid var(--gold-dim);box-shadow:0 0 0 2px rgba(217,178,106,.12);background:#0b3529}
+.bot-face img,.auto-emoji img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .bot-name{font-size:12.5px;font-weight:600;line-height:1.2}
 .bot-zone{font-size:10px;color:rgba(246,239,225,.45)}
 .bot-sched{font-size:10.5px;color:var(--gold-soft)}
@@ -394,7 +408,10 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .chat-shell > *{min-width:0}
 .chat{border:1px solid var(--line-soft);border-radius:14px;background:rgba(0,0,0,.22);display:flex;flex-direction:column;min-height:420px}
 .chat-head{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px dashed var(--line-soft);flex-wrap:wrap}
+.chat-avatar{flex:0 0 auto;width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 32%;
+  border:2px solid var(--gold-dim);box-shadow:0 0 0 3px rgba(217,178,106,.12);background:#0b3529}
 .chat-title{font-size:13px;font-weight:600;white-space:nowrap}
+.chat-mood{font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid rgba(126,224,184,.45);color:#bfe9d6;background:rgba(126,224,184,.1);white-space:nowrap}
 .chat-brain{margin-left:auto;font-size:11px;color:rgba(246,239,225,.5);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chat-log{flex:1;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:10px;max-height:460px;min-height:220px}
 .msg{max-width:88%;padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
@@ -402,6 +419,7 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .msg.bot{align-self:flex-start;background:rgba(255,255,255,.06);border:1px solid var(--line-soft);color:var(--cream)}
 .msg.sys{align-self:center;font-size:11px;color:rgba(246,239,225,.45);text-align:center;max-width:100%}
 .msg .speaker{display:block;font-size:10.5px;color:var(--gold-soft);letter-spacing:.04em;margin-bottom:3px}
+.msg .speaker-face{display:inline-block;width:17px;height:17px;border-radius:50%;object-fit:cover;object-position:50% 30%;vertical-align:-4px;margin-right:4px;border:1px solid var(--gold-dim);background:#0b3529}
 .chat-form{display:flex;gap:7px;padding:10px;border-top:1px dashed var(--line-soft);flex-wrap:wrap}
 .chat-form input[type=text]{flex:1 1 120px;min-width:0;padding:9px 11px;border-radius:9px;border:1px solid var(--line-soft);background:rgba(255,255,255,.92)}
 .chat-form .icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;font-size:16px;background:rgba(217,178,106,.1)}
@@ -528,7 +546,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   #world,#assistant,#bots{display:none !important}
   main{max-width:100%;padding:0}
   .section{margin-bottom:14px;break-inside:avoid}
-  .card,.cyworld,.kpi,.p-card,.auto,.day,.deadlines,.bot{border:1px solid #bbb !important;background:#fff !important;box-shadow:none !important;color:#111 !important}
+  .card,.cyworld,.kpi,.p-card,.auto,.day,.deadlines,.bot,.secretary-card{border:1px solid #bbb !important;background:#fff !important;box-shadow:none !important;color:#111 !important}
+  .secretary-role,.secretary-mood{color:#333 !important}
   .section-title,.brand-title,.p-title,.kpi .k-value,.day-head b,.today-is{color:#111 !important}
   .profile-line,.p-next,.auto-sched,.gb-name,.ev time,.deadline .d-day{color:#5a4310 !important}
   .p-summary,.gb-text,.auto-desc,.ev,.auto-outputs li{color:#333 !important}
@@ -599,6 +618,17 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
             <div class="profile-stats">
               <div><b id="p-followers">1,840</b>팔로워</div>
               <div><b id="p-progress">0</b>진행 프로젝트</div>
+            </div>
+          </div>
+          <div class="secretary-card" aria-label="AI 비서 인절미 프로필">
+            <div class="secretary-face">
+              <img src="./assets/secretary-avatar.png" alt="AI 비서 인절미 — 환하게 웃는 얼굴" width="56" height="56" decoding="async" />
+              <span class="spark" aria-hidden="true">✦</span>
+            </div>
+            <div>
+              <div class="secretary-name">인절미</div>
+              <div class="secretary-role">AI 비서 · 대표실 상주</div>
+              <div class="secretary-mood">😊 오늘도 활짝, 생기 충전!</div>
             </div>
           </div>
           <div class="bgm" id="bgm">
@@ -772,8 +802,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
     <div class="chat-shell">
       <div class="chat">
         <div class="chat-head">
-          <span style="font-size:16px" aria-hidden="true">🐹</span>
-          <span class="chat-title">ㅇ 인절미</span>
+          <img class="chat-avatar" src="./assets/secretary-avatar.png" alt="" width="34" height="34" decoding="async" />
+          <span class="chat-title">인절미</span>
+          <span class="chat-mood">😊 활짝</span>
           <span class="chip">ko-KR</span>
           <span class="chat-brain" id="chat-brain-note">대시보드 데이터로 답합니다</span>
         </div>

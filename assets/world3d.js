@@ -925,6 +925,18 @@ const U = window.WELLCOP && window.WELLCOP.util;
       const nose = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), mat('nose', 0xa8232f));
       nose.position.set(0, 0.6, 0.54);
       g.add(nose);
+      /* 늘 환하게 웃는 표정 — 웃음 호선 + 발그레한 볼 */
+      const smile = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.021, 6, 18, Math.PI), mat('smile', 0x6b2b2b));
+      smile.position.set(0, 0.55, 0.53);
+      smile.rotation.z = Math.PI;
+      g.add(smile);
+      [-0.28, 0.28].forEach(x => {
+        const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8),
+          new THREE.MeshStandardMaterial({ color: 0xf08a8a, roughness: 0.9, transparent: true, opacity: 0.55 }));
+        cheek.scale.set(1, 0.62, 0.35);
+        cheek.position.set(x, 0.62, 0.5);
+        g.add(cheek);
+      });
     } else {
       const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 0.75, 6, 14), bodyMat);
       body.position.y = 1.05;
@@ -983,12 +995,12 @@ const U = window.WELLCOP && window.WELLCOP.util;
   jp.rotation.y = Math.PI;
   world.add(jp);
 
-  const jeolmi = makeCharacter({ kind: 'blob', body: 0xf3d9a4, label: 'ㅇ 인절미', scale: 0.9 });
+  const jeolmi = makeCharacter({ kind: 'blob', body: 0xf3d9a4, label: '인절미', scale: 0.9 });
   jeolmi.position.set(1.9, 0, 3.6);
   world.add(jeolmi);
 
   /* 인절미 말풍선 */
-  const bubble = spriteLabel('오늘도 안심을 잇습니다', { height: 0.7, y: 2.5, bg: 'rgba(246,239,225,.94)', color: '#1a2a24', border: 'rgba(217,178,106,.8)', size: 40 });
+  const bubble = spriteLabel('오늘도 활짝! 안심을 잇습니다', { height: 0.7, y: 2.5, bg: 'rgba(246,239,225,.94)', color: '#1a2a24', border: 'rgba(217,178,106,.8)', size: 40 });
   bubble.position.set(0, 2.2, 0);
   jeolmi.add(bubble);
   bubble.position.y = 2.6;

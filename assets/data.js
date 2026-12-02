@@ -17,9 +17,11 @@
       owner: '박재필',
       ownerMark: 'JP',
       assistant: '인절미',
-      assistantMark: 'ㅇ',
+      assistantMark: '😊',
+      assistantFace: './assets/secretary-avatar.png',
+      assistantMood: '오늘도 활짝, 생기 충전!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.2.0',
+      version: '1.2.1',
       season: '2026 Christmas Edition',
       updated: '2026-12-02'
     },
@@ -622,9 +624,9 @@
     /* ---------------------------------------------------------------- 미니봇 10종 */
     bots: [
       {
-        id: 'b-jeolmi', name: '인절미봇', emoji: '🐹', zone: 'ceo', color: '#f3c26b',
-        role: '대표실 상주 비서', schedule: { kind: 'always', label: '상시' }, status: '대기',
-        desc: '대표실에서 모든 봇의 보고를 모으고, 지시를 실행 단위로 쪼갠다.',
+        id: 'b-jeolmi', name: '인절미봇', emoji: '🐹', avatar: './assets/secretary-avatar.png', zone: 'ceo', color: '#f3c26b',
+        role: '대표실 상주 비서', schedule: { kind: 'always', label: '상시' }, status: '활짝',
+        desc: '대표실에서 모든 봇의 보고를 모으고, 지시를 실행 단위로 쪼갠다. 오늘도 웃으며 대기 중!',
         task: '지시 접수 · 보고 정리'
       },
       {
@@ -701,7 +703,7 @@
       { name: '교수 Y', mark: 'Y', text: '대표님, 성과확산회 발표 순서 확정됐습니다. 12월에 뵙겠습니다.', date: '2026-12-01', mood: '🎓' },
       { name: '대표 H', mark: 'H', text: '다음 주 AI 스터디는 통화관리 파이프라인 데모로 하시죠. 기대됩니다!', date: '2026-11-29', mood: '🤝' },
       { name: '부장 J', mark: 'J', text: '감리단 자재선정승인요청서 018~020 최종본 보냈습니다. 확인 부탁드립니다.', date: '2026-11-28', mood: '🛠️' },
-      { name: 'ㅇ 인절미', mark: 'ㅇ', text: '오늘 20:15 트렌드 콘텐츠 준비 완료했습니다. 이번 주는 저장률 좋은 주제로 실험해 볼게요.', date: '2026-12-02', mood: '🐹' }
+      { name: '인절미', mark: '😊', text: '오늘 20:15 트렌드 콘텐츠 준비 완료했습니다. 이번 주는 저장률 좋은 주제로 실험해 볼게요. 기분 좋게 고고!', date: '2026-12-02', mood: '😊' }
     ],
 
     /* ---------------------------------------------------------------- 지시 예시 */

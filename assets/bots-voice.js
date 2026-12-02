@@ -41,7 +41,8 @@
     grid.innerHTML = D.bots.map(function (b) {
       var z = zones[b.zone] || { name: b.zone, emoji: '•' };
       return '<button class="bot" type="button" data-bot="' + esc(b.id) + '" aria-label="' + esc(b.name) + ' 상태 보기">' +
-        '<div class="bot-head"><div class="bot-face" aria-hidden="true">' + b.emoji + '</div>' +
+        '<div class="bot-head"><div class="bot-face' + (b.avatar ? ' has-photo' : '') + '" aria-hidden="true">' +
+        (b.avatar ? '<img src="' + esc(b.avatar) + '" alt="" width="30" height="30" loading="lazy" decoding="async" />' : b.emoji) + '</div>' +
         '<div><div class="bot-name">' + esc(b.name) + '</div>' +
         '<div class="bot-zone">' + z.emoji + ' ' + esc(z.name) + '</div></div></div>' +
         '<div class="bot-sched">' + esc(b.schedule.label) + '</div>' +
@@ -80,7 +81,8 @@
     if (!panel) return;
     panel.classList.remove('hidden');
     panel.innerHTML =
-      '<div class="auto-head" style="margin-bottom:8px"><div class="auto-emoji" aria-hidden="true">' + b.emoji + '</div>' +
+      '<div class="auto-head" style="margin-bottom:8px"><div class="auto-emoji"' + (b.avatar ? ' style="overflow:hidden;border-radius:50%;border-color:var(--gold-dim)"' : '') + ' aria-hidden="true">' +
+      (b.avatar ? '<img src="' + esc(b.avatar) + '" alt="" width="32" height="32" loading="lazy" decoding="async" />' : b.emoji) + '</div>' +
       '<div><div class="auto-name">' + esc(b.name) + ' · ' + esc(b.role) + '</div>' +
       '<div class="auto-sched">' + esc(zone ? zone.emoji + ' ' + zone.name : b.zone) + ' · ' + esc(b.schedule.label) + '</div></div>' +
       '<span class="auto-state ' + esc(b.status) + '" style="margin-left:auto;border:1px solid currentColor;border-radius:999px;padding:2px 8px;font-size:10.5px">' + esc(b.status) + '</span></div>' +
@@ -122,7 +124,7 @@
   function meetingSpeakers() {
     var speakers = [
       { name: 'JP', mark: 'JP', line: '오늘 회의는 12월 마무리입니다. 마감 3건과 케어테크 다음 단계만 결정합니다.' },
-      { name: 'ㅇ 인절미', mark: 'ㅇ', line: '제가 오늘 상태부터 정리해 드릴게요. 자동화는 5개 가동, 대기 3건입니다.' }
+      { name: '인절미', mark: '😊', line: '대표님, 오늘도 활짝 웃으며 시작할 준비 됐어요! 자동화는 5개 가동, 대기 3건입니다.' }
     ];
     D.bots.forEach(function (b) {
       speakers.push({
@@ -322,8 +324,12 @@
       /* 화자 접두어 [이름] 이 있으면 라벨로 분리 */
       var m = /^\[([^\]]+)\]\s*/.exec(text);
       if (m) { speaker = m[1]; text = text.slice(m[0].length); }
+      if (!speaker) speaker = '인절미';
     }
-    div.innerHTML = (speaker ? '<span class="speaker">' + esc(speaker) + '</span>' : '') + esc(text);
+    var face = (kind === 'bot' && speaker && speaker.indexOf('인절미') >= 0)
+      ? '<img class="speaker-face" src="./assets/secretary-avatar.png" alt="" width="17" height="17" loading="lazy" decoding="async" />'
+      : '';
+    div.innerHTML = (speaker ? '<span class="speaker">' + face + esc(speaker) + '</span>' : '') + esc(text);
     log.appendChild(div);
     log.scrollTop = log.scrollHeight;
   }
@@ -356,12 +362,12 @@
     }
 
     if (has('안녕', '반가', '누구', '소개')) {
-      return '[ㅇ 인절미]\n저는 대표님의 업무를 한 화면에서 챙기는 비서입니다. 현장·입찰·케어테크·자동화 현황을 보고, 오늘 할 일과 마감을 정리해 드립니다.\n[액션 아이템]\n아래 빠른 질문에서 "오늘 뭐부터 해야 해?"를 눌러 보세요.';
+      return '[인절미]\n안녕하세요, 대표님! 😊 저는 대표님의 업무를 한 화면에서 챙기는 비서 인절미입니다. 현장·입찰·케어테크·자동화 현황을 보고, 오늘 할 일과 마감을 정리해 드립니다.\n[액션 아이템]\n아래 빠른 질문에서 "오늘 뭐부터 해야 해?"를 눌러 보세요.';
     }
 
     if (has('오늘', '지금', '뭐부터', '우선')) {
       var items = todayItems();
-      lines.push('[ㅇ 인절미]\n오늘 일정은 ' + items.length + '건입니다.');
+      lines.push('[인절미]\n오늘 일정은 ' + items.length + '건입니다.');
       items.slice(0, 4).forEach(function (it) { lines.push('· ' + it.time + ' ' + it.title); });
       var nexts = D.projects.filter(function (p) { return p.status === '진행중'; })
         .sort(function (a, b) { return b.progress - a.progress; }).slice(0, 3);
@@ -373,7 +379,7 @@
 
     if (has('마감', '이번 주', '주간', '일정')) {
       var ds = soonDeadlines(4);
-      lines.push('[ㅇ 인절미]\n이번 주 마감은 ' + ds.length + '건입니다.');
+      lines.push('[인절미]\n이번 주 마감은 ' + ds.length + '건입니다.');
       ds.forEach(function (o) {
         lines.push('· ' + (o.d === 0 ? 'D-DAY' : 'D-' + o.d) + ' ' + o.x.title + ' (' + o.x.date.slice(5).replace('-', '/') + ')');
       });
@@ -406,7 +412,7 @@
     }
 
     if (has('자동화', '봇', '루틴', '스케줄')) {
-      lines.push('[ㅇ 인절미]\n자동화 파이프라인 ' + D.automations.length + '개 중 ' +
+      lines.push('[인절미]\n자동화 파이프라인 ' + D.automations.length + '개 중 ' +
         D.automations.filter(function (a) { return a.status === '가동'; }).length + '개가 가동 중입니다.');
       D.automations.forEach(function (a) {
         lines.push('· ' + a.emoji + ' ' + a.name + ' — ' + a.schedule.label + ' · ' + a.status);
@@ -425,7 +431,7 @@
     }
 
     if (has('요약', '전체', '상태', '현황', '정리')) {
-      lines.push('[ㅇ 인절미]\n전체 현황입니다. ' + statusOverview());
+      lines.push('[인절미]\n전체 현황입니다. ' + statusOverview());
       lines.push('[자동화]\n' + D.automations.filter(function (a) { return a.status === '가동'; }).length + '개 가동 · ' +
         D.automations.filter(function (a) { return a.status !== '가동'; }).length + '개 점검/대기');
       var ds = soonDeadlines(2);
@@ -435,7 +441,7 @@
     }
 
     /* 기본 */
-    lines.push('[ㅇ 인절미]\n"' + String(q).slice(0, 40) + '" — 대시보드 기준으로 답해 드릴게요.');
+    lines.push('[인절미]\n"' + String(q).slice(0, 40) + '" — 대시보드 기준으로 답해 드릴게요.');
     lines.push(statusOverview());
     lines.push('[도움말]\n오늘 일정 · 이번 주 마감 · 입찰 · 현장 · 케어테크 · 자동화 · SNS 중 하나를 말씀하시면 더 자세히 정리합니다.');
     return lines.join('\n');
@@ -582,7 +588,7 @@
       });
     }
 
-    appendMsg('bot', '[ㅇ 인절미]\n안녕하세요, 대표님. 오늘 현황을 준비해 두었습니다. ' + statusOverview() + '.\n[액션 아이템]\n"오늘 뭐부터 해야 해?"라고 물으시면 바로 순서를 잡아 드릴게요.', '');
+    appendMsg('bot', '[인절미]\n안녕하세요, 대표님! 😊 오늘도 기분 좋게 시작해요. ' + statusOverview() + ' 상태입니다.\n[액션 아이템]\n"오늘 뭐부터 해야 해?"라고 물으시면 바로 순서를 잡아 드릴게요.', '');
 
     var note = el('voice-note');
     if (note && !voice.supported) {
@@ -677,7 +683,7 @@
   function initInbox() {
     var target = el('inbox-target');
     if (target) {
-      target.innerHTML = '<option value="인절미">ㅇ 인절미</option>' +
+      target.innerHTML = '<option value="인절미">인절미</option>' +
         D.bots.map(function (b) { return '<option value="' + esc(b.name) + '">' + esc(b.name) + '</option>'; }).join('');
     }
     var form = el('inbox-form');
