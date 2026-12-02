@@ -1360,11 +1360,11 @@ const U = window.WELLCOP && window.WELLCOP.util;
       /* 블라인드 창 */
       const winTex = canvasTex(256, 256, (ctx, w, h) => {
         const grd = ctx.createLinearGradient(0, 0, 0, h);
-        grd.addColorStop(0, '#122a34'); grd.addColorStop(0.55, '#16333a'); grd.addColorStop(1, '#2b2620');
+        grd.addColorStop(0, '#152229'); grd.addColorStop(0.55, '#182b2e'); grd.addColorStop(1, '#241f1a');
         ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
         /* 도시 불빛 — 창밖 야경 */
         for (let i = 0; i < 260; i++) {
-          ctx.fillStyle = 'rgba(255,214,150,' + (0.12 + Math.random() * 0.45) + ')';
+          ctx.fillStyle = 'rgba(255,214,150,' + (0.08 + Math.random() * 0.3) + ')';
           ctx.fillRect(Math.random() * w, h * 0.42 + Math.random() * h * 0.56, 1.6, 1.6);
         }
         for (let i = 0; i < 12; i++) {
