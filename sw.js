@@ -21,6 +21,7 @@ var CORE_ASSETS = [
   './assets/cyworld.js',
   './assets/bots-voice.js',
   './assets/world3d.js',
+  './assets/pwa.js',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/icon-maskable-192.png',
