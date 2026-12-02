@@ -7,7 +7,7 @@
    ============================================================================ */
 'use strict';
 
-var CACHE_NAME = 'wellcop-lab-v1.5.2';
+var CACHE_NAME = 'wellcop-lab-v1.5.3';
 var CACHE_PREFIX = 'wellcop-lab-';
 var BASE_URL = new URL('./', self.location.href);
 var OFFLINE_URL = new URL('index.html', BASE_URL).href;

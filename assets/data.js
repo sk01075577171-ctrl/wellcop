@@ -21,7 +21,7 @@
       assistantFace: './assets/secretary-avatar.png',
       assistantMood: '오늘도 활짝, 생기 충전!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.5.2',
+      version: '1.5.3',
       season: '2026 Christmas Edition',
       updated: '2026-12-02'
     },
