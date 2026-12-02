@@ -700,7 +700,10 @@
       var t = e.target;
       if (t && t.matches && t.matches('[data-bd-check]')) {
         toggleCheck(t.getAttribute('data-bd-check'), Number(t.getAttribute('data-idx')));
+        return;
       }
+      /* 마감·개찰일은 고르는 즉시 저장합니다(‘저장하고 닫기’로 닫아도 남습니다) */
+      if (t && t.id === 'bd-modal-date' && openId) setDue(openId, t.value);
     });
 
     var add = $('bd-add'); if (add) add.addEventListener('click', openNew);
@@ -716,7 +719,12 @@
       renderGrid();
     });
     var close = $('bd-modal-close'); if (close) close.addEventListener('click', closeDetail);
-    var saveBtn = $('bd-modal-save'); if (saveBtn) saveBtn.addEventListener('click', closeDetail);
+    var saveBtn = $('bd-modal-save');
+    if (saveBtn) saveBtn.addEventListener('click', function () {
+      var d = $('bd-modal-date');
+      if (openId && d) setDue(openId, d.value);
+      closeDetail();
+    });
     var del = $('bd-modal-delete');
     if (del) del.addEventListener('click', function () { if (openId) deleteItem(openId); });
     var memo = $('bd-modal-memo');
