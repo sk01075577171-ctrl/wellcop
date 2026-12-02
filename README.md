@@ -50,6 +50,7 @@ python3 -m http.server 8000
 | 비서 | 음성 인식(ko-KR)·음성 출력, 내장 두뇌 / Worker / 개인 키 3모드, 화자 접두어 응답 |
 | 지시함 | 대기중·전달완료, GitHub Issue 등록, `피클 전달용 복사` |
 | 싸이월드 | TODAY IS · TODAY/TOTAL 카운터, Web Audio 합성 BGM, 미니 프로필, 일촌평 방명록, 미니룸 핫스팟 |
+| 대표실 바로가기 | `assets/data.js` 의 `links` 에 등록한 외부 사이트를 미니 프로필 카드·미니룸·3D 대표실 HUD에서 새 탭으로 엽니다 |
 
 ## 저장 위치
 
@@ -80,6 +81,9 @@ git push -u origin main
   progress:30, due:'2026-12-31', owner:'부장 J', people:['부장 J'],
   summary:'...', tasks:[{t:'...', done:false}], next:'...', tags:['...'], updated:'2026-12-02' }
 ```
+
+대표실 바로가기 링크는 `data.links` 배열에 `{ id, label, short, emoji, desc, url }`로 추가하면
+미니 프로필 카드·미니룸·3D 대표실 HUD에 함께 나타납니다.
 
 ## 라이선스
 

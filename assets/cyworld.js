@@ -617,6 +617,44 @@
     if (fb) fb.textContent = D.meta.title + ' v' + D.meta.version + ' · ' + D.meta.season + ' · 데이터 기준 ' + D.meta.updated;
   }
 
+  /* ------------------------------------------------------------------ 대표실 빠른 링크 */
+  /* 프로필 카드와 미니룸(대표실)에 D.links 의 바로가기를 그린다. 새 탭으로 연다. */
+  function renderLinks() {
+    var links = D.links || [];
+    if (!links.length) return;
+
+    var box = util.el('profile-links');
+    if (box) {
+      box.innerHTML = links.map(function (l) {
+        return '<a class="link-btn" href="' + util.esc(l.url) + '" target="_blank" rel="noopener noreferrer"' +
+          ' title="' + util.esc(l.label) + ' — 새 탭에서 열기">' +
+          '<span class="ico" aria-hidden="true">' + util.esc(l.emoji) + '</span>' +
+          '<span class="txt">' + util.esc(l.label) +
+          (l.desc ? '<small>' + util.esc(l.desc) + '</small>' : '') + '</span>' +
+          '<span class="out" aria-hidden="true">↗</span></a>';
+      }).join('');
+    }
+
+    /* 미니룸(대표실) 안 — 핫스팟 버튼과 같은 모양의 바로가기 */
+    var mini = util.el('miniroom');
+    if (mini) {
+      var spots = [{ left: 27, top: 75 }, { left: 21, top: 59 }, { left: 36, top: 84 }];
+      links.forEach(function (l, i) {
+        var s = spots[i % spots.length];
+        var a = document.createElement('a');
+        a.className = 'hotspot link';
+        a.href = l.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.left = s.left + '%';
+        a.style.top = s.top + '%';
+        a.title = l.label + ' — 새 탭에서 열기';
+        a.innerHTML = '<span aria-hidden="true">' + util.esc(l.emoji) + '</span><span>' + util.esc(l.short || l.label) + '</span>';
+        mini.appendChild(a);
+      });
+    }
+  }
+
   /* ------------------------------------------------------------------ 핫스팟/인쇄 */
   function initHotspots() {
     document.querySelectorAll('.hotspot').forEach(function (b) {
@@ -648,6 +686,7 @@
     renderWeek();
     renderAutomations();
     renderToday();
+    renderLinks();
     initHotspots();
     initModals();
     window.WELLCOP.render = {

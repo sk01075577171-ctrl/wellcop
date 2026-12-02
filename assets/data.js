@@ -19,7 +19,7 @@
       assistant: '인절미',
       assistantMark: 'ㅇ',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.0.0',
+      version: '1.0.1',
       season: '2026 Christmas Edition',
       updated: '2026-12-02'
     },
@@ -36,6 +36,19 @@
       region: '경남 양산 · 김해',
       followers: { goal: 10000, now: 1840 }
     },
+
+    /* ---------------------------------------------------------------- 대표실 빠른 링크 */
+    /* 외부 공개 사이트 주소만 둔다. 계정·비밀번호·개인 연락처는 넣지 않는다. */
+    links: [
+      {
+        id: 'gongsa',
+        label: '웰캅 공사일정',
+        short: '공사일정',
+        emoji: '📅',
+        desc: '현장 공사 일정표 열기',
+        url: 'https://wellcop-gongsa-schedule.sk01075577171.chatgpt.site/'
+      }
+    ],
 
     /* ---------------------------------------------------------------- 카테고리 */
     categories: [

@@ -1234,6 +1234,13 @@ const U = window.WELLCOP && window.WELLCOP.util;
       const c = window.WELLCOP.render ? window.WELLCOP.render.counts() : null;
       if (c) html += '<h5>현황</h5><p>진행 ' + c['진행중'] + ' · 대기 ' + c['대기'] + ' · 예정 ' + c['예정'] + ' · 완료 ' + c['완료'] + '</p>';
       html += '<h5>오늘의 우선순위</h5><ul>' + D.projects.filter(p => p.status === '진행중').slice(0, 3).map(p => '<li>' + escHtml(p.next) + '</li>').join('') + '</ul>';
+      const links = D.links || [];
+      if (links.length) {
+        html += '<h5>빠른 링크</h5><div class="hud-links">' + links.map(l =>
+          '<a href="' + escHtml(l.url) + '" target="_blank" rel="noopener noreferrer" title="' + escHtml(l.label) + ' — 새 탭에서 열기">' +
+          '<span aria-hidden="true">' + escHtml(l.emoji) + '</span><span>' + escHtml(l.label) + '</span>' +
+          '<span class="out" aria-hidden="true">↗</span></a>').join('') + '</div>';
+      }
       return html;
     }
     if (zoneId === 'aihub') {
