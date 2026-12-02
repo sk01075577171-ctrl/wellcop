@@ -155,7 +155,7 @@
 /* --- 공급자 */
 .qp-supplier{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:3mm}
 .qp-supplier th,.qp-supplier td{border:1px solid #9aa1ab;padding:1.4mm 2mm;font-size:8pt;vertical-align:middle;color:#111}
-.qp-supplier th{background:#f1f3f6;color:#1E293B;font-weight:600;text-align:center;letter-spacing:.03em}
+.qp-supplier th{background:#f1f3f6;color:#1E293B;font-weight:600;text-align:center;letter-spacing:0;white-space:nowrap;font-size:7.6pt}
 .qp-supplier .vert{width:9mm;background:#f1f3f6;text-align:center;font-weight:700;letter-spacing:.35em;
   writing-mode:vertical-rl;text-orientation:upright;padding:2mm 1mm}
 .qp-supplier .seal{position:relative;height:11mm;padding:1.6mm 2mm;color:#111;font-size:8pt;white-space:nowrap}
@@ -225,8 +225,12 @@
   body.quote-print .quote-stage{background:#fff !important;border:0 !important;padding:0 !important;border-radius:0 !important;overflow:visible !important}
   body.quote-print .quote-scale{display:block !important}
   body.quote-print .quote-doc{zoom:1 !important;transform:none !important}
-  body.quote-print .quote-page{box-shadow:none !important;border:0 !important;margin:0 !important;
-    width:210mm !important;min-height:297mm !important;page-break-after:always;break-after:page}
+  body.quote-print .quote-page{box-shadow:none !important;border:0 !important;margin:0 auto !important;
+    width:210mm !important;max-width:210mm !important;min-height:297mm !important;
+    padding:11mm 11mm 9mm !important;box-sizing:border-box !important;
+    page-break-after:always;break-after:page}
+  body.quote-print .quote-page.plan{padding:0 !important}
+  body.quote-print .quote-doc{width:210mm !important;margin:0 auto !important}
   body.quote-print .quote-page:last-child{page-break-after:auto;break-after:auto}
   body.quote-print .quote-page[data-page="plan"]{display:block !important}
   body.quote-print .quote-page[data-page="quote"]{display:block !important}

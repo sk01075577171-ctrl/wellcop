@@ -723,7 +723,7 @@
     g.fillStyle = '#1E293B'; g.fillRect(left, 87.4, right - left, 1.5);
 
     /* 도면 영역 */
-    var boxX = left, boxY = 100, boxW = right - left, boxH = 600;
+    var boxX = left, boxY = 98, boxW = right - left, boxH = 620;
     if (state.plan.img) {
       var fit = planFit(state.plan.w, state.plan.h, boxW - 2, boxH);
       var dx = boxX + fit.x, dy = boxY + fit.y, dw = fit.w, dh = fit.h;
@@ -802,8 +802,8 @@
       g.font = '700 10.5px "Malgun Gothic",sans-serif';
       g.fillText(row.n + ' ' + row.unit, boxX + 322, ry + 15);
       g.textAlign = 'left';
-      g.strokeStyle = '#e2e2e2'; g.beginPath(); g.moveTo(boxX, ry + 24); g.lineTo(boxX + 330, ry + 24); g.stroke();
-      ry += 25;
+      g.strokeStyle = '#e2e2e2'; g.beginPath(); g.moveTo(boxX, ry + 26); g.lineTo(boxX + 330, ry + 26); g.stroke();
+      ry += 28;
     });
     g.fillStyle = '#FDEEE3'; g.fillRect(boxX, ry, 330, 26);
     g.fillStyle = '#111'; g.font = '700 11px "Malgun Gothic",sans-serif';
@@ -845,10 +845,10 @@
     g.strokeStyle = '#1E293B'; g.lineWidth = 1; g.beginPath();
     g.moveTo(left, H - 58); g.lineTo(right, H - 58); g.stroke();
     g.fillStyle = '#444'; g.font = '8.6px "Malgun Gothic",sans-serif';
-    g.fillText('(주)웰캅   대표이사 ' + C.ceo + '   사업자등록번호 ' + C.biz + '   ' + C.addr + '   T. ' + C.tel, left, H - 42);
+    g.fillText('(주)웰캅   대표이사 ' + C.ceo + '   사업자등록번호 ' + C.biz + '   ' + C.addr + '   T. ' + C.tel, left, H - 40);
     g.textAlign = 'right';
-    g.fillStyle = '#777';
-    g.fillText('본 도면은 방역소독 용역 견적서의 첨부자료입니다.   ' + (m.form.client || ''), right, H - 42);
+    g.fillStyle = '#777'; g.font = '8.2px "Malgun Gothic",sans-serif';
+    g.fillText('본 도면은 방역소독 용역 견적서(2쪽)의 첨부자료입니다.' + (m.form.client ? '   ' + m.form.client : ''), right, H - 24);
     g.textAlign = 'left';
     return cnv;
   }
