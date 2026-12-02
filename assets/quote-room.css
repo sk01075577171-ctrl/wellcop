@@ -96,7 +96,7 @@
 .quote-page *{box-sizing:border-box}
 
 /* --- 1쪽 머리 */
-.qp-head{display:flex;align-items:flex-start;gap:6mm;margin-bottom:3.4mm}
+.qp-head{display:flex;align-items:flex-start;gap:6mm;margin-bottom:3mm}
 .qp-logo{width:34mm;flex:0 0 auto}
 .qp-logo img{width:100%;display:block}
 .qp-title-wrap{flex:1;text-align:center}
@@ -110,26 +110,26 @@
 
 /* --- 수신/발신 */
 .qp-parties{width:100%;border-collapse:collapse;margin-bottom:3.4mm;table-layout:fixed}
-.qp-parties th,.qp-parties td{border:1px solid #b9bec6;padding:1.8mm 2.4mm;font-size:8.6pt;vertical-align:middle}
+.qp-parties th,.qp-parties td{border:1px solid #b9bec6;padding:1.5mm 2.4mm;font-size:8.6pt;vertical-align:middle}
 .qp-parties th{width:17mm;background:#f1f3f6;color:#1E293B;font-weight:600;text-align:center;letter-spacing:.18em}
 .qp-parties td{color:#111}
 .qp-parties td i{font-style:normal;color:#555;font-size:7.8pt}
 
-.qp-lead{font-size:8.4pt;line-height:1.72;color:#1b1b1b;margin:0 0 1.6mm;padding-left:.2mm}
+.qp-lead{font-size:8.4pt;line-height:1.62;color:#1b1b1b;margin:0 0 1.2mm;padding-left:.2mm}
 .qp-unit{text-align:right;font-size:7.4pt;color:#444;margin:0 0 1.4mm}
 .qp-unit b{font-weight:600}
 
 /* --- 기본 정보 */
 .qp-info{width:100%;border-collapse:collapse;margin-bottom:2.6mm;table-layout:fixed}
-.qp-info th,.qp-info td{border:1px solid #b9bec6;padding:1.7mm 2.4mm;font-size:8.5pt;vertical-align:middle}
+.qp-info th,.qp-info td{border:1px solid #b9bec6;padding:1.45mm 2.4mm;font-size:8.5pt;vertical-align:middle}
 .qp-info th{width:24mm;text-align:center;letter-spacing:.3em;color:#1E293B;background:#f7f8fa;font-weight:600}
 .qp-info td{color:#111}
 
 /* --- 품목 표 */
 .qp-items{width:100%;border-collapse:collapse;margin-bottom:2.4mm;table-layout:fixed}
-.qp-items th{border:1px solid #9aa1ab;background:#1E293B;color:#fff;font-size:8pt;font-weight:600;
-  padding:1.8mm 1.4mm;text-align:center;letter-spacing:.04em}
-.qp-items td{border:1px solid #b9bec6;padding:1.35mm 1.6mm;font-size:8.2pt;vertical-align:middle;color:#111}
+.qp-items th{border:1px solid #9aa1ab;background:#1E293B;color:#fff;font-size:7.8pt;font-weight:600;
+  padding:1.6mm 1.2mm;text-align:center;letter-spacing:0;white-space:nowrap}
+.qp-items td{border:1px solid #b9bec6;padding:1.15mm 1.5mm;font-size:8.2pt;vertical-align:middle;color:#111}
 .qp-items td.c{text-align:center}
 .qp-items td.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .qp-items td.name{font-weight:600}
@@ -137,7 +137,7 @@
 
 /* --- 합계 표 */
 .qp-sum{width:100%;border-collapse:collapse;margin-bottom:2.6mm;table-layout:fixed}
-.qp-sum td{border:1px solid #b9bec6;padding:1.45mm 2.4mm;font-size:8.4pt;color:#111}
+.qp-sum td{border:1px solid #b9bec6;padding:1.2mm 2.4mm;font-size:8.4pt;color:#111}
 .qp-sum td.lbl{width:62%;letter-spacing:.06em}
 .qp-sum td.val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
 .qp-sum tr.total td{background:#FDEEE3;font-size:10.4pt;font-weight:800;color:#111;border-top:1.6px solid #F26B21}
@@ -145,7 +145,7 @@
 .qp-sum tr.muted td{color:#444;font-weight:400}
 
 /* --- 제공업무 */
-.qp-offer{border:1px solid #d8b79c;border-radius:1mm;padding:2mm 3mm 1.8mm;background:#fffdfb;margin-bottom:2.4mm}
+.qp-offer{border:1px solid #d8b79c;border-radius:1mm;padding:1.7mm 3mm 1.5mm;background:#fffdfb;margin-bottom:2.2mm}
 .qp-offer h4{margin:0 0 1.6mm;font-size:8.8pt;text-align:center;letter-spacing:.28em;color:#8a4b12;font-weight:700}
 .qp-offer p{margin:0 0 1mm;font-size:7.9pt;line-height:1.5;color:#222;position:relative;padding-left:3.4mm}
 .qp-offer p:last-child{margin-bottom:0}
@@ -154,7 +154,7 @@
 
 /* --- 공급자 */
 .qp-supplier{width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:3mm}
-.qp-supplier th,.qp-supplier td{border:1px solid #9aa1ab;padding:1.4mm 2mm;font-size:8pt;vertical-align:middle;color:#111}
+.qp-supplier th,.qp-supplier td{border:1px solid #9aa1ab;padding:1.2mm 2mm;font-size:8pt;vertical-align:middle;color:#111}
 .qp-supplier th{background:#f1f3f6;color:#1E293B;font-weight:600;text-align:center;letter-spacing:0;white-space:nowrap;font-size:7.6pt}
 .qp-supplier .vert{width:9mm;background:#f1f3f6;text-align:center;font-weight:700;letter-spacing:.35em;
   writing-mode:vertical-rl;text-orientation:upright;padding:2mm 1mm}
@@ -164,9 +164,9 @@
   width:11mm;height:11mm;object-fit:contain;opacity:.95;mix-blend-mode:multiply}
 
 /* --- 1쪽 꼬리 */
-.qp-slogan{background:#1E293B;color:#fff;text-align:center;font-size:10.4pt;font-weight:700;
-  letter-spacing:.06em;padding:2.3mm 3mm;margin-top:2.6mm}
-.qp-foot{display:flex;justify-content:center;gap:4mm;font-size:7.2pt;color:#555;margin-top:2mm;text-align:center}
+.qp-slogan{background:#1E293B;color:#fff;text-align:center;font-size:10.2pt;font-weight:700;
+  letter-spacing:.06em;padding:2mm 3mm;margin-top:2.2mm}
+.qp-foot{display:flex;justify-content:center;gap:4mm;font-size:7.2pt;color:#555;margin-top:1.6mm;text-align:center}
 
 /* --- 2쪽(평면도) */
 .quote-page.dense{font-size:8.2pt}

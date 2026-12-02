@@ -904,7 +904,7 @@
       return '<tr class="muted"><td class="lbl">' + esc(r[0]) + '</td><td class="val">' + esc(r[1]) + '</td></tr>';
     }).join('');
 
-    return '' +
+    return '<div class="qp-body">' +
       '<div class="qp-head">' +
       '<div class="qp-logo"><img src="' + C.logo + '" alt="wellcop" /></div>' +
       '<div class="qp-title-wrap"><h1 class="qp-title">견 적 서</h1>' +
@@ -960,7 +960,8 @@
       '</table>' +
 
       '<div class="qp-slogan">책임과 신뢰를 중심으로 고객님의 삶의 안전을 책임집니다.</div>' +
-      '<div class="qp-foot"><span>' + C.name + '</span><span>' + C.addr + '</span><span>T. ' + C.tel + '</span></div>';
+      '<div class="qp-foot"><span>' + C.name + '</span><span>' + C.addr + '</span><span>T. ' + C.tel + '</span></div>' +
+      '</div>';
   }
 
   /* ------------------------------------------------------------------ 렌더 */
@@ -992,7 +993,31 @@
     doc.className = 'quote-doc ' + (state.tab === 'plan' ? 'view-plan' : 'view-quote');
     doc.innerHTML = '<div class="quote-page' + (state.items.length > 7 ? ' dense' : '') + '" data-page="quote">' + quotePageHTML(m) + '</div>' + page2;
     el('q-doc-no').textContent = '문서번호 WC-QT-' + compactYmd(m.issue);
+    fitQuotePage();
     fitPreview();
+  }
+
+  /* 1쪽 내용이 A4 높이를 넘으면 글자 크기를 줄이지 않고 통째로 살짝 축소해 한 장에 담습니다. */
+  function fitQuotePage() {
+    var page = document.querySelector('#q-doc .quote-page[data-page="quote"]');
+    if (!page) return;
+    var body = page.querySelector('.qp-body');
+    if (!body) return;
+    body.style.transform = '';
+    body.style.width = '';
+    var wasHidden = page.style.display === 'none' || window.getComputedStyle(page).display === 'none';
+    if (wasHidden) page.style.display = 'block';
+    var cs = window.getComputedStyle(page);
+    var avail = page.clientHeight - parseFloat(cs.paddingTop || 0) - parseFloat(cs.paddingBottom || 0);
+    var need = body.scrollHeight;
+    if (!avail || !need) return;
+    if (need > avail + 2) {
+      var k = Math.max(0.72, avail / need);
+      body.style.transformOrigin = 'top left';
+      body.style.transform = 'scale(' + k.toFixed(4) + ')';
+      body.style.width = (100 / k).toFixed(2) + '%';
+    }
+    if (wasHidden) page.style.display = '';
   }
 
   function fitPreview() {
@@ -1089,6 +1114,7 @@
 
   /* ------------------------------------------------------------------ 인쇄 */
   function printDoc() {
+    try { fitQuotePage(); } catch (e) { }
     var style = document.createElement('style');
     style.id = 'q-print-style';
     /* @page 는 @media 안에 중첩하면 무시되므로 최상위 규칙으로 넣습니다. (인쇄에만 적용) */

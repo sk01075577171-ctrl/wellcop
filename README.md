@@ -124,7 +124,7 @@ python3 -m http.server 8765
 git push origin main
 ```
 
-`sw.js`의 `CACHE_NAME`(예: `wellcop-lab-v1.3.0`)은 배포할 때마다 함께 올립니다. 그래야 이미 설치한 앱이 새 화면을 받아 갑니다.
+`sw.js`의 `CACHE_NAME`(예: `wellcop-lab-v1.3.2`)은 배포할 때마다 함께 올립니다. 그래야 이미 설치한 앱이 새 화면을 받아 갑니다.
 
 1. 배포 후 라이브에서 콘솔 오류 0건, 3D 로딩, 인쇄 미리보기를 확인합니다.
 2. `manifest.webmanifest`·`sw.js`·아이콘이 200으로 응답하는지 확인합니다.
