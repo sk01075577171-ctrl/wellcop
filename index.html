@@ -159,8 +159,9 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .bgm-foot{display:flex;align-items:center;gap:8px;margin-top:8px;min-width:0}
 .bgm-foot input[type=range]{flex:1 1 auto;min-width:0;width:100%;accent-color:var(--gold);height:18px}
 .bgm-note{font-size:10.5px;color:rgba(246,239,225,.42);margin-top:6px;line-height:1.4}
-.cy-right{min-width:0;display:flex;flex-direction:column;gap:12px}
-.miniroom{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line-soft);background:#071c16;aspect-ratio:16/8.6}
+.cy-right{min-width:0;display:flex;flex-direction:column;gap:12px;align-self:stretch}
+.miniroom{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line-soft);background:#071c16;aspect-ratio:16/8.6;min-height:260px}
+@media (min-width:761px){.miniroom{flex:1 1 auto;aspect-ratio:auto}}
 .miniroom img{width:100%;height:100%;object-fit:cover;filter:saturate(1.02)}
 .miniroom-tag{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:8px;background:rgba(4,32,26,.72);
   border:1px solid var(--line-soft);font-size:11px;color:var(--gold-soft);letter-spacing:.08em}
@@ -171,7 +172,7 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .hotspot:hover,.hotspot:focus-visible{transform:translate(-50%,-50%) scale(1.06);background:rgba(217,178,106,.22);border-color:var(--gold)}
 .hotspot::after{content:"";position:absolute;inset:-4px;border-radius:999px;border:1px dashed rgba(217,178,106,.35);animation:hs 3s ease-in-out infinite}
 @keyframes hs{0%,100%{opacity:.3}50%{opacity:.85}}
-.cy-strip{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.cy-strip{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;align-items:start;grid-column:1 / -1}
 .cy-strip > *{min-width:0}
 .side-card{min-width:0}
 .today-list li,.gb-text,.p-summary,.auto-desc{overflow-wrap:anywhere}
@@ -420,16 +421,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   main{padding:12px 12px 60px}
   .kpi-grid{grid-template-columns:repeat(2,1fr)}
   .cy-grid{grid-template-columns:1fr}
-  .cy-left{flex-direction:row;flex-wrap:wrap}
-  .profile-card{flex:1;min-width:0}
-  .bgm{flex:1;min-width:0}
-  .cy-strip{grid-template-columns:1fr}
+  .cy-left{flex-direction:column}
+  .profile-card{width:100%}
+  .bgm{width:100%}
+  .cy-strip{grid-template-columns:1fr;grid-column:auto}
   .hotspot{white-space:nowrap;font-size:10px;padding:5px 8px}
   .kpi .k-value{font-size:25px}
   .project-grid,.auto-grid{grid-template-columns:1fr}
   .bot-grid{grid-template-columns:repeat(2,1fr)}
   .week-grid{grid-template-columns:repeat(7,minmax(112px,1fr));overflow-x:auto;padding-bottom:4px}
-  .miniroom{aspect-ratio:16/11}
+  .miniroom{aspect-ratio:16/11;min-height:0}
   .hotspot{font-size:10.5px;padding:6px 8px}
   .world-shell{height:62vh;min-height:340px}
   .zone-warp{bottom:8px}
@@ -550,7 +551,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
             <button class="hotspot" type="button" data-target="week" style="left:76%;top:26%">🕰️ 벽시계 · 이번 주</button>
             <button class="hotspot" type="button" data-target="guestbook" style="left:84%;top:56%">🌲 트리 · 일촌평</button>
           </div>
-          <div class="cy-strip">
+        </div>
+        <div class="cy-strip">
             <div class="side-card" style="background:rgba(0,0,0,.2)">
               <h4>오늘의 한 줄</h4>
               <ul class="today-list" id="today-list"></ul>
@@ -567,7 +569,6 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
           </div>
         </div>
       </div>
-    </div>
   </section>
 
   <!-- ============================================================ KPI -->
