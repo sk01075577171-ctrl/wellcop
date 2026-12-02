@@ -7,7 +7,7 @@
    ============================================================================ */
 'use strict';
 
-var CACHE_NAME = 'wellcop-lab-v1.5.4';
+var CACHE_NAME = 'wellcop-lab-v1.6.0';
 var CACHE_PREFIX = 'wellcop-lab-';
 var BASE_URL = new URL('./', self.location.href);
 var OFFLINE_URL = new URL('index.html', BASE_URL).href;
@@ -34,6 +34,8 @@ var CORE_ASSETS = [
   './assets/icon-maskable-512.png',
   './assets/apple-touch-icon.png',
   './assets/secretary-avatar.png',
+  './assets/secretary-smile.png',
+  './assets/secretary-cheer.png',
   './assets/wellcop-logo.png',
   './assets/wellcop-seal.png',
   './assets/sample-plan.png'

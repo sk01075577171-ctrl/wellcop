@@ -19,9 +19,14 @@
       assistant: '인절미',
       assistantMark: '😊',
       assistantFace: './assets/secretary-avatar.png',
-      assistantMood: '오늘도 활짝, 생기 충전!',
+      assistantFaces: [
+        { key: 'laugh', label: '웃음', src: './assets/secretary-avatar.png', mood: '😊 오늘도 대표님 곁에서 환하게 웃으며 함께해요!' },
+        { key: 'smile', label: '미소', src: './assets/secretary-smile.png', mood: '✨ 차분하고 멋지게, 대표님답게 해내실 거예요.' },
+        { key: 'cheer', label: '응원', src: './assets/secretary-cheer.png', mood: '💪 대표님 파이팅! 오늘도 든든하게 곁에서 응원할게요!' }
+      ],
+      assistantMood: '오늘도 대표님 곁에서 환하게 웃으며 함께해요!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.5.4',
+      version: '1.6.0',
       season: '2026 Christmas Edition',
       updated: '2026-12-02'
     },
