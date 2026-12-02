@@ -21,7 +21,7 @@
       assistantFace: './assets/secretary-avatar.png',
       assistantMood: '오늘도 활짝, 생기 충전!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.3.0',
+      version: '1.4.0',
       season: '2026 Christmas Edition',
       updated: '2026-12-02'
     },
@@ -648,7 +648,7 @@
         task: '마감 임박 스캔'
       },
       {
-        id: 'b-field', name: '현장·캘린더봇', emoji: '🛠️', zone: 'control', color: '#68c2e8',
+        id: 'b-field', name: '현장·캘린더봇', emoji: '🛠️', zone: 'gongsa', color: '#68c2e8',
         role: '현장·일정', schedule: { kind: 'daily', hour: 8, minute: 0, label: '매일 08:00' }, status: '가동',
         desc: '오늘 현장 일정과 인력 배치, 필요한 서류를 아침에 붙여 준다.',
         task: '오늘 현장 2건 확인'
@@ -678,14 +678,14 @@
         task: '구독 11건 점검'
       },
       {
-        id: 'b-sec', name: '보안·인증봇', emoji: '🔐', zone: 'aihub', color: '#c9a7ff',
+        id: 'b-sec', name: '보안·인증봇', emoji: '🔐', zone: 'legal', color: '#c9a7ff',
         role: '보안·인증', schedule: { kind: 'daily', hour: 6, minute: 30, label: '매일 06:30' }, status: '점검',
         desc: '인증서 만료, 새 로그인 알림, 비밀번호 재설정 요청을 확인한다.',
         task: '인증서 만료 D-5 확인'
       }
     ],
 
-    /* ---------------------------------------------------------------- 9개 존 */
+    /* ---------------------------------------------------------------- 12개 존 */
     zones: [
       { id: 'ceo', name: '웰캅 대표실', emoji: '🪑', desc: 'L자 책상 · 모니터 3대 · 노트북 2대 · 네온사인', focus: 'ceo' },
       { id: 'control', name: '현장·관제실', emoji: '📹', desc: 'CCTV 모니터월 · 보안관제 · 현장 일정', focus: 'control' },
@@ -696,7 +696,9 @@
       { id: 'care', name: '케어테크 R&D실', emoji: '🧩', desc: '치매 GPS · 실버케어 프로토타입', focus: 'care' },
       { id: 'aihub', name: 'AI 자동화 허브', emoji: '⚙️', desc: 'AI Studio · API · 피클 드라이브 보관함', focus: 'aihub' },
       { id: 'bid', name: '입찰·경영 전략실', emoji: '📊', desc: '나라장터 · 재무 · 인증 관리', focus: 'bid' },
-      { id: 'quote', name: '웰캅견적실', emoji: '📋', desc: '도면 · 견적 입력 · 공식 견적서 출력', focus: 'quote' }
+      { id: 'quote', name: '웰캅견적실', emoji: '📋', desc: '도면 · 견적 입력 · 공식 견적서 출력', focus: 'quote' },
+      { id: 'legal', name: '법인 갱신 관리', emoji: '⚖️', desc: '공동인증서 · 직접생산확인 · 경비업허가 · 임대차 D-Day', focus: 'legal' },
+      { id: 'gongsa', name: '웰캅 공사일정', emoji: '📅', desc: '현장 공사 일정표 · 진행 현황 · 공사일정 사이트', focus: 'gongsa' }
     ],
 
     /* ---------------------------------------------------------------- 방명록 씨앗 */

@@ -1,6 +1,6 @@
 /* ============================================================================
    WELLCOP LAB · world3d.js  (three.js r160 · 로컬 번들 · 외부 CDN 없음)
-   - 3×3 그리드 9개 존 + 브리지, 12월 크리스마스 장식(트리·선물·리스·가랜드·눈·산타모자)
+   - 4×3 그리드 12개 존 + 브리지, 12월 크리스마스 장식(트리·선물·리스·가랜드·눈·산타모자)
    - 드래그 회전 · 휠/핀치 줌 · 카메라 프리셋 · 조명 무드 · 자동 회전 · 전체화면
    - WASD/모바일 조이스틱 산책, 모니터·게시판 클릭 → HUD 패널
    - 양산 날씨(Open-Meteo → wttr.in 폴백)에 따라 하늘·비/눈 변경
@@ -195,7 +195,9 @@ const U = window.WELLCOP && window.WELLCOP.util;
     { id: 'care', col: 0, row: 2, floor: 0x20301f, accent: 0xa7e3a0 },
     { id: 'aihub', col: 1, row: 2, floor: 0x16222f, accent: 0x8fb7ff },
     { id: 'bid', col: 2, row: 2, floor: 0x2c2519, accent: 0xd9b26a },
-    { id: 'quote', col: 3, row: 1, floor: 0x262b22, accent: 0xd9b26a }
+    { id: 'quote', col: 3, row: 1, floor: 0x262b22, accent: 0xd9b26a },
+    { id: 'legal', col: 3, row: 0, floor: 0x2a2418, accent: 0xe8c67a },
+    { id: 'gongsa', col: 3, row: 2, floor: 0x1b2a33, accent: 0x7fb6d9 }
   ];
 
   const zones = {};
@@ -333,7 +335,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
           (c - (cols - 1) / 2) * (w + gap), 1.95 + r * (h + gap), baseZ);
         g.add(frame);
         const screenMat = new THREE.MeshStandardMaterial({
-          map: screenTexture(r === 0 && c === 0 ? [title || 'WELLCOP LAB', '실시간 관제 · 9개 존'] : ['LIVE', 'CAM ' + (r * cols + c + 1) + ' · 정상'],
+          map: screenTexture(r === 0 && c === 0 ? [title || 'WELLCOP LAB', '실시간 관제 · 12개 존'] : ['LIVE', 'CAM ' + (r * cols + c + 1) + ' · 정상'],
             '#7ee0b8'), emissive: new THREE.Color(0x2f9e7e), emissiveIntensity: 0.55, roughness: 0.6
         });
         const screen = box(w, h, 0.03, screenMat, (c - (cols - 1) / 2) * (w + gap), 1.95 + r * (h + gap), baseZ + 0.06);
@@ -863,6 +865,246 @@ const U = window.WELLCOP && window.WELLCOP.util;
       garland(g, 6.2, 3.3, -5.7);
       addInteractive(g, def, 0, 1.7, -3.8, '웰캅견적실 · 공식 견적서');
     }
+
+    /* ---------------------------------------------------------------- ⚖️ 법인 갱신 관리실 */
+    if (def.id === 'legal') {
+      backdrop(g, def, 6.9, 2.8);
+      const renewTex = canvasTex(860, 520, (ctx, w, h) => {
+        ctx.fillStyle = '#0d1f19'; ctx.fillRect(0, 0, w, h);
+        const gl = ctx.createLinearGradient(0, 0, 0, h);
+        gl.addColorStop(0, 'rgba(232,198,122,.14)'); gl.addColorStop(0.5, 'rgba(232,198,122,0)');
+        ctx.fillStyle = gl; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#e8c67a'; ctx.lineWidth = 5; ctx.strokeRect(16, 16, w - 32, h - 32);
+        ctx.fillStyle = '#f6efe1'; ctx.font = '700 40px system-ui, sans-serif';
+        ctx.fillText('법인 자격 · 인증 갱신', 44, 78);
+        ctx.fillStyle = 'rgba(232,198,122,.9)'; ctx.fillRect(44, 98, 380, 3);
+        ctx.fillStyle = 'rgba(246,239,225,.5)'; ctx.font = '20px system-ui, sans-serif';
+        ctx.fillText('D-Day 자동 계산 · 필요 서류 체크', 44, 128);
+        const rows = [
+          ['공동인증서', 'D-5', '#c8444c'],
+          ['직접생산확인 · 시설물경비', '확인', '#c8444c'],
+          ['직접생산확인 · 출입통제', '재발급', '#c8444c'],
+          ['경비업허가 대표자 변경', '진행', '#68c2e8'],
+          ['교육장 임대차계약', '갱신', '#e8c67a'],
+          ['SW·정보통신·소독 신고', '점검', '#7ee0b8']
+        ];
+        rows.forEach((r, i) => {
+          const y = 178 + i * 52;
+          ctx.fillStyle = 'rgba(246,239,225,.86)'; ctx.font = '23px system-ui, sans-serif';
+          ctx.fillText(r[0], 48, y);
+          ctx.font = '700 20px system-ui, sans-serif';
+          const tw = ctx.measureText(r[1]).width;
+          ctx.fillStyle = r[2];
+          ctx.fillRect(w - 70 - tw - 26, y - 25, tw + 34, 34);
+          ctx.fillStyle = '#0b1a15';
+          ctx.fillText(r[1], w - 70 - tw - 9, y);
+          ctx.strokeStyle = 'rgba(232,198,122,.18)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(44, y + 16); ctx.lineTo(w - 44, y + 16); ctx.stroke();
+        });
+        /* 인장 워터마크 */
+        ctx.globalAlpha = 0.12; ctx.strokeStyle = '#e8c67a'; ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.arc(w - 132, h - 96, 58, 0, Math.PI * 2); ctx.stroke();
+        ctx.globalAlpha = 1;
+      });
+      const board = box(5.0, 3.1, 0.1, new THREE.MeshStandardMaterial({
+        map: renewTex, emissive: new THREE.Color(0x3a2f14), emissiveIntensity: 0.45, roughness: 0.7
+      }), 0, 2.05, -5.6);
+      board.userData.interactive = true; board.userData.hud = true;
+      g.add(board);
+
+      /* 서류함 — 인증·계약 서류 */
+      for (let i = 0; i < 3; i++) {
+        g.add(box(1.5, 0.56, 0.92, mat('legalCab', 0x3a3325, { roughness: 0.8 }), -4.15, 0.28 + i * 0.58, -3.3));
+        g.add(box(1.24, 0.05, 0.05, mat('legalHandle', 0xe8c67a, { metalness: 0.7, roughness: 0.3 }), -4.15, 0.46 + i * 0.58, -2.82));
+        g.add(box(0.62, 0.08, 0.3, mat('legalLabel', 0xf6efe1), -4.15, 0.28 + i * 0.58, -2.76));
+      }
+      [0xa8232f, 0x2f9e7e, 0xd9b26a, 0x7c9cf0].forEach((c, i) => {
+        g.add(box(0.16, 0.3, 0.34, mat('legalFile' + i, c, { roughness: 0.85 }), -4.55 + i * 0.26, 1.98, -3.3));
+      });
+
+      /* 갱신 책상 + 서류 · 체크보드 */
+      g.add(box(3.9, 0.16, 1.4, mat('legalDesk', 0x3a2e22), 0, 1.0, 1.2));
+      [[-1.75, 0.65], [1.75, 0.65], [-1.75, 1.75], [1.75, 1.75]].forEach(([x, z]) => {
+        g.add(box(0.1, 1.0, 0.1, mat('legalLeg', 0x2f251b), x, 0.5, z));
+      });
+      for (let i = 0; i < 3; i++) {
+        g.add(box(0.52, 0.03, 0.74, mat('legalPaper', 0xf6f2e8), -1.1 + i * 0.72, 1.09, 1.2));
+        g.add(box(0.2, 0.02, 0.03, mat('legalInk', 0x8a8a8a), -1.1 + i * 0.72, 1.11, 1.02));
+      }
+      const clipTex = canvasTex(320, 240, (ctx, w, h) => {
+        ctx.fillStyle = '#f7f4ea'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#2a2a2a'; ctx.font = '600 22px system-ui, sans-serif';
+        ctx.fillText('서류 체크', 18, 34);
+        ctx.strokeStyle = '#bdbdbd'; ctx.strokeRect(14, 12, w - 28, h - 24);
+        ['인증서', '사업자등록', '허가증', '임대차'].forEach((t, i) => {
+          ctx.strokeStyle = '#8a8a8a'; ctx.lineWidth = 2; ctx.strokeRect(22, 58 + i * 40, 18, 18);
+          ctx.fillStyle = i < 2 ? '#2f8f6e' : '#666'; ctx.font = '18px system-ui, sans-serif';
+          ctx.fillText(t, 52, 73 + i * 40);
+          if (i < 2) { ctx.beginPath(); ctx.moveTo(24, 68 + i * 40); ctx.lineTo(30, 74 + i * 40); ctx.lineTo(38, 62 + i * 40); ctx.stroke(); }
+        });
+      });
+      const clip = box(0.72, 0.54, 0.04, new THREE.MeshStandardMaterial({ map: clipTex, roughness: 0.9 }), 1.35, 1.36, 1.05);
+      clip.rotation.x = -0.5;
+      g.add(clip);
+      g.add(box(0.82, 0.06, 0.6, mat('clipBoard', 0x6b5a45), 1.35, 1.12, 1.16));
+
+      /* 금빛 인장 메달 */
+      g.add(box(0.9, 0.95, 0.9, mat('legalPedestal', 0x2c2a20), 2.95, 0.48, 0.9));
+      const medal = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.09, 40), mat('legalSeal', 0xe8c67a, { metalness: 0.85, roughness: 0.2, emissive: 0x4a3510, emissiveIntensity: 0.22 }));
+      medal.rotation.x = Math.PI / 2;
+      medal.position.set(2.95, 1.62, 0.9);
+      g.add(medal);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.05, 10, 40), emissive(0xe8c67a, 0.45));
+      ring.position.set(2.95, 1.62, 0.9);
+      g.add(ring);
+      g.add(sphere(0.1, emissive(0xffe6a8, 0.7), 2.95, 1.62, 0.96));
+
+      /* 정의의 저울 */
+      const scale = new THREE.Group();
+      scale.add(cyl(0.2, 0.26, 0.08, 14, mat('scaleBase', 0x6b5a45), 0, 0.04, 0));
+      scale.add(cyl(0.035, 0.035, 1.55, 8, mat('scalePole', 0xe8c67a, { metalness: 0.75, roughness: 0.3 }), 0, 0.85, 0));
+      scale.add(box(1.5, 0.045, 0.045, mat('scaleBeam', 0xe8c67a, { metalness: 0.75, roughness: 0.3 }), 0, 1.62, 0));
+      [-0.68, 0.68].forEach(x => {
+        scale.add(box(0.012, 0.4, 0.012, mat('scaleWire', 0xd8d2c4), x, 1.4, 0));
+        scale.add(cyl(0.23, 0.23, 0.03, 16, mat('scalePan', 0xe8c67a, { metalness: 0.7, roughness: 0.35 }), x, 1.2, 0));
+        scale.add(box(0.14, 0.03, 0.14, mat('scaleWeight', 0x3a2e22), x, 1.24, 0));
+      });
+      scale.position.set(-3.35, 0, 1.5);
+      g.add(scale);
+
+      chair(0, 2.3, g, Math.PI);
+      plant(3.9, 3.6, g, 0.9);
+      tree(-4.6, 3.9, 0.6, g);
+      garland(g, 6.4, 3.35, -5.7);
+      addInteractive(g, def, 0, 1.8, -3.6, '법인 갱신 관리 · D-Day');
+    }
+
+    /* ---------------------------------------------------------------- 📅 웰캅 공사일정실 */
+    if (def.id === 'gongsa') {
+      backdrop(g, def, 7.0, 2.9);
+      const calTex = canvasTex(900, 560, (ctx, w, h) => {
+        ctx.fillStyle = '#0c1e26'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#7fb6d9'; ctx.lineWidth = 4; ctx.strokeRect(14, 14, w - 28, h - 28);
+        ctx.fillStyle = '#f6efe1'; ctx.font = '700 36px system-ui, sans-serif';
+        ctx.fillText('12월 공사일정', 40, 66);
+        ctx.fillStyle = 'rgba(127,182,217,.9)'; ctx.fillRect(40, 82, 250, 3);
+        ctx.fillStyle = 'rgba(246,239,225,.55)'; ctx.font = '19px system-ui, sans-serif';
+        ctx.fillText('WELLCOP · 현장 · 감리 · 준공', 40, 108);
+        const days = ['일', '월', '화', '수', '목', '금', '토'];
+        const gx = 40, gy = 132, cw = (w - 80) / 7, ch = 58;
+        days.forEach((d, i) => {
+          ctx.fillStyle = i === 0 ? '#d97b83' : (i === 6 ? '#8fb7ff' : 'rgba(246,239,225,.5)');
+          ctx.font = '600 18px system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(d, gx + cw * i + cw / 2, gy + 20);
+        });
+        /* 2026-12-01 is Tuesday */
+        const startPad = 2;
+        for (let d = 1; d <= 31; d++) {
+          const idx = startPad + d - 1;
+          const col = idx % 7, row = Math.floor(idx / 7);
+          const x = gx + col * cw, y = gy + 34 + row * ch;
+          const mark = [3, 5, 12, 19, 24].indexOf(d) !== -1;
+          if (mark) {
+            ctx.fillStyle = 'rgba(217,178,106,.16)';
+            ctx.fillRect(x + 3, y + 3, cw - 6, ch - 8);
+            ctx.strokeStyle = 'rgba(217,178,106,.5)'; ctx.strokeRect(x + 3, y + 3, cw - 6, ch - 8);
+          }
+          ctx.fillStyle = mark ? '#f3d59a' : 'rgba(246,239,225,.8)';
+          ctx.font = (mark ? '700 ' : '') + '18px system-ui, sans-serif'; ctx.textAlign = 'left';
+          ctx.fillText(String(d), x + 10, y + 24);
+          if (d === 5) { ctx.fillStyle = '#e8c67a'; ctx.font = '12px system-ui, sans-serif'; ctx.fillText('KICA', x + 10, y + 42); }
+          if (d === 12) { ctx.fillStyle = '#7ee0b8'; ctx.font = '12px system-ui, sans-serif'; ctx.fillText('준공', x + 10, y + 42); }
+          if (d === 19) { ctx.fillStyle = '#8fb7ff'; ctx.font = '12px system-ui, sans-serif'; ctx.fillText('감리', x + 10, y + 42); }
+          if (d === 24) { ctx.fillStyle = '#8fb7ff'; ctx.font = '12px system-ui, sans-serif'; ctx.fillText('이전', x + 10, y + 42); }
+        }
+        ctx.textAlign = 'left';
+      });
+      const cal = box(5.5, 3.42, 0.1, new THREE.MeshStandardMaterial({
+        map: calTex, emissive: new THREE.Color(0x1d3a4a), emissiveIntensity: 0.4, roughness: 0.75
+      }), -0.2, 2.2, -5.6);
+      cal.userData.interactive = true; cal.userData.hud = true;
+      g.add(cal);
+
+      /* 간트 보드 */
+      const ganttTex = canvasTex(420, 320, (ctx, w, h) => {
+        ctx.fillStyle = '#0a1d26'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#f6efe1'; ctx.font = '600 22px system-ui, sans-serif';
+        ctx.fillText('현장 진행률', 18, 34);
+        const rows = [['CCTV A단지', 0.72, '#7ee0b8'], ['정수장 B', 0.58, '#7fb6d9'], ['해지 답변 C', 0.9, '#e8c67a'], ['케어테크 MVP', 0.44, '#bde0b0']];
+        rows.forEach((r, i) => {
+          const y = 76 + i * 56;
+          ctx.fillStyle = 'rgba(246,239,225,.75)'; ctx.font = '16px system-ui, sans-serif';
+          ctx.fillText(r[0], 18, y);
+          ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(130, y - 12, 250, 10);
+          ctx.fillStyle = r[2]; ctx.fillRect(130, y - 12, 250 * r[1], 10);
+          ctx.fillStyle = 'rgba(246,239,225,.5)'; ctx.font = '14px system-ui, sans-serif';
+          ctx.fillText(Math.round(r[1] * 100) + '%', 388, y - 3);
+        });
+        ctx.strokeStyle = 'rgba(127,182,217,.35)'; ctx.lineWidth = 2; ctx.strokeRect(8, 8, w - 16, h - 16);
+      });
+      const gantt = box(2.3, 1.75, 0.06, new THREE.MeshStandardMaterial({ map: ganttTex, emissive: new THREE.Color(0x1d3a4a), emissiveIntensity: 0.35 }), 4.15, 2.0, -5.3);
+      gantt.rotation.y = -0.32;
+      gantt.userData.interactive = true; gantt.userData.hud = true;
+      g.add(gantt);
+
+      /* 현장 책상 · 도면통 · 안전모 */
+      g.add(box(3.8, 0.16, 1.35, mat('siteDesk', 0x3a2e22), 0, 1.0, 1.1));
+      [[-1.7, 0.6], [1.7, 0.6], [-1.7, 1.65], [1.7, 1.65]].forEach(([x, z]) => {
+        g.add(box(0.1, 1.0, 0.1, mat('siteLeg', 0x2f251b), x, 0.5, z));
+      });
+      const planTex = canvasTex(300, 210, (ctx, w, h) => {
+        ctx.fillStyle = '#e9eef0'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#4a6a80'; ctx.lineWidth = 2;
+        ctx.strokeRect(20, 20, 120, 80); ctx.strokeRect(160, 40, 110, 60);
+        ctx.strokeRect(30, 120, 220, 60);
+        [['#c8444c', 60, 50], ['#2f8f6e', 200, 70], ['#e8c67a', 120, 150]].forEach(([c, x, y]) => {
+          ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.fillStyle = '#5a6a74'; ctx.font = '14px system-ui, sans-serif'; ctx.fillText('현장 평면 · 1:200', 22, 200);
+      });
+      const plan = box(1.1, 0.78, 0.02, new THREE.MeshStandardMaterial({ map: planTex, roughness: 0.9 }), -0.7, 1.11, 0.95);
+      plan.rotation.x = -Math.PI / 2;
+      g.add(plan);
+      for (let i = 0; i < 3; i++) {
+        const tube = cyl(0.07, 0.07, 1.0, 10, mat('tube' + i, [0xd9d2c2, 0x7fb6d9, 0xe8c67a][i]), 0.6 + i * 0.16, 1.16, 1.3);
+        tube.rotation.z = Math.PI / 2;
+        tube.rotation.y = 0.25;
+        g.add(tube);
+      }
+      /* 안전모 */
+      const helmet = new THREE.Group();
+      helmet.add(cyl(0.34, 0.34, 0.05, 20, mat('helmetBrim', 0xf0c419, { roughness: 0.5 }), 0, 0.03, 0));
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.29, 18, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat('helmetDome', 0xf0c419, { roughness: 0.45 }));
+      dome.position.y = 0.05;
+      helmet.add(dome);
+      helmet.position.set(1.45, 1.12, 0.95);
+      g.add(helmet);
+
+      /* 라바콘 · 바리케이드 */
+      [[-4.3, 3.6], [-3.6, 4.35], [4.4, 3.9]].forEach(([x, z], i) => {
+        const c = new THREE.Group();
+        c.add(box(0.58, 0.05, 0.58, mat('coneBase', 0x2a2a2a), 0, 0.03, 0));
+        c.add(cyl(0.04, 0.26, 0.7, 16, mat('coneBody', 0xd96a2b, { roughness: 0.8 }), 0, 0.4, 0));
+        c.add(cyl(0.13, 0.17, 0.12, 16, mat('coneStripe', 0xf6efe1), 0, 0.44, 0));
+        c.position.set(x, 0, z);
+        c.rotation.y = i * 0.7;
+        g.add(c);
+      });
+      const bar = new THREE.Group();
+      bar.add(box(1.6, 0.16, 0.1, mat('barBoard', 0xf0c419), 0, 0.95, 0));
+      bar.add(box(1.6, 0.16, 0.11, mat('barStripe', 0x2a2a2a), 0, 1.1, 0));
+      bar.add(box(0.07, 1.0, 0.07, mat('barLeg', 0x3a3a3a), -0.72, 0.5, 0));
+      bar.add(box(0.07, 1.0, 0.07, mat('barLeg', 0x3a3a3a), 0.72, 0.5, 0));
+      bar.position.set(4.55, 0, 3.9);
+      bar.rotation.y = -0.4;
+      g.add(bar);
+
+      chair(0, 2.25, g, Math.PI);
+      plant(-4.8, 3.0, g, 0.9);
+      tree(4.7, 4.4, 0.55, g);
+      garland(g, 6.4, 3.45, -5.7);
+      addInteractive(g, def, 0, 1.9, -3.7, '웰캅 공사일정 · 현장');
+    }
   }
 
   /* 클릭용 투명 판 (존 전체 클릭) */
@@ -879,6 +1121,134 @@ const U = window.WELLCOP && window.WELLCOP.util;
     hb.userData.title = title;
     group.add(hb);
     hitboxes[def.id] = hb;
+  }
+
+  /* ---------------------------------------------------------------- 부서 공통 드레싱 */
+  function accentHex(c) { return '#' + ('000000' + c.toString(16)).slice(-6); }
+
+  function trophy(x, z, parent, s) {
+    const g = new THREE.Group();
+    g.add(cyl(0.22 * s, 0.26 * s, 0.06 * s, 16, mat('trophyBase', 0x2a2a2a, { metalness: 0.4 }), 0, 0.03 * s, 0));
+    g.add(cyl(0.035 * s, 0.055 * s, 0.16 * s, 10, mat('trophyStem', 0xd9b26a, { metalness: 0.85, roughness: 0.25 }), 0, 0.14 * s, 0));
+    const cup = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.18 * s, 0.09 * s, 0.24 * s, 16, 1, true),
+      mat('trophyCup', 0xe8c67a, { metalness: 0.9, roughness: 0.2, side: THREE.DoubleSide, emissive: 0x5a3f10, emissiveIntensity: 0.25 })
+    );
+    cup.position.y = 0.34 * s;
+    g.add(cup);
+    g.add(sphere(0.045 * s, emissive(0xffe6a8, 1.2), 0, 0.49 * s, 0));
+    g.position.set(x, 0, z);
+    parent.add(g);
+    return g;
+  }
+
+  /* 바닥 러그 · 포인트 조명 · 전면 명패 · 볼라드 — 12개 존 공통 */
+  function dressZone(g, def) {
+    const meta = D.zones.filter(z => z.id === def.id)[0] || { name: def.id, emoji: '•' };
+    const rug = new THREE.Mesh(
+      new THREE.CircleGeometry(3.3, 44),
+      new THREE.MeshStandardMaterial({
+        color: def.accent, transparent: true, opacity: 0.055, roughness: 1,
+        emissive: new THREE.Color(def.accent), emissiveIntensity: 0.18, depthWrite: false
+      })
+    );
+    rug.rotation.x = -Math.PI / 2;
+    rug.scale.set(1, 0.7, 1);
+    rug.position.set(0, 0.05, 1.0);
+    g.add(rug);
+
+    const pl = new THREE.PointLight(def.accent, 0.7, 13, 2);
+    pl.position.set(0, 3.25, 1.2);
+    g.add(pl);
+
+    const plaqueTex = canvasTex(680, 170, (ctx, w, h) => {
+      ctx.fillStyle = 'rgba(4,32,26,.94)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = accentHex(def.accent);
+      ctx.lineWidth = 4;
+      ctx.strokeRect(6, 6, w - 12, h - 12);
+      ctx.fillStyle = 'rgba(255,255,255,.06)';
+      ctx.fillRect(10, 10, w - 20, 26);
+      ctx.fillStyle = '#f6efe1';
+      ctx.font = '600 46px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(meta.emoji + '  ' + meta.name, w / 2, h / 2 + 8);
+    });
+    const plaque = box(3.1, 0.78, 0.08, new THREE.MeshStandardMaterial({
+      map: plaqueTex, emissive: new THREE.Color(def.accent), emissiveIntensity: 0.32, roughness: 0.65
+    }), 0, 0.52, 6.58);
+    g.add(plaque);
+
+    [-5.95, 5.95].forEach(x => {
+      g.add(cyl(0.05, 0.07, 0.72, 8, mat('bollard', 0x24322c, { metalness: 0.3 }), x, 0.36, 5.7));
+      g.add(sphere(0.09, emissive(def.accent, 1.3), x, 0.78, 5.7));
+      g.add(cyl(0.16, 0.18, 0.05, 12, mat('bollardBase', 0x1b2822), x, 0.03, 5.7));
+    });
+  }
+
+  /* 부서별 개성 소품 */
+  function zoneProps(g, def) {
+    if (def.id === 'control') {
+      const t = new THREE.Group();
+      t.add(box(0.5, 0.08, 0.5, mat('towerBase', 0x222a2c), 0, 0.04, 0));
+      t.add(cyl(0.06, 0.1, 3.9, 8, mat('towerPole', 0x2c3638, { metalness: 0.4 }), 0, 1.95, 0));
+      for (let i = 0; i < 2; i++) {
+        const cam = box(0.44, 0.26, 0.3, mat('towerCam', 0xdfe3e2, { metalness: 0.35 }), 0.18, 3.15 + i * 0.36, 0);
+        cam.rotation.y = -0.6;
+        t.add(cam);
+        t.add(cyl(0.07, 0.09, 0.16, 10, mat('towerLens', 0x0e1618, { metalness: 0.6 }), 0.4, 3.15 + i * 0.36, 0.05).rotateZ(Math.PI / 2));
+      }
+      t.add(sphere(0.05, emissive(0xff5a5a, 1.4), 0, 3.95, 0));
+      t.position.set(5.0, 0, 4.5);
+      g.add(t);
+
+      /* 방역·소독 장비 코너 — 분무기 · 안전 실드 */
+      const spray = new THREE.Group();
+      spray.add(box(0.46, 0.32, 0.36, mat('sprayBody', 0x2f6b5a, { metalness: 0.25 }), 0, 0.16, 0));
+      spray.add(cyl(0.15, 0.15, 0.4, 14, mat('sprayTank', 0xd7e2de, { roughness: 0.5 }), 0, 0.52, 0));
+      spray.add(cyl(0.025, 0.025, 0.52, 8, mat('sprayWand', 0x9aa2a0, { metalness: 0.6 }), 0.24, 0.7, 0));
+      spray.add(box(0.02, 0.02, 0.24, mat('sprayWand', 0x9aa2a0, { metalness: 0.6 }), 0.24, 0.95, 0.11));
+      spray.add(box(0.1, 0.04, 0.05, mat('sprayGrip', 0x2a2a2a), 0.24, 0.86, -0.02));
+      spray.position.set(-4.5, 0, 4.3);
+      spray.rotation.y = 0.5;
+      g.add(spray);
+      const shield = new THREE.Mesh(
+        new THREE.CircleGeometry(0.5, 24),
+        new THREE.MeshStandardMaterial({ color: 0xa7e3e0, transparent: true, opacity: 0.3, side: THREE.DoubleSide, emissive: 0x2f6b5a, emissiveIntensity: 0.25, depthWrite: false })
+      );
+      shield.position.set(-5.35, 0.95, 3.85);
+      shield.rotation.y = 0.7;
+      g.add(shield);
+      g.add(cyl(0.55, 0.55, 0.04, 24, mat('shieldRim', 0xd9b26a, { metalness: 0.6 }), -5.35, 0.95, 3.85).rotateX(Math.PI / 2).rotateY(0.7));
+      g.add(box(0.06, 0.6, 0.06, mat('shieldStand', 0x2a3232), -5.55, 0.3, 3.7));
+    }
+    if (def.id === 'ceo') {
+      g.add(box(0.86, 0.92, 0.6, mat('trophyCab', 0x3a2a1e), 3.9, 0.46, -2.2));
+      const tr = trophy(3.9, -2.2, g, 1.25);
+      tr.position.y = 0.92;
+    }
+    if (def.id === 'bid') {
+      g.add(box(0.8, 0.9, 0.58, mat('trophyCab2', 0x3a2f22), -4.1, 0.45, 2.9));
+      const tr = trophy(-4.1, 2.9, g, 1.1);
+      tr.position.y = 0.9;
+    }
+    if (def.id === 'gongsa') {
+      /* 배선함 · 케이블 스풀 — 정보통신·공사 현장 소품 */
+      g.add(box(0.82, 1.1, 0.38, mat('junction', 0x8b9280, { metalness: 0.35, roughness: 0.6 }), -4.75, 0.55, -1.5));
+      g.add(box(0.66, 0.8, 0.03, mat('junctionDoor', 0x9ba290, { metalness: 0.3 }), -4.75, 0.55, -1.29));
+      g.add(box(0.5, 0.06, 0.02, mat('junctionLabel', 0xe8c67a), -4.75, 0.78, -1.27));
+      const spool = cyl(0.46, 0.46, 0.34, 18, mat('spool', 0x4a3a28, { roughness: 0.8 }), 4.55, 0.48, -1.1);
+      spool.rotation.z = Math.PI / 2;
+      g.add(spool);
+      g.add(cyl(0.2, 0.2, 0.36, 14, mat('cable', 0x1a1a1a), 4.55, 0.48, -1.1).rotateZ(Math.PI / 2));
+      g.add(cyl(0.06, 0.06, 0.9, 8, mat('spoolAxle', 0x8d7642, { metalness: 0.5 }), 4.55, 0.05, -1.1).rotateZ(Math.PI / 2));
+    }
+    if (def.id === 'school') {
+      [[0.5, 0.04, 0.34, 0x7c4b3a], [0.46, 0.05, 0.32, 0x3f5d4a], [0.42, 0.04, 0.3, 0x8d7642]].forEach((b, i) => {
+        g.add(box(b[0], b[1], b[2], mat('schBook' + i, b[3]), 3.9, 0.86 + i * 0.05, -2.5));
+      });
+    }
   }
 
   /* ---------------------------------------------------------------- 브리지 */
@@ -1170,6 +1540,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
   ZONE_DEFS.forEach(def => {
     const g = buildPlatform(def);
     furnish(def, g);
+    dressZone(g, def);
+    zoneProps(g, def);
     world.add(g);
     zones[def.id] = g;
     /* 존 이름 라벨 */
@@ -1196,13 +1568,13 @@ const U = window.WELLCOP && window.WELLCOP.util;
   /* ---------------------------------------------------------------- 카메라 컨트롤 */
   const cam = {
     theta: Math.PI * 0.25,
-    phi: 0.9,
-    radius: 50,
+    phi: 0.74,
+    radius: 92,
     tTheta: Math.PI * 0.25,
-    tPhi: 0.9,
-    tRadius: 50,
-    target: new THREE.Vector3(0, 0.8, 0),
-    tTarget: new THREE.Vector3(0, 0.8, 0),
+    tPhi: 0.74,
+    tRadius: 92,
+    target: new THREE.Vector3(7.5, 1.6, 0),
+    tTarget: new THREE.Vector3(7.5, 1.6, 0),
     autoRotate: false
   };
   let dragging = false, lastX = 0, lastY = 0, moved = 0;
@@ -1211,6 +1583,12 @@ const U = window.WELLCOP && window.WELLCOP.util;
   const fit = (base) => {
     const a = camera.aspect || 1;
     return base * Math.min(1.9, Math.pow(1.2 / Math.max(a, 0.5), 0.65));
+  };
+
+  /* 전체 보기 거리 — 12개 존이 화면 안에 모두 들어오게, 좁은 화면은 더 멀리 */
+  const fitOverview = () => {
+    const a = camera.aspect || 1;
+    return 104 * Math.max(1, 1.05 / Math.max(a, 0.5));
   };
 
   function applyCamera(dt) {
@@ -1317,6 +1695,24 @@ const U = window.WELLCOP && window.WELLCOP.util;
       html += '<div class="hud-links"><a href="#quote" data-goto="quote"><span aria-hidden="true">📋</span><span>웰캅견적실 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
       return html;
     }
+    if (zoneId === 'legal') {
+      const R = window.WELLCOP && window.WELLCOP.renewal;
+      if (R) {
+        return '<p>' + escHtml(meta.desc) + '</p>' + R.hudHtml();
+      }
+      html += '<h5>갱신 항목</h5><p>공동인증서 · 직접생산확인 · 경비업허가 · 임대차계약을 D-Day로 관리합니다.</p>';
+      html += '<div class="hud-links"><a href="#renewal" data-goto="renewal"><span aria-hidden="true">⚖️</span><span>법인 갱신 관리 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      return html;
+    }
+    if (zoneId === 'gongsa') {
+      const live = D.projects.filter(p => p.status === '진행중').slice(0, 4);
+      html += '<h5>진행 중 현장</h5><ul>' + live.map(p =>
+        '<li>' + escHtml(p.title) + ' — ' + p.progress + '% · ' + escHtml(ddayShort(p.due)) + '</li>').join('') + '</ul>';
+      html += '<h5>공사일정 표</h5><p>현장 일정·도면·견적 자료함은 공사일정 사이트에서 최신으로 열립니다.</p>';
+      html += '<div class="hud-links"><a href="https://wellcop-gongsa-schedule.sk01075577171.chatgpt.site/" target="_blank" rel="noopener noreferrer" title="웰캅 공사일정 — 새 탭에서 열기">' +
+        '<span aria-hidden="true">📅</span><span>웰캅 공사일정 표 열기</span><span class="out" aria-hidden="true">↗</span></a></div>';
+      return html;
+    }
     if (zoneId === 'aihub') {
       html += '<h5>자동화 파이프라인</h5><ul>' + D.automations.map(a => '<li>' + a.emoji + ' ' + escHtml(a.name) + ' — ' + a.status + ' · ' + escHtml(a.schedule.label) + '</li>').join('') + '</ul>';
       return html;
@@ -1332,6 +1728,18 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   function escHtml(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function ddayShort(iso) {
+    if (!iso) return '일정 미정';
+    const p = String(iso).split('-');
+    if (p.length !== 3) return iso;
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    const v = Math.round((d.getTime() - today.getTime()) / 86400000);
+    if (v === 0) return 'D-DAY';
+    return v > 0 ? 'D-' + v : 'D+' + Math.abs(v);
   }
 
   function showHud(zoneId, title) {
@@ -1403,10 +1811,20 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   function overview() {
     setLabels(null);
-    cam.tTarget.set(0, 0.8, 0);
-    cam.tRadius = fit(56);
-    cam.tPhi = 0.9;
+    const xs = ZONE_DEFS.map(d => (d.col - 1) * SPACING);
+    const zs = ZONE_DEFS.map(d => (d.row - 1) * SPACING);
+    const cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2;
+    const cz = (Math.min.apply(null, zs) + Math.max.apply(null, zs)) / 2;
+    cam.tTarget.set(cx, 1.6, cz);
+    cam.tRadius = fitOverview();
+    cam.tPhi = 0.74;
     cam.tTheta = Math.PI * 0.25;
+    /* ‘전체 보기’는 한 번에 맞춰 보여 줍니다(긴 카메라 이동 없이). */
+    cam.target.set(cx, 1.6, cz);
+    cam.radius = cam.tRadius;
+    cam.phi = cam.tPhi;
+    cam.theta = cam.tTheta;
+    setLabels(null);
     const hud = $('world-hud');
     if (hud) hud.classList.remove('show');
     document.querySelectorAll('#zone-warp [data-zone]').forEach(b => b.setAttribute('aria-pressed', 'false'));
@@ -1528,7 +1946,12 @@ const U = window.WELLCOP && window.WELLCOP.util;
       warp.innerHTML = '<button class="wbtn" type="button" data-overview="1">🗺️ 전체</button>' +
         D.zones.map(z => '<button class="wbtn" type="button" data-zone="' + z.id + '">' + z.emoji + ' ' + escHtml(z.name) + '</button>').join('');
       warp.querySelectorAll('[data-zone]').forEach(b => {
-        b.addEventListener('click', () => focusZone(b.getAttribute('data-zone')));
+        b.addEventListener('click', () => {
+          const id = b.getAttribute('data-zone');
+          focusZone(id);
+          const meta = D.zones.filter(z => z.id === id)[0];
+          showHud(id, meta ? meta.emoji + ' ' + meta.name : undefined);
+        });
       });
       warp.querySelector('[data-overview]').addEventListener('click', overview);
     }
@@ -1767,8 +2190,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   /* ---------------------------------------------------------------- 시작 */
   applyMood(0);
-  cam.radius = fit(56);
-  cam.tRadius = fit(56);
+  cam.radius = fitOverview();
+  cam.tRadius = fitOverview();
   applyCamera(0);
   initUi();
   fetchWeather();
