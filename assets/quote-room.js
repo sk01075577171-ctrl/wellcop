@@ -723,7 +723,7 @@
     g.fillStyle = '#1E293B'; g.fillRect(left, 87.4, right - left, 1.5);
 
     /* 도면 영역 */
-    var boxX = left, boxY = 98, boxW = right - left, boxH = 620;
+    var boxX = left, boxY = 96, boxW = right - left, boxH = 700;
     if (state.plan.img) {
       var fit = planFit(state.plan.w, state.plan.h, boxW - 2, boxH);
       var dx = boxX + fit.x, dy = boxY + fit.y, dw = fit.w, dh = fit.h;
@@ -802,8 +802,8 @@
       g.font = '700 10.5px "Malgun Gothic",sans-serif';
       g.fillText(row.n + ' ' + row.unit, boxX + 322, ry + 15);
       g.textAlign = 'left';
-      g.strokeStyle = '#e2e2e2'; g.beginPath(); g.moveTo(boxX, ry + 26); g.lineTo(boxX + 330, ry + 26); g.stroke();
-      ry += 28;
+      g.strokeStyle = '#e2e2e2'; g.beginPath(); g.moveTo(boxX, ry + 27); g.lineTo(boxX + 330, ry + 27); g.stroke();
+      ry += 30;
     });
     g.fillStyle = '#FDEEE3'; g.fillRect(boxX, ry, 330, 26);
     g.fillStyle = '#111'; g.font = '700 11px "Malgun Gothic",sans-serif';
@@ -827,7 +827,7 @@
     ];
     var by = ly + 46;
     g.fillStyle = '#222'; g.font = '9.6px "Malgun Gothic",sans-serif';
-    lines.forEach(function (ln) { g.fillText(ln, rx + 10, by); by += 15; });
+    lines.forEach(function (ln) { g.fillText(ln, rx + 10, by); by += 17; });
 
     by += 6;
     g.fillStyle = '#1E293B'; g.font = '700 10.5px "Malgun Gothic",sans-serif';

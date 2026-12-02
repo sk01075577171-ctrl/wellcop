@@ -5,6 +5,7 @@
    ========================================================================== */
 
 /* ------------------------------------------------------------------ 방 */
+#quote{scroll-margin-top:104px}
 .quote-room{display:grid;gap:14px}
 .quote-room .qcard{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.022));
   border:1px solid var(--line-soft);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow);min-width:0}
