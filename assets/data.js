@@ -19,7 +19,7 @@
       assistant: '인절미',
       assistantMark: 'ㅇ',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.1.0',
+      version: '1.2.0',
       season: '2026 Christmas Edition',
       updated: '2026-12-02'
     },

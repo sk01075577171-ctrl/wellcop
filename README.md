@@ -2,21 +2,44 @@
 
 박재필 대표 · AI 비서 인절미의 **개인 업무 현황판**. 현장·입찰·케어테크·AI 자동화를 한 화면에서 보고, 3D 미니월드에서 9개 존과 미니봇 10종을 움직이며, 비서에게 말로 지시할 수 있는 정적 웹앱입니다.
 
+- **홈 화면 앱(PWA)** — APK 없이 갤럭시 홈 화면·PC 바탕화면에 설치해 주소창 없는 앱으로 열립니다. 서비스 워커가 화면을 캐시해 오프라인에서도 열립니다.
 - **외부 CDN 0개** — three.js r160은 `assets/vendor/three/`에 직접 번들, 웹폰트 없이 시스템 폰트만 사용.
 - **민감정보 0건** — 연락처·주소·계좌·이메일·사업자번호·계정·직원 실명·고객사 실명을 넣지 않았습니다. 고객사는 `비공개 고객사 A(공동주택)`처럼, 사람은 `부장 J · 교수 Y · 대표 H`처럼 역할+이니셜로만 표기합니다.
 - **2026 크리스마스 에디션** — 딥 에메랄드·골드·크림슨 팔레트, canvas 눈(`prefers-reduced-motion`이면 정지), 3D 방마다 트리·선물·리스·가랜드·산타모자.
 - **인쇄 최적화** — `@media print`에서 3D·대화·눈을 숨기고 A4 카드형 요약으로 출력.
+
+## 📲 홈 화면 앱으로 설치 (v1.2.0)
+
+설치 파일(APK) 없이 브라우저에서 바로 설치합니다. 주소는 **<https://sk01075577171-ctrl.github.io/wellcop/>** 하나입니다.
+
+| 기기 | 방법 |
+| --- | --- |
+| **갤럭시 (Chrome)** | 페이지 오른쪽 위 `⋮` → **앱 설치**(또는 **홈 화면에 추가**) → **설치** |
+| **갤럭시 (삼성 인터넷)** | 오른쪽 아래 `≡` → **현재 페이지 추가** → **홈 화면에 추가** → **추가** |
+| **아이폰 (Safari만)** | 아래 **공유**(⬆️) → **홈 화면에 추가** → **추가** |
+| **PC (Chrome)** | 주소창 오른쪽 **설치 아이콘**(모니터↓) 또는 `⋮` → **저장 및 공유** → **앱 설치** |
+| **PC (Edge)** | 오른쪽 위 `⋯` → **앱** → **이 사이트를 앱으로 설치** |
+
+화면 헤더의 **📲 앱 설치** 버튼을 누르면 설치 창이 뜨거나, 기기에 맞는 위 순서를 화면에서 바로 안내합니다. 설치 후에는 주소창 없이 전체 화면으로 열리고, 한 번 열어 둔 화면은 인터넷이 끊겨도 보입니다.
 
 ## 파일 구조
 
 ```
 wellcop/
 ├── index.html                 단일 진입점 (모바일 우선 반응형, 인쇄용 스타일 포함)
+├── manifest.webmanifest       PWA 앱 정보 (이름·아이콘·시작 주소·테마색·바로가기)
+├── sw.js                      서비스 워커 (정적 셸 캐시 + 오프라인 폴백)
 ├── assets/
 │   ├── data.js                프로젝트·KPI·타임라인·자동화·방명록·봇/존 메타데이터
 │   ├── cyworld.js             싸이월드 프레임(카운터·BGM·미니룸 핫스팟·방명록) + 현황판 렌더링
 │   ├── world3d.js             three.js r160 3D 미니월드 (9존·브리지·캐릭터·봇·날씨)
 │   ├── bots-voice.js          미니봇 10종·회의 소집·음성 입출력·지시함·AI 두뇌
+│   ├── pwa.js                 앱 설치 버튼·기기별 설치 안내·서비스 워커 등록
+│   ├── icon-192.png           앱 아이콘 192 (any)
+│   ├── icon-512.png           앱 아이콘 512 (any)
+│   ├── icon-maskable-192.png  앱 아이콘 192 (maskable — 안드로이드 적응형)
+│   ├── icon-maskable-512.png  앱 아이콘 512 (maskable)
+│   ├── apple-touch-icon.png   아이폰 홈 화면 아이콘 180
 │   ├── miniroom.png           미니룸 배경(생성 이미지) — 3D 미지원 시 폴백에도 사용
 │   └── vendor/three/
 │       ├── three.module.js    three.js r160 (MIT)
@@ -28,7 +51,7 @@ wellcop/
 
 ## 로컬에서 보기
 
-이 저장소는 **Private**입니다. GitHub Pages 공개 주소는 더 이상 제공되지 않으므로, 대표님 PC·폰에서는 아래 방법으로 엽니다.
+인터넷 주소(위 PWA 설치 안내)로 바로 열 수 있고, 오프라인·시연용으로 내 PC에서 열 수도 있습니다. (설치는 `https` 주소에서만 됩니다)
 
 ### Windows PC — 가장 쉬운 방법
 
@@ -75,21 +98,20 @@ python3 -m http.server 8765
 - API 키는 localStorage에만 두고 저장소에는 절대 커밋하지 않습니다. 공용 PC에서는 ③ 키 모드를 쓰지 마세요.
 - 3D 월드의 날씨는 Open-Meteo(실패 시 wttr.in)를 브라우저에서 직접 호출합니다. 그 외 외부 요청은 없습니다.
 
-## GitHub Pages 배포 (과거 기록)
+## GitHub Pages 배포
 
-> 2026-12-02에 저장소를 **Private**으로 전환하면서 GitHub Pages(공개 주소)는 사용하지 않습니다. 아래는 기록용입니다.
-
-- 저장소: <https://github.com/sk01075577171-ctrl/wellcop> (Private)
-- 개인 페이지: <https://sk01075577171-ctrl.github.io/wellcop/> (Private 전환 후 404)
+- 저장소: <https://github.com/sk01075577171-ctrl/wellcop> (2026-12-02 기준 Public)
+- 개인 페이지: <https://sk01075577171-ctrl.github.io/wellcop/>
+- Source: Deploy from a branch — `main` / `/ (root)`, `.nojekyll` 파일이 있어 Jekyll 처리 없이 그대로 게시됩니다.
 
 ```bash
-git remote add origin https://github.com/sk01075577171-ctrl/wellcop.git   # 이미 있으면 set-url
-git push -u origin main
+git push origin main
 ```
 
-1. Settings → Pages 에서 **Source: Deploy from a branch**, 브랜치 `main` / 폴더 `/ (root)` 선택 후 Save.
-2. `.nojekyll` 파일이 있으므로 Jekyll 처리 없이 정적 파일 그대로 게시됩니다.
-3. 배포 후 라이브에서 콘솔 오류 0건, 3D 로딩, 인쇄 미리보기를 확인합니다.
+`sw.js`의 `CACHE_NAME`(예: `wellcop-lab-v1.2.0`)은 배포할 때마다 함께 올립니다. 그래야 이미 설치한 앱이 새 화면을 받아 갑니다.
+
+1. 배포 후 라이브에서 콘솔 오류 0건, 3D 로딩, 인쇄 미리보기를 확인합니다.
+2. `manifest.webmanifest`·`sw.js`·아이콘이 200으로 응답하는지 확인합니다.
 
 ## 데이터 수정
 

@@ -1,0 +1,66 @@
+{
+  "id": "./",
+  "name": "WELLCOP LAB",
+  "short_name": "웰캅LAB",
+  "description": "박재필 대표의 개인 AI 비서 현황판 — 현장·입찰·케어테크·자동화를 한 화면에서.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#04201a",
+  "theme_color": "#06251c",
+  "categories": ["productivity", "business", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "오늘의 미니홈피",
+      "short_name": "홈",
+      "description": "프로필·일촌평·오늘 일정",
+      "url": "./#home",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "프로젝트 현황",
+      "short_name": "프로젝트",
+      "description": "진행 중 프로젝트 19건",
+      "url": "./#projects",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "3D 미니월드",
+      "short_name": "3D 월드",
+      "description": "웰캅 사무실 3D 미니월드",
+      "url": "./#world",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
