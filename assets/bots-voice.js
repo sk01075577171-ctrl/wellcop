@@ -320,7 +320,7 @@
     if (!log) return;
     var div = document.createElement('div');
     div.className = 'msg ' + kind;
-    if (speaker === undefined && kind === 'bot') {
+    if (kind === 'bot' && !speaker) {
       /* 화자 접두어 [이름] 이 있으면 라벨로 분리 */
       var m = /^\[([^\]]+)\]\s*/.exec(text);
       if (m) { speaker = m[1]; text = text.slice(m[0].length); }
