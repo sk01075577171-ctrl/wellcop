@@ -10,7 +10,7 @@
 ## 파일 구조
 
 ```
-wellcop-lab/
+wellcop/
 ├── index.html                 단일 진입점 (모바일 우선 반응형, 인쇄용 스타일 포함)
 ├── assets/
 │   ├── data.js                프로젝트·KPI·타임라인·자동화·방명록·봇/존 메타데이터
@@ -29,7 +29,7 @@ wellcop-lab/
 ## 로컬에서 보기
 
 ```bash
-cd wellcop-lab
+cd wellcop
 python3 -m http.server 8000
 # 브라우저에서 http://localhost:8000
 ```
@@ -59,12 +59,16 @@ python3 -m http.server 8000
 
 ## GitHub Pages 배포
 
+- 저장소: <https://github.com/sk01075577171-ctrl/wellcop> (Public)
+- 라이브: <https://sk01075577171-ctrl.github.io/wellcop/>
+
 ```bash
-gh repo create wellcop-lab --private --source=. --remote=origin --push
+git remote add origin https://github.com/sk01075577171-ctrl/wellcop.git   # 이미 있으면 set-url
+git push -u origin main
 ```
 
-1. Private 저장소 → Settings → Pages 에서 **Source: GitHub Actions** 또는 `main / (root)` 선택.
-2. GitHub Free 플랜은 **Private 저장소의 Pages 게시가 제한**될 수 있습니다. 활성화가 안 되면 공개 전환 전에 노출 항목(카테고리·프로젝트명·방 이름·봇 이름·파일 목록)을 먼저 검토하고 결정합니다.
+1. Settings → Pages 에서 **Source: Deploy from a branch**, 브랜치 `main` / 폴더 `/ (root)` 선택 후 Save.
+2. `.nojekyll` 파일이 있으므로 Jekyll 처리 없이 정적 파일 그대로 게시됩니다.
 3. 배포 후 라이브에서 콘솔 오류 0건, 3D 로딩, 인쇄 미리보기를 확인합니다.
 
 ## 데이터 수정

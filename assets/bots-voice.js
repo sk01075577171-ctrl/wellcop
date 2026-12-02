@@ -18,7 +18,7 @@
   var store = window.WELLCOP.store;
 
   var settings = store.get('settings', {
-    mode: 'builtin', worker: '', provider: 'gemini', model: '', key: '', repo: ''
+    mode: 'builtin', worker: '', provider: 'gemini', model: '', key: '', repo: 'sk01075577171-ctrl/wellcop'
   });
   if (!settings.mode) settings.mode = 'builtin';
 
@@ -637,7 +637,7 @@
         var body = '## 지시\n' + it.text + '\n\n- 담당: ' + it.target + '\n- 기록: ' + it.date +
           '\n- 출처: WELLCOP LAB 개인 현황판\n';
         var url = 'https://github.com/' + settings.repo + '/issues/new?title=' +
-          encodeURIComponent(title) + '&body=' + encodeURIComponent(body) + '&labels=wellcop-lab';
+          encodeURIComponent(title) + '&body=' + encodeURIComponent(body) + '&labels=wellcop';
         window.open(url, '_blank', 'noopener');
       });
     });
@@ -752,7 +752,7 @@
     var clear = el('settings-clear');
     if (clear) clear.addEventListener('click', function () {
       if (!confirm('이 브라우저에 저장한 AI 키·Worker URL·저장소 설정을 지웁니다. 계속할까요?')) return;
-      settings = { mode: 'builtin', worker: '', provider: 'gemini', model: '', key: '', repo: '' };
+      settings = { mode: 'builtin', worker: '', provider: 'gemini', model: '', key: '', repo: 'sk01075577171-ctrl/wellcop' };
       store.set('settings', settings);
       updateBrainChip();
       modal.classList.remove('show');
