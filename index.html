@@ -162,11 +162,12 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .cy-left{display:flex;flex-direction:column;gap:10px;min-width:0}
 .cy-left > *{min-width:0}
 .profile-card{border:1px solid var(--line-soft);border-radius:14px;background:rgba(0,0,0,.22);padding:12px;text-align:center}
-.avatar{width:84px;height:84px;margin:2px auto 8px;border-radius:50%;position:relative;
+.avatar{width:140px;height:140px;margin:4px auto 10px;border-radius:50%;position:relative;overflow:hidden;
   background:radial-gradient(circle at 34% 28%,#2a7a5e,#0b3529 70%);
-  border:2px solid var(--gold-dim);box-shadow:0 0 0 4px rgba(217,178,106,.1), inset 0 -8px 18px rgba(0,0,0,.4);
+  border:2px solid var(--gold-dim);box-shadow:0 0 0 5px rgba(217,178,106,.11), inset 0 -8px 18px rgba(0,0,0,.4);
   display:grid;place-items:center;font-family:var(--font-display);font-size:26px;color:var(--gold-soft);letter-spacing:.02em}
-.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;border-radius:50%;display:block}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;border-radius:50%;display:block;
+  transform:scale(1.28);transform-origin:50% 33%}
 
 .profile-name{font-size:15px;font-weight:600;letter-spacing:.04em}
 .profile-role{font-size:11.5px;color:rgba(246,239,225,.6);margin-top:2px}
@@ -192,9 +193,9 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .secretary-card{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid rgba(217,178,106,.4);border-radius:14px;
   padding:9px 10px;background:linear-gradient(150deg,rgba(217,178,106,.16),rgba(126,224,184,.08) 55%,rgba(0,0,0,.24));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
-.secretary-face{position:relative;flex:0 0 auto;width:56px;height:56px;border-radius:50%;padding:2px;
+.secretary-face{position:relative;flex:0 0 auto;width:64px;height:64px;border-radius:50%;padding:2px;
   background:linear-gradient(140deg,var(--gold),#7ee0b8 55%,var(--gold));box-shadow:0 0 0 3px rgba(217,178,106,.13),0 4px 12px rgba(0,0,0,.35)}
-.secretary-face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 44%;background:#0b3529}
+.secretary-face img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 38%;background:#0b3529}
 .secretary-face .spark{position:absolute;right:-4px;top:-5px;font-size:12px;line-height:1;color:#ffe6ab;text-shadow:0 0 6px rgba(255,214,140,.8);animation:twinkle 2.6s ease-in-out infinite}
 @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.86) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(6deg)}}
 .secretary-name{font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--cream)}
@@ -510,6 +511,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   .cy-grid{grid-template-columns:1fr}
   .cy-left{flex-direction:column}
   .profile-card{width:100%}
+  .avatar{width:132px;height:132px}
   .bgm{width:100%}
   .cy-strip{grid-template-columns:1fr;grid-column:auto}
   .hotspot{white-space:nowrap;font-size:10px;padding:5px 8px}
@@ -618,7 +620,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <div class="cy-grid">
         <div class="cy-left">
           <div class="profile-card">
-            <div class="avatar" aria-hidden="true"><img src="./assets/secretary-avatar.png" alt="" width="84" height="84" decoding="async" /></div>
+            <div class="avatar" aria-hidden="true"><img src="./assets/secretary-avatar.png" alt="" width="140" height="140" decoding="async" /></div>
             <div class="profile-name">박재필</div>
             <div class="profile-role">대표 · (주)웰캅</div>
             <div class="profile-line">무인경비 · CCTV · 정보통신<br/>케어테크 · AI 자동화</div>
@@ -631,7 +633,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
           </div>
           <div class="secretary-card" aria-label="AI 비서 인절미 프로필">
             <div class="secretary-face">
-              <img src="./assets/secretary-avatar.png" alt="AI 비서 인절미 — 환하게 웃는 얼굴" width="56" height="56" decoding="async" />
+              <img src="./assets/secretary-avatar.png" alt="AI 비서 인절미 — 환하게 웃는 얼굴" width="64" height="64" decoding="async" />
               <span class="spark" aria-hidden="true">✦</span>
             </div>
             <div>
