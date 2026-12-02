@@ -1091,7 +1091,8 @@
   function printDoc() {
     var style = document.createElement('style');
     style.id = 'q-print-style';
-    style.textContent = '@media print{@page{size:A4 portrait;margin:0}}';
+    /* @page 는 @media 안에 중첩하면 무시되므로 최상위 규칙으로 넣습니다. (인쇄에만 적용) */
+    style.textContent = '@page{size:A4 portrait;margin:0}';
     document.head.appendChild(style);
     document.body.classList.add('quote-print');
     var done = function () {
