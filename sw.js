@@ -120,12 +120,15 @@ function networkFirstNavigation(request) {
 
 /* 정적 자원: 캐시 우선 + 백그라운드 갱신 */
 function staleWhileRevalidate(request) {
-  return caches.match(request, { ignoreSearch: false }).then(function (cached) {
+  return caches.match(request).then(function (cached) {
     var network = fetch(request).then(function (resp) {
       putInCache(request, resp);
       return resp;
     }).catch(function () { return null; });
-    return cached || network;
+    if (cached) return cached;
+    return network.then(function (resp) {
+      return resp || new Response('', { status: 504, statusText: 'Offline' });
+    });
   });
 }
 

@@ -226,6 +226,7 @@
   if (isStandalone() && installBtn) installBtn.classList.add('hidden');
 
   /* ------------------------------------------------------------ 서비스 워커 */
+  var hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
   if (canUseSW) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
@@ -243,6 +244,8 @@
 
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (reloading) return;
+        // 첫 설치 때는 이미 새 화면이므로, 이미 앱을 쓰던 중 업데이트됐을 때만 새로고침합니다.
+        if (!hadController) return;
         reloading = true;
         location.reload();
       });
