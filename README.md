@@ -28,13 +28,30 @@ wellcop/
 
 ## 로컬에서 보기
 
+이 저장소는 **Private**입니다. GitHub Pages 공개 주소는 더 이상 제공되지 않으므로, 대표님 PC·폰에서는 아래 방법으로 엽니다.
+
+### Windows PC — 가장 쉬운 방법
+
+1. 압축을 풉니다.
+2. `WELLCOP_LAB_실행.bat` 을 더블클릭합니다.
+3. 브라우저가 `http://localhost:8765/` 로 자동으로 열립니다. (검은 창을 닫으면 서버가 꺼집니다)
+
+Python이 없다면 `index.html` 을 그냥 더블클릭해도 됩니다. 이때 3D 미니월드만 사진 미니룸으로 대신 나오고 나머지(대표실 링크·현황판·비서·방명록)는 모두 동작합니다.
+
+### Mac / 직접 명령으로
+
 ```bash
-cd wellcop
-python3 -m http.server 8000
-# 브라우저에서 http://localhost:8000
+cd wellcop-lab
+python3 -m http.server 8765
+# 브라우저에서 http://localhost:8765/
 ```
 
-> `file://`로 열면 ES 모듈(3D)이 CORS로 막힙니다. 반드시 HTTP 서버로 여세요.
+### 폰(갤럭시)에서
+
+- 같은 Wi-Fi에서 PC의 IP로 접속: PC에서 위 서버를 켠 뒤 폰 브라우저에 `http://<PC IP>:8765/` 입력.
+- 또는 폰에 저장한 `index.html` 을 파일 관리자로 열기(3D 제외, 나머지 정상).
+
+> `file://`로 열면 ES 모듈(3D)이 CORS로 막힙니다. 3D까지 보려면 HTTP 서버로 여세요.
 
 ## 주요 기능
 
@@ -58,10 +75,12 @@ python3 -m http.server 8000
 - API 키는 localStorage에만 두고 저장소에는 절대 커밋하지 않습니다. 공용 PC에서는 ③ 키 모드를 쓰지 마세요.
 - 3D 월드의 날씨는 Open-Meteo(실패 시 wttr.in)를 브라우저에서 직접 호출합니다. 그 외 외부 요청은 없습니다.
 
-## GitHub Pages 배포
+## GitHub Pages 배포 (과거 기록)
 
-- 저장소: <https://github.com/sk01075577171-ctrl/wellcop> (Public)
-- 라이브: <https://sk01075577171-ctrl.github.io/wellcop/>
+> 2026-12-02에 저장소를 **Private**으로 전환하면서 GitHub Pages(공개 주소)는 사용하지 않습니다. 아래는 기록용입니다.
+
+- 저장소: <https://github.com/sk01075577171-ctrl/wellcop> (Private)
+- 개인 페이지: <https://sk01075577171-ctrl.github.io/wellcop/> (Private 전환 후 404)
 
 ```bash
 git remote add origin https://github.com/sk01075577171-ctrl/wellcop.git   # 이미 있으면 set-url

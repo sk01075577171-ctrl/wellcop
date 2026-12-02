@@ -834,9 +834,29 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   </div>
 </noscript>
 
+<script>
+  /* 3D 모듈을 못 불러온 경우(예: index.html을 파일로 직접 연 경우 파일 보안 규칙에 막힘)
+     준비 화면이 계속 돌지 않게 사진 미니룸으로 대신 보여 줍니다. */
+  window.__wellcopWorldFailed = function () {
+    var loading = document.getElementById('world-loading');
+    var fallback = document.getElementById('world-fallback');
+    var canvasEl = document.getElementById('world-canvas');
+    var note = fallback && fallback.querySelector('.fb-note');
+    if (loading) loading.style.display = 'none';
+    if (fallback) {
+      fallback.classList.add('show');
+      fallback.style.backgroundImage = 'url("./assets/miniroom.png")';
+    }
+    if (canvasEl) canvasEl.style.display = 'none';
+    if (note) {
+      note.textContent = '이 환경에서는 3D 미니월드를 불러오지 못해 사진 미니룸으로 보여 드립니다. ' +
+        'index.html을 파일로 직접 연 경우라면 실행 안내(README)의 로컬 서버로 열면 3D가 보입니다.';
+    }
+  };
+</script>
 <script src="./assets/data.js"></script>
 <script src="./assets/cyworld.js" defer></script>
 <script src="./assets/bots-voice.js" defer></script>
-<script type="module" src="./assets/world3d.js"></script>
+<script type="module" src="./assets/world3d.js" onerror="window.__wellcopWorldFailed && window.__wellcopWorldFailed()"></script>
 </body>
 </html>
