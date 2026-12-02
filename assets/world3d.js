@@ -41,30 +41,32 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   /* ---------------------------------------------------------------- 기본 세팅 */
   const isMobile = window.matchMedia('(max-width: 760px)').matches;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance' });
+  /* ?capture=1 — 검수용: 캔버스 마지막 프레임을 보존해 스크린샷이 비지 않게 합니다. */
+  const CAPTURE = /[?&]capture=1/.test(location.search);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance', preserveDrawingBuffer: CAPTURE });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.6 : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 1.24;
   renderer.setClearColor(0x061a14, 1);
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x071f18);
-  scene.fog = new THREE.Fog(0x071f18, 64, 150);
+  scene.fog = new THREE.Fog(0x071f18, 118, 300);
 
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 400);
   const world = new THREE.Group();
   scene.add(world);
 
   /* ---------------------------------------------------------------- 조명 */
-  const hemi = new THREE.HemisphereLight(0xbfe6d8, 0x0f3a2c, 1.0);
+  const hemi = new THREE.HemisphereLight(0xbfe6d8, 0x0f3a2c, 1.06);
   scene.add(hemi);
-  const ambient = new THREE.AmbientLight(0xf6efe1, 0.42);
+  const ambient = new THREE.AmbientLight(0xf6efe1, 0.52);
   scene.add(ambient);
-  const sun = new THREE.DirectionalLight(0xffe6bd, 1.35);
+  const sun = new THREE.DirectionalLight(0xfff0d8, 1.35);
   sun.position.set(28, 46, 22);
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0x9fd8c4, 0.35);
+  const fill = new THREE.DirectionalLight(0xa8dccb, 0.45);
   fill.position.set(-30, 22, -26);
   scene.add(fill);
   const loungeLight = new THREE.PointLight(0xffcf9e, 1.1, 56, 2);
@@ -246,7 +248,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   function backdrop(group, def, width, height, y) {
     const w = width || 6.4, h = height || 2.6;
-    const board = box(w, h, 0.16, mat('board', 0x0b2620, { roughness: 0.7 }), 0, h / 2 + 0.05, -5.9);
+    const board = box(w, h, 0.16, mat('board', 0x3b4740, { roughness: 0.5, metalness: 0.22 }), 0, h / 2 + 0.05, -5.9);
     group.add(board);
     const trim = box(w + 0.14, 0.1, 0.2, emissive(def.accent, 0.5), 0, h + 0.05, -5.9);
     group.add(trim);
@@ -355,7 +357,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   function deskL(parent, x, z, rot) {
     const g = new THREE.Group();
-    const wood = mat('desk', 0x3a2a1e, { roughness: 0.7 });
+    const wood = mat('desk', 0x4a3627, { roughness: 0.7 });
     const top = box(4.6, 0.14, 1.7, wood, 0, 1.02, 0);
     const top2 = box(1.7, 0.14, 3.0, wood, -1.45, 1.02, 0.65);
     g.add(top, top2);
@@ -409,8 +411,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   function chair(x, z, parent, rot) {
     const g = new THREE.Group();
-    g.add(cyl(0.34, 0.34, 0.1, 16, mat('chairSeat', 0x2a2a2c), 0, 0.52, 0));
-    g.add(box(0.62, 0.66, 0.08, mat('chairBack', 0x22262a), 0, 0.92, -0.3));
+    g.add(cyl(0.34, 0.34, 0.1, 16, mat('chairSeat', 0x4c4a41), 0, 0.52, 0));
+    g.add(box(0.62, 0.66, 0.08, mat('chairBack', 0x3a3831), 0, 0.92, -0.3));
     g.add(cyl(0.05, 0.06, 0.52, 8, mat('chairLeg', 0x3b3f42), 0, 0.26, 0));
     for (let i = 0; i < 5; i++) {
       const a = (i / 5) * Math.PI * 2;
@@ -440,22 +442,883 @@ const U = window.WELLCOP && window.WELLCOP.util;
     return g;
   }
 
+  /* ==========================================================================
+     모던 인테리어 킷 (v1.7.0) — 13개 존 공통
+     · 바닥 마감: 헤링본 오크/월넛 · 오크 플랭크 · 테라조 · 대리석 · 매트 에폭시 · 카펫
+     · 건축: 후면 월 + 우드 슬랫 아트월 + 간접 LED 코브 + 매립 soffit 조명
+     · 파티션: 슬림 블랙 메탈 프레임 글라스 월 (브리지 진입부는 개방)
+     · 가구·소품: 모던 플랜터 · 플로어 램프 · 라운지 체어 · 라운드 티테이블 · 아트 · 네온
+     ========================================================================== */
+  const KIT = { tex: {}, mat: {}, geo: {} };
+
+  function kitMat(key, opts) {
+    if (KIT.mat[key]) return KIT.mat[key];
+    KIT.mat[key] = new THREE.MeshStandardMaterial(Object.assign({ roughness: 0.72, metalness: 0.04 }, opts || {}));
+    return KIT.mat[key];
+  }
+  function kitTex(key, size, draw, rx, ry) {
+    if (KIT.tex[key]) return KIT.tex[key];
+    const t = canvasTex(size, size, draw);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(rx || 3, ry || 3);
+    t.anisotropy = 4;
+    KIT.tex[key] = t;
+    return t;
+  }
+
+  /* ---------------- 지오메트리 병합 (드로우콜 절감) ---------------- */
+  function mergeGeos(list) {
+    let total = 0;
+    const flat = list.map(g => (g.index ? g.toNonIndexed() : g));
+    flat.forEach(g => { total += g.attributes.position.count; });
+    const pos = new Float32Array(total * 3);
+    const nor = new Float32Array(total * 3);
+    const uv = new Float32Array(total * 2);
+    let o = 0;
+    flat.forEach(g => {
+      pos.set(g.attributes.position.array, o * 3);
+      nor.set(g.attributes.normal.array, o * 3);
+      if (g.attributes.uv) uv.set(g.attributes.uv.array, o * 2);
+      o += g.attributes.position.count;
+    });
+    const out = new THREE.BufferGeometry();
+    out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    out.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    return out;
+  }
+  /* items: [w,h,d,x,y,z,rotY?] */
+  function mergedMesh(items, material, parent) {
+    if (!items || !items.length) return null;
+    const geos = items.map(it => {
+      const g = new THREE.BoxGeometry(it[0], it[1], it[2]);
+      if (it[6]) g.rotateY(it[6]);
+      g.translate(it[3] || 0, it[4] || 0, it[5] || 0);
+      return g;
+    });
+    const m = new THREE.Mesh(mergeGeos(geos), material);
+    geos.forEach(g => g.dispose());
+    (parent || world).add(m);
+    return m;
+  }
+
+  /* ---------------- 바닥 텍스처 ---------------- */
+  function _noise(ctx, w, h, n, color, a, s) {
+    for (let i = 0; i < n; i++) {
+      ctx.globalAlpha = a;
+      ctx.fillStyle = color;
+      const r = 0.5 + Math.random() * s;
+      ctx.beginPath(); ctx.arc(Math.random() * w, Math.random() * h, r, 0, 6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  function _chevron(ctx, w, h, pal) {
+    const col = 128;
+    const period = (h * Math.SQRT1_2) / Math.round(h * Math.SQRT1_2 / 30);
+    for (let cx = 0; cx < w; cx += col) {
+      const dir = ((cx / col) | 0) % 2 === 0 ? 1 : -1;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(cx, 0, col, h); ctx.clip();
+      ctx.translate(cx + col / 2, h / 2); ctx.rotate(dir * Math.PI / 4);
+      const R = Math.hypot(w, h);
+      let i = 0;
+      for (let y = -R; y < R; y += period) {
+        const base = pal[(i * 3 + ((cx / col) | 0)) % pal.length]; i++;
+        ctx.fillStyle = base; ctx.fillRect(-R, y, R * 2, period - 2.2);
+        ctx.globalAlpha = 0.17; ctx.fillStyle = '#2a1a0e';
+        for (let g = 0; g < 2; g++) ctx.fillRect(-R, y + 3 + g * period * 0.34, R * 2, 0.9);
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+    }
+    const sh = ctx.createLinearGradient(0, 0, w, h);
+    sh.addColorStop(0, 'rgba(255,240,215,.10)');
+    sh.addColorStop(0.5, 'rgba(255,255,255,0)');
+    sh.addColorStop(1, 'rgba(0,0,0,.10)');
+    ctx.fillStyle = sh; ctx.fillRect(0, 0, w, h);
+  }
+  function _plank(ctx, w, h, pal) {
+    const rows = 10, ph = h / rows, pl = w / 3;
+    for (let r = 0; r < rows; r++) {
+      const off = ((r % 2) ? pl / 2 : 0) + ((r % 3) ? 0 : pl / 4);
+      for (let c = -1; c < 4; c++) {
+        const x = off + c * pl;
+        ctx.fillStyle = pal[(r * 3 + c + 9) % pal.length];
+        ctx.fillRect(x, r * ph, pl - 1.4, ph - 1.4);
+        ctx.globalAlpha = 0.12; ctx.fillStyle = '#2a1a0e';
+        for (let g = 1; g < 5; g++) ctx.fillRect(x, r * ph + g * ph / 5, pl - 1.4, 0.7);
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+  function _terrazzo(ctx, w, h, base, specks) {
+    ctx.fillStyle = base; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1400; i++) {
+      ctx.globalAlpha = 0.5 + Math.random() * 0.45;
+      ctx.fillStyle = specks[(Math.random() * specks.length) | 0];
+      const r = 0.7 + Math.random() * 3.2;
+      const cx = Math.random() * w, cy = Math.random() * h;
+      const n = 3 + ((Math.random() * 3) | 0), a0 = Math.random() * 6.283;
+      ctx.beginPath();
+      for (let k = 0; k < n; k++) {
+        const a = a0 + k * 6.283 / n, rr = r * (0.6 + Math.random() * 0.6);
+        const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+        if (k) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    _noise(ctx, w, h, 4000, '#000', 0.05, 1.2);
+  }
+  function _marble(ctx, w, h) {
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#f4f3ee'); g.addColorStop(0.42, '#e4e2da');
+    g.addColorStop(0.72, '#efece4'); g.addColorStop(1, '#f5f4ef');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(-0.5);
+    const bg = ctx.createLinearGradient(-w * 0.7, 0, w * 0.7, 0);
+    bg.addColorStop(0, 'rgba(200,197,186,0)');
+    bg.addColorStop(0.5, 'rgba(198,194,182,.28)');
+    bg.addColorStop(1, 'rgba(200,197,186,0)');
+    ctx.fillStyle = bg; ctx.fillRect(-w, -h * 1.2, w * 2, h * 2.4);
+    ctx.restore();
+    ctx.save();
+    ctx.filter = 'blur(1.4px)';
+    for (let v = 0; v < 9; v++) {
+      ctx.beginPath();
+      let x = Math.random() * w, y = -30;
+      ctx.moveTo(x, y);
+      for (let k = 0; k < 5; k++) {
+        const nx = x + (Math.random() - 0.5) * 150, ny = y + 50 + Math.random() * 70;
+        ctx.quadraticCurveTo(x + (Math.random() - 0.5) * 70, y + 40, nx, ny);
+        x = nx; y = ny;
+      }
+      ctx.strokeStyle = 'rgba(138,136,126,' + (0.1 + Math.random() * 0.26) + ')';
+      ctx.lineWidth = 1.4 + Math.random() * 2.6; ctx.stroke();
+    }
+    ctx.restore();
+    _noise(ctx, w, h, 3500, '#8c8a80', 0.06, 1.4);
+  }
+  function _epoxy(ctx, w, h) {
+    const g = ctx.createRadialGradient(w * 0.3, h * 0.25, 10, w * 0.5, h * 0.5, w * 0.85);
+    g.addColorStop(0, '#79848a'); g.addColorStop(0.55, '#67727a'); g.addColorStop(1, '#5b666d');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    _noise(ctx, w, h, 6000, '#ffffff', 0.02, 1.1);
+    _noise(ctx, w, h, 6000, '#000000', 0.05, 1.3);
+    ctx.strokeStyle = 'rgba(0,0,0,.28)'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+    ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+    ctx.stroke();
+  }
+  function _carpet(ctx, w, h) {
+    ctx.fillStyle = '#2c312e'; ctx.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 2) {
+      for (let x = 0; x < w; x += 2) {
+        ctx.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.05) + ')';
+        ctx.fillRect(x, y, 1, 1);
+      }
+    }
+    ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 1;
+    for (let y = 0; y < h; y += 32) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+  }
+
+  const FLOOR_DRAW = {
+    oak: (ctx, w, h) => _chevron(ctx, w, h, ['#bdaf9b', '#b7a995', '#c2b49f', '#b0a28e', '#bbad98']),
+    walnut: (ctx, w, h) => _chevron(ctx, w, h, ['#7e6a55', '#79644f', '#846f5a', '#735e49', '#7b6651']),
+    plank: (ctx, w, h) => _plank(ctx, w, h, ['#c9bca7', '#c0b39e', '#d1c4af', '#b7aa95']),
+    terrazzo: (ctx, w, h) => _terrazzo(ctx, w, h, '#e9e5dc', ['#2f3431', '#8b918a', '#c3b7a3', '#5d6c64', '#a98d6b']),
+    terrazzoDark: (ctx, w, h) => _terrazzo(ctx, w, h, '#4c555b', ['#d6d8d3', '#98a3a6', '#d9b26a', '#7c878c', '#e6e4dc']),
+    marble: _marble,
+    epoxy: _epoxy,
+    carpet: _carpet
+  };
+  const FLOOR_REPEAT = { oak: 5, walnut: 5, plank: 4, terrazzo: 3, terrazzoDark: 3, marble: 2.5, epoxy: 2, carpet: 4 };
+
+  function floorTexture(kind) {
+    const rep = FLOOR_REPEAT[kind] || 3;
+    return kitTex('floor-' + kind, 512, FLOOR_DRAW[kind] || FLOOR_DRAW.terrazzo, rep, rep);
+  }
+  function floorMaterial(kind) {
+    return kitMat('floor-' + kind, {
+      map: floorTexture(kind),
+      roughness: kind === 'marble' ? 0.3 : (kind === 'epoxy' ? 0.5 : 0.86),
+      metalness: kind === 'marble' ? 0.1 : 0.02
+    });
+  }
+
+  /* ---------------- 기본 재료 ---------------- */
+  const METAL_BLACK = () => kitMat('metalBlack', { color: 0x121618, metalness: 0.82, roughness: 0.32 });
+  const BRASS = () => kitMat('brass', { color: 0xb08b52, metalness: 0.86, roughness: 0.26 });
+  const PLASTER = () => kitTex('plaster', 256, (ctx, w, h) => {
+    ctx.fillStyle = '#e7e2d8'; ctx.fillRect(0, 0, w, h);
+    _noise(ctx, w, h, 2600, '#b9b2a6', 0.1, 1.6);
+    _noise(ctx, w, h, 1600, '#ffffff', 0.08, 1.2);
+    ctx.strokeStyle = 'rgba(150,144,133,.10)'; ctx.lineWidth = 1;
+    for (let y = 0; y < h; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  }, 2, 2);
+  const SLAT = () => kitTex('slat', 512, (ctx, w, h) => {
+    ctx.fillStyle = '#1a1109'; ctx.fillRect(0, 0, w, h);
+    const n = 16, sw = w / n;
+    for (let i = 0; i < n; i++) {
+      const x = i * sw;
+      const g = ctx.createLinearGradient(x, 0, x + sw, 0);
+      g.addColorStop(0, '#4b3320');
+      g.addColorStop(0.18, '#7b5636');
+      g.addColorStop(0.52, '#a1744a');
+      g.addColorStop(0.82, '#6a482c');
+      g.addColorStop(1, '#3d2917');
+      ctx.fillStyle = g;
+      ctx.fillRect(x + 1.6, 0, sw - 3.2, h);
+      ctx.globalAlpha = 0.14; ctx.fillStyle = '#2a1a0e';
+      for (let y = 0; y < h; y += 7) ctx.fillRect(x + 1.6, y, sw - 3.2, 0.8);
+      ctx.globalAlpha = 1;
+    }
+  }, 1, 1);
+
+  /* 간접 LED */
+  function ledMat(color) {
+    const key = 'led-' + color;
+    if (KIT.mat[key]) return KIT.mat[key];
+    KIT.mat[key] = new THREE.MeshBasicMaterial({ color: new THREE.Color(color) });
+    return KIT.mat[key];
+  }
+  function glowMat(color, opacity) {
+    const key = 'glow-' + color + '-' + opacity;
+    if (KIT.mat[key]) return KIT.mat[key];
+    if (!KIT.tex.glow) {
+      KIT.tex.glow = canvasTex(64, 128, (ctx, w, h) => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, 'rgba(255,255,255,1)');
+        g.addColorStop(0.45, 'rgba(255,255,255,.42)');
+        g.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      });
+    }
+    KIT.mat[key] = new THREE.MeshBasicMaterial({
+      map: KIT.tex.glow, color: new THREE.Color(color), transparent: true, opacity: opacity || 0.45,
+      blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+    });
+    return KIT.mat[key];
+  }
+  function glowPlane(w, h, color, opacity, x, y, z, rotY, parent) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glowMat(color, opacity));
+    m.position.set(x, y, z);
+    if (rotY) m.rotation.y = rotY;
+    (parent || world).add(m);
+    return m;
+  }
+
+  /* ---------------- 존 공통 스타일 ---------------- */
+  const ROOM_STYLE = {
+    ceo: { floor: 'oak', wall: 'greige', led: 0xffd9a4 },
+    control: { floor: 'epoxy', wall: 'charcoal', led: 0x8fe0f2 },
+    personal: { floor: 'oak', wall: 'greige', led: 0xffdcaa },
+    sns: { floor: 'terrazzo', wall: 'charcoal', led: 0xffa08c },
+    lounge: { floor: 'marble', wall: 'sand', led: 0xffcf97 },
+    school: { floor: 'plank', wall: 'greige', led: 0xfff0d0 },
+    care: { floor: 'terrazzo', wall: 'greige', led: 0xc4ecc6 },
+    aihub: { floor: 'epoxy', wall: 'charcoal', led: 0x93b9ff },
+    bid: { floor: 'walnut', wall: 'sand', led: 0xffd39a },
+    quote: { floor: 'marble', wall: 'greige', led: 0xffe8c6 },
+    legal: { floor: 'marble', wall: 'greige', led: 0xffdca8 },
+    gongsa: { floor: 'epoxy', wall: 'slate', led: 0xa9d2e8 },
+    bidroom: { floor: 'terrazzoDark', wall: 'charcoal', led: 0xff9186 }
+  };
+  const WALL_TONE = {
+    greige: { color: 0xc9c1b1, roughness: 0.92 },
+    sand: { color: 0xb5a992, roughness: 0.94 },
+    charcoal: { color: 0x4d564f, roughness: 0.88 },
+    slate: { color: 0x54626b, roughness: 0.84 }
+  };
+
+  /* 브리지 연결 여부 (측면 개구부) */
+  const BRIDGE = {};
+  ZONE_DEFS.forEach(a => {
+    ZONE_DEFS.forEach(b => {
+      if (a.row === b.row && b.col - a.col === 1) {
+        BRIDGE[a.id] = BRIDGE[a.id] || { l: false, r: false };
+        BRIDGE[b.id] = BRIDGE[b.id] || { l: false, r: false };
+        BRIDGE[a.id].r = true;
+        BRIDGE[b.id].l = true;
+      }
+    });
+  });
+
+  /* ---------------- 건축 요소 ---------------- */
+  function addFloorFinish(g, def, st) {
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(13.0, 13.0), floorMaterial(st.floor));
+    f.rotation.x = -Math.PI / 2;
+    f.position.y = 0.016;
+    g.add(f);
+  }
+
+  function addBackWall(g, def, st) {
+    const tone = WALL_TONE[st.wall] || WALL_TONE.greige;
+    const map = PLASTER();
+    const wallMat = kitMat('wall-' + st.wall, { color: tone.color, roughness: tone.roughness, metalness: 0.02, map: map });
+    g.add(box(13.16, 3.46, 0.2, wallMat, 0, 1.73, -6.66));
+
+    /* 슬림 브라스 라인 — 현대적 마감 디테일 */
+    g.add(box(13.16, 0.03, 0.06, BRASS(), 0, 3.0, -6.55));
+
+    /* 우드 슬랫 아트월 2면 + 상·하단 간접 LED */
+    const slatMat = kitMat('slatPanel', { map: SLAT(), roughness: 0.74, metalness: 0.05 });
+    [-5.15, 5.15].forEach(x => {
+      g.add(box(1.72, 2.62, 0.1, slatMat, x, 1.31, -6.54));
+      g.add(box(1.74, 0.045, 0.12, ledMat(st.led), x, 2.64, -6.54));
+      g.add(box(1.74, 0.04, 0.12, ledMat(st.led), x, 0.07, -6.54));
+    });
+
+    /* 벽 하단 코브 워시(은은한 간접광) */
+    glowPlane(12.6, 0.95, st.led, 0.34, 0, 0.55, -6.53, 0, g);
+  }
+
+  function addPartitions(def, g, st) {
+    const br = BRIDGE[def.id] || { l: false, r: false };
+    const glassMat = kitMat('glass', {
+      color: 0xd2ece2, transparent: true, opacity: 0.15, roughness: 0.07, metalness: 0.3,
+      depthWrite: false, side: THREE.DoubleSide
+    });
+    const slatMat = kitMat('slatPanel', { map: SLAT(), roughness: 0.74, metalness: 0.05 });
+    const glass = [], frames = [], solid = [], leds = [];
+
+    [-1, 1].forEach(sign => {
+      const hasBridge = sign < 0 ? br.l : br.r;
+      const x = sign * 6.55;
+      const segs = hasBridge ? [[-5.6, -1.5], [1.5, 5.6]] : [[-1.15, 5.6]];
+      segs.forEach(([z0, z1]) => {
+        const len = z1 - z0, zc = (z0 + z1) / 2;
+        glass.push([0.05, 2.86, len, x, 1.5, zc]);
+        frames.push([0.1, 0.1, len + 0.1, x, 0.06, zc]);
+        frames.push([0.08, 0.09, len + 0.1, x, 2.95, zc]);
+        const n = Math.max(2, Math.round(len / 2.4));
+        for (let i = 0; i <= n; i++) frames.push([0.08, 2.9, 0.08, x, 1.5, z0 + (len * i) / n]);
+      });
+      if (!hasBridge) {
+        /* 브리지가 없는 쪽은 우드 슬랫 솔리드 월 — 모던 오피스 하이브리드 파티션 */
+        solid.push([0.16, 3.04, 4.45, x, 1.52, -3.38]);
+        frames.push([0.22, 0.08, 4.5, x, 3.02, -3.38]);
+        leds.push([0.05, 0.05, 4.3, x - sign * 0.1, 0.08, -3.38]);
+        glowPlane(4.2, 0.75, st.led, 0.28, x - sign * 0.14, 0.42, -3.38, sign > 0 ? -Math.PI / 2 : Math.PI / 2, g);
+      }
+    });
+    mergedMesh(glass, glassMat, g);
+    mergedMesh(frames, METAL_BLACK(), g);
+    mergedMesh(solid, slatMat, g);
+    mergedMesh(leds, ledMat(st.led), g);
+  }
+
+  function addSoffit(def, g, st) {
+    const dark = kitMat('soffit', { color: 0x30352f, roughness: 0.8, metalness: 0.18 });
+    g.add(box(12.7, 0.2, 1.5, dark, 0, 3.16, -5.82));
+    g.add(box(12.6, 0.05, 0.06, ledMat(st.led), 0, 3.07, -5.09));
+    glowPlane(12.4, 0.8, st.led, 0.4, 0, 2.72, -6.53, 0, g);
+  }
+
+  /* ---------------- 가구·소품 ---------------- */
+  const LEAF_GEO = (() => {
+    const s = new THREE.Shape();
+    s.moveTo(0, 0);
+    s.bezierCurveTo(0.2, 0.1, 0.32, 0.42, 0, 0.74);
+    s.bezierCurveTo(-0.32, 0.42, -0.2, 0.1, 0, 0);
+    return new THREE.ShapeGeometry(s, 6);
+  })();
+
+  function planter(x, z, s, kind, parent) {
+    const g = new THREE.Group();
+    const potMat = kitMat('potConcrete', { color: 0x53564f, roughness: 0.92, metalness: 0.04 });
+    const soil = kitMat('soil', { color: 0x241d16, roughness: 1 });
+    const pot = cyl(0.34, 0.26, 0.54, 14, potMat, 0, 0.27, 0);
+    g.add(pot);
+    g.add(cyl(0.31, 0.31, 0.03, 14, soil, 0, 0.53, 0));
+
+    if (kind === 'olive') {
+      g.add(cyl(0.045, 0.07, 1.15, 7, kitMat('oliveTrunk', { color: 0x6b5a42, roughness: 0.95 }), 0, 1.05, 0));
+      const leafMat = kitMat('oliveLeaf', { color: 0x8ca882, roughness: 0.85, flatShading: true });
+      const clusters = [[0.1, 1.5, 0.1, 0.3], [-0.22, 1.62, 0.05, 0.26], [0.2, 1.78, -0.12, 0.24], [-0.1, 1.9, 0.14, 0.22], [0.04, 2.02, -0.04, 0.2]];
+      clusters.forEach(([cx, cy, cz, r]) => {
+        const m = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), leafMat);
+        m.position.set(cx, cy, cz);
+        m.scale.set(1, 0.8, 1);
+        g.add(m);
+      });
+    } else if (kind === 'snake') {
+      const leafMat = kitMat('snakeLeaf', { color: 0x4f7a52, roughness: 0.8, flatShading: true, side: THREE.DoubleSide });
+      const geos = [];
+      for (let i = 0; i < 9; i++) {
+        const a = (i / 9) * Math.PI * 2;
+        const gg = new THREE.BoxGeometry(0.055, 0.75 + (i % 3) * 0.22, 0.16);
+        gg.translate(0, 0.42, 0);
+        gg.rotateZ(Math.cos(a) * 0.16);
+        gg.rotateY(a);
+        gg.translate(Math.cos(a) * 0.1, 0.5, Math.sin(a) * 0.1);
+        geos.push(gg);
+      }
+      g.add(new THREE.Mesh(mergeGeos(geos), leafMat));
+    } else {
+      /* 몬스테라 — 큰 잎 7장 */
+      const leafMat = kitMat('monsteraLeaf', { color: 0x2c6b45, roughness: 0.82, flatShading: true, side: THREE.DoubleSide });
+      const stemMat = kitMat('stem', { color: 0x2f5a3a, roughness: 0.9 });
+      const geos = [], stems = [];
+      for (let i = 0; i < 7; i++) {
+        const a = (i / 7) * Math.PI * 2 + 0.4;
+        const hgt = 0.55 + (i % 3) * 0.22;
+        const rad = 0.16 + (i % 2) * 0.1;
+        const sc = 0.85 + (i % 4) * 0.12;
+        const lg = LEAF_GEO.clone();
+        lg.scale(sc, sc, 1);
+        lg.rotateX(-Math.PI / 2 + 0.55 + (i % 2) * 0.2);
+        lg.rotateY(a);
+        lg.translate(Math.cos(a) * rad, 0.86 + hgt * 0.4, Math.sin(a) * rad);
+        geos.push(lg);
+        const st = new THREE.BoxGeometry(0.03, hgt, 0.03);
+        st.rotateZ(Math.cos(a) * -0.25);
+        st.translate(Math.cos(a) * rad * 0.5, 0.55 + hgt * 0.35, Math.sin(a) * rad * 0.5);
+        stems.push(st);
+      }
+      g.add(new THREE.Mesh(mergeGeos(geos), leafMat));
+      g.add(new THREE.Mesh(mergeGeos(stems), stemMat));
+    }
+    g.scale.setScalar(s || 1);
+    g.position.set(x, 0, z);
+    (parent || world).add(g);
+    return g;
+  }
+
+  function floorLamp(x, z, parent) {
+    const g = new THREE.Group();
+    const metal = METAL_BLACK();
+    g.add(cyl(0.2, 0.23, 0.03, 16, metal, 0, 0.016, 0));
+    g.add(cyl(0.018, 0.018, 1.56, 8, metal, 0, 0.8, 0));
+    const shade = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.17, 0.23, 0.28, 18, 1, true),
+      kitMat('lampShade', { color: 0xf3e2c4, roughness: 0.6, metalness: 0.2, side: THREE.DoubleSide })
+    );
+    shade.position.y = 1.64;
+    g.add(shade);
+    g.add(sphere(0.05, ledMat(0xffe6bc), 0, 1.56, 0));
+    g.position.set(x, 0, z);
+    (parent || world).add(g);
+    return g;
+  }
+
+  function armChair(x, z, rot, parent, tone) {
+    const g = new THREE.Group();
+    const fabric = kitMat('chairFa' + (tone || 0), { color: tone || 0x3b312a, roughness: 0.9, metalness: 0.02 });
+    const seat = box(0.68, 0.16, 0.62, fabric, 0, 0.44, 0);
+    g.add(seat);
+    const back = box(0.68, 0.52, 0.14, fabric, 0, 0.7, -0.27);
+    back.rotation.x = -0.12;
+    g.add(back);
+    [-0.35, 0.35].forEach(ax => g.add(box(0.1, 0.26, 0.62, fabric, ax, 0.6, 0)));
+    const legs = [];
+    [[-0.28, -0.24], [0.28, -0.24], [-0.28, 0.24], [0.28, 0.24]].forEach(([lx, lz]) => {
+      legs.push([0.035, 0.38, 0.035, lx, 0.19, lz]);
+    });
+    mergedMesh(legs, METAL_BLACK(), g);
+    g.position.set(x, 0, z);
+    if (rot) g.rotation.y = rot;
+    (parent || world).add(g);
+    return g;
+  }
+
+  function roundTable(x, z, r, parent) {
+    const g = new THREE.Group();
+    const top = cyl(r, r, 0.06, 26, floorMaterial('marble'), 0, 0.54, 0);
+    g.add(top);
+    g.add(cyl(0.05, 0.06, 0.5, 10, METAL_BLACK(), 0, 0.27, 0));
+    g.add(cyl(r * 0.5, r * 0.56, 0.03, 20, METAL_BLACK(), 0, 0.02, 0));
+    g.position.set(x, 0, z);
+    (parent || world).add(g);
+    return g;
+  }
+
+  const ART_KINDS = [
+    (ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, '#efe7d6'); g.addColorStop(1, '#d9c9ad');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#b8874f'; ctx.beginPath(); ctx.arc(w * 0.62, h * 0.42, w * 0.24, 0, 6.283); ctx.fill();
+      ctx.fillStyle = 'rgba(60,50,40,.5)'; ctx.fillRect(w * 0.16, h * 0.66, w * 0.5, 3);
+    },
+    (ctx, w, h) => {
+      ctx.fillStyle = '#f2eee4'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#2c3a33'; ctx.lineWidth = 5; ctx.beginPath();
+      ctx.moveTo(w * 0.18, h * 0.78);
+      ctx.bezierCurveTo(w * 0.2, h * 0.3, w * 0.78, h * 0.66, w * 0.82, h * 0.2);
+      ctx.stroke();
+      ctx.fillStyle = '#b8874f'; ctx.beginPath(); ctx.arc(w * 0.82, h * 0.2, 6, 0, 6.283); ctx.fill();
+    },
+    (ctx, w, h) => {
+      ctx.fillStyle = '#12281f'; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#d9b26a'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.arc(w * 0.5, h * 0.62, w * 0.28, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+      ctx.fillStyle = 'rgba(217,178,106,.35)'; ctx.fillRect(w * 0.2, h * 0.2, w * 0.6, 2);
+    },
+    (ctx, w, h) => {
+      ctx.fillStyle = '#eae5d9'; ctx.fillRect(0, 0, w, h);
+      const cols = ['#8a9a83', '#c2a06f', '#5d6b64', '#d8cdb8'];
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = cols[i];
+        ctx.fillRect(w * 0.16 + (i % 2) * w * 0.36, h * 0.16 + ((i / 2) | 0) * h * 0.34, w * 0.3, h * 0.28);
+      }
+    }
+  ];
+  function artTexture(i) {
+    return kitTex('art' + i, 256, ART_KINDS[i % ART_KINDS.length], 1, 1);
+  }
+  function artFrame(x, y, z, rot, idx, parent, w0, h0) {
+    const w = w0 || 0.86, h = h0 || 1.1;
+    const g = new THREE.Group();
+    g.add(box(w + 0.06, h + 0.06, 0.05, METAL_BLACK(), 0, 0, 0));
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({
+      map: artTexture(idx), roughness: 0.9, metalness: 0
+    }));
+    art.position.z = 0.032;
+    g.add(art);
+    g.position.set(x, y, z);
+    if (rot) g.rotation.y = rot;
+    (parent || world).add(g);
+    return g;
+  }
+
+  function neonSign(text, color, x, y, z, rot, parent, w0) {
+    const w = w0 || 2.4;
+    const tex = canvasTex(512, 160, (ctx, cw, ch) => {
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.font = '800 84px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.shadowColor = '#' + ('000000' + color.toString(16)).slice(-6);
+      ctx.shadowBlur = 34;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillText(text, cw / 2, ch / 2 + 4);
+      ctx.fillText(text, cw / 2, ch / 2 + 4);
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.3125), new THREE.MeshBasicMaterial({
+      map: tex, transparent: true, depthWrite: false, fog: false
+    }));
+    m.position.set(x, y, z);
+    if (rot) m.rotation.y = rot;
+    (parent || world).add(m);
+    return m;
+  }
+
+  /* ---------------- 존별 모던 인테리어 ---------------- */
+  function modernRoom(def, g) {
+    const st = ROOM_STYLE[def.id] || ROOM_STYLE.ceo;
+    addFloorFinish(g, def, st);
+    addBackWall(g, def, st);
+    addPartitions(def, g, st);
+    addSoffit(def, g, st);
+    addDecor(def, g, st);
+    zoneSignature(def, g, st);
+  }
+
+  /* ---------------- 존별 소품 배치 ---------------- */
+  const DECOR = {
+    ceo: {
+      plants: [[-5.7, 4.3, 1.15, 'monstera'], [5.6, 1.2, 0.95, 'olive']],
+      lamp: [-4.6, 2.4], chairs: [[-3.7, 2.9, 0.7], [-1.9, 4.4, -0.45]], table: [-2.8, 3.7, 0.4],
+      art: [[-3.2, 0.66, -6.28, 0, 2], [3.4, 0.66, -6.28, 0, 0]]
+    },
+    control: {
+      plants: [[5.4, 3.5, 1.0, 'snake'], [-5.5, 1.0, 0.9, 'olive']],
+      lamp: [4.7, 4.4], art: [[-2.2, 0.66, -5.4, 0, 1]],
+      chairs: [[-3.4, 3.6, 0.5], [-1.5, 4.4, -0.4]], table: [-2.5, 4.1, 0.38]
+    },
+    personal: {
+      plants: [[-5.3, 4.4, 1.05, 'monstera'], [5.3, -2.6, 0.9, 'olive']],
+      lamp: [-4.0, 3.4], chairs: [[-2.4, 4.2, 2.9]], table: [-1.3, 4.5, 0.34],
+      art: [[3.2, 0.66, -5.2, 0, 0]]
+    },
+    sns: {
+      plants: [[-5.5, 1.9, 1.0, 'monstera'], [4.9, 0.4, 0.8, 'snake']],
+      lamp: [-4.4, 1.1], chairs: [[-2.2, 4.2, 0.5], [-0.4, 4.4, -0.3]], table: [-1.3, 3.7, 0.34], art: [[-3.0, 0.66, -5.3, 0, 3]]
+    },
+    lounge: {
+      plants: [[-5.0, 4.4, 1.1, 'monstera'], [5.1, 4.4, 1.0, 'olive']],
+      lamp: [4.9, 2.4], art: [[5.5, 0.7, -3.4, -Math.PI / 2, 1]]
+    },
+    school: {
+      plants: [[-5.6, 0.6, 0.95, 'olive'], [5.4, 3.6, 0.85, 'snake']],
+      lamp: [4.2, 4.7], art: [[-3.4, 2.35, -5.62, 0, 3]]
+    },
+    care: {
+      plants: [[-5.6, 0.5, 1.0, 'monstera'], [5.3, 0.4, 0.85, 'snake']],
+      lamp: [3.4, 3.9], art: [[-3.6, 0.66, -5.4, 0, 2]],
+      chairs: [[-3.4, 3.5, 0.5], [-1.6, 4.3, -0.4]], table: [-2.5, 3.9, 0.38]
+    },
+    aihub: {
+      plants: [[-5.5, 3.9, 0.9, 'snake'], [5.3, 1.6, 0.9, 'olive']],
+      lamp: [5.1, 2.6], art: [[3.4, 0.66, -5.2, 0, 1]],
+      chairs: [[-2.6, 3.8, 0.4], [-0.6, 4.4, -0.35]], table: [-1.6, 4.05, 0.36]
+    },
+    bid: {
+      plants: [[-5.4, 2.0, 1.0, 'monstera'], [5.3, 1.8, 0.9, 'olive']],
+      lamp: [-4.6, 4.4], art: [[4.2, 0.66, -5.4, 0, 0]]
+    },
+    quote: {
+      plants: [[-5.4, 2.3, 1.0, 'olive'], [5.3, 2.3, 0.9, 'monstera']],
+      lamp: [-3.9, 4.6], art: [[3.6, 0.66, -5.3, 0, 3]]
+    },
+    legal: {
+      plants: [[-5.5, 4.5, 1.0, 'monstera'], [5.3, 1.5, 0.9, 'olive']],
+      lamp: [4.3, 0.4], art: [[3.0, 2.2, -6.5, 0, 1], [3.85, 2.2, -6.5, 0, 3]],
+      chairs: [[-2.2, 3.6, 0.45], [0.6, 4.2, -0.35]], table: [-0.9, 3.9, 0.36]
+    },
+    gongsa: {
+      plants: [[-5.5, 1.6, 0.95, 'olive'], [5.3, 2.0, 0.9, 'snake']],
+      lamp: [-3.5, 1.0], art: [[-2.2, 0.66, -5.4, 0, 2]]
+    },
+    bidroom: {
+      plants: [[-5.5, 4.5, 1.0, 'snake'], [5.2, 0.7, 0.9, 'olive']],
+      lamp: [-3.9, 0.7], art: [[3.4, 0.66, -5.3, 0, 1]]
+    }
+  };
+
+  function addDecor(def, g, st) {
+    const d = DECOR[def.id];
+    if (!d) return;
+    (d.plants || []).forEach(p => planter(p[0], p[1], p[2], p[3], g));
+    if (d.lamp) floorLamp(d.lamp[0], d.lamp[1], g);
+    if (d.table) roundTable(d.table[0], d.table[1], d.table[2], g);
+    (d.chairs || []).forEach(c => armChair(c[0], c[1], c[2], g, c[3]));
+    (d.art || []).forEach(a => artFrame(a[0], a[1], a[2], a[3], a[4], g));
+  }
+
+  /* ---------------- 존별 시그니처 인테리어 ---------------- */
+  function zoneSignature(def, g, st) {
+    const marble = floorMaterial('marble');
+    const glassMat = kitMat('glass', {
+      color: 0xd2ece2, transparent: true, opacity: 0.15, roughness: 0.07, metalness: 0.3,
+      depthWrite: false, side: THREE.DoubleSide
+    });
+
+    if (def.id === 'ceo') {
+      /* 대리석 이그제큐티브 데스크 */
+      g.add(box(4.58, 0.06, 1.68, marble, 0.4, 1.115, 0.4));
+      g.add(box(1.66, 0.06, 2.98, marble, -1.05, 1.115, 1.05));
+      g.add(box(1.2, 0.014, 0.62, kitMat('deskLeather', { color: 0x2b2723, roughness: 0.96 }), 1.2, 1.16, 0.8));
+      /* 골드 펜던트 3 — 슬림 트랙에 매달아 */
+      g.add(box(12.9, 0.07, 0.1, METAL_BLACK(), 0, 3.34, 0.4));
+      [-1.1, 0.4, 1.9].forEach(px => {
+        g.add(box(0.014, 1.26, 0.014, BRASS(), px, 2.72, 0.4));
+        const shade = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.24, 16, 1, true), BRASS());
+        shade.position.set(px, 2.12, 0.4);
+        shade.rotation.x = Math.PI;
+        g.add(shade);
+        g.add(sphere(0.075, ledMat(0xffdca8), px, 2.03, 0.4));
+      });
+
+    }
+
+    if (def.id === 'control') {
+      /* 관제 콘솔 언더글로우 + 상단 LED */
+      g.add(box(6.0, 0.05, 0.06, ledMat(0x8fe0f2), 0, 0.24, -2.68));
+      glowPlane(5.9, 0.55, 0x8fe0f2, 0.3, 0, 0.14, -2.66, 0, g);
+      g.add(box(6.5, 0.05, 0.06, ledMat(0x8fe0f2), 0, 3.02, -5.24));
+      /* 모니터월 하부 콘솔 데크 */
+      g.add(box(6.4, 0.06, 0.5, kitMat('consoleDeck', { color: 0x22292b, roughness: 0.6, metalness: 0.35 }), 0, 1.35, -5.0));
+
+    }
+
+    if (def.id === 'personal') {
+      /* 독서 코너 — 북셸프 프레임 */
+      g.add(box(2.4, 0.06, 0.06, METAL_BLACK(), 3.3, 1.86, -5.4));
+      g.add(box(0.06, 1.86, 0.06, METAL_BLACK(), 2.12, 0.93, -5.4));
+      g.add(box(0.06, 1.86, 0.06, METAL_BLACK(), 4.48, 0.93, -5.4));
+      /* 퍼팅 매트 라인 조명 */
+      g.add(box(4.62, 0.02, 0.03, ledMat(0xa7e3a0), 0, 0.09, -0.72));
+    }
+
+    if (def.id === 'sns') {
+      neonSign('REELS', 0xff9a8a, 0, 2.78, -5.7, 0, g, 1.9);
+      /* 촬영용 소프트박스 2 */
+      [[-3.4, 2.6], [3.0, 2.2]].forEach(([x, z]) => {
+        g.add(cyl(0.04, 0.04, 1.6, 8, METAL_BLACK(), x, 0.8, z));
+        const housing = box(0.8, 0.66, 0.2, kitMat('softboxBody', { color: 0x1b1e1c, roughness: 0.7 }), x, 1.62, z);
+        housing.rotation.y = 0.4;
+        g.add(housing);
+        const sb = box(0.66, 0.52, 0.05, kitMat('softbox', {
+          color: 0xfff4e2, emissive: 0xffe9c8, emissiveIntensity: 0.85, roughness: 0.6
+        }), x + Math.sin(0.4) * 0.1, 1.62, z + Math.cos(0.4) * 0.1);
+        sb.rotation.y = 0.4;
+        g.add(sb);
+      });
+      /* 백드롭 스탠드 */
+      g.add(box(0.06, 2.2, 0.06, METAL_BLACK(), 2.4, 1.1, -4.5));
+      g.add(box(1.6, 0.05, 0.05, METAL_BLACK(), 3.2, 2.16, -4.5));
+    }
+
+    if (def.id === 'lounge') {
+      /* 아치 니치 — 우드 슬랫 사이 따뜻한 간접광 */
+      const stone = kitMat('archStone', { color: 0x8d8375, roughness: 0.95 });
+      g.add(box(2.5, 2.3, 0.06, kitMat('nicheBack', { color: 0x5e5446, roughness: 0.95 }), 0, 1.15, -6.52));
+      [-1.25, 1.25].forEach(x => g.add(box(0.3, 2.3, 0.26, stone, x, 1.15, -6.42)));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.25, 0.15, 10, 28, Math.PI), stone);
+      ring.position.set(0, 2.3, -6.42);
+      g.add(ring);
+      g.add(box(2.2, 0.04, 0.06, ledMat(0xffcf97), 0, 2.26, -6.45));
+      glowPlane(2.3, 1.3, 0xffcf97, 0.3, 0, 1.5, -6.48, 0, g);
+      g.add(cyl(0.17, 0.13, 0.42, 12, kitMat('vase', { color: 0xcdbfa6, roughness: 0.5 }), 0, 0.21, -6.28));
+      g.add(planter(-0.45, -6.2, 0.55, 'snake', g));
+
+      /* 카페 바 카운터 */
+      g.add(box(0.95, 0.94, 4.2, kitMat('barBody', { color: 0x2a2b28, roughness: 0.7, metalness: 0.2 }), -5.55, 0.47, 2.1));
+      g.add(box(1.06, 0.07, 4.32, marble, -5.55, 0.98, 2.1));
+      g.add(box(0.95, 0.1, 4.2, kitMat('barKick', { color: 0x1a1c1a, roughness: 0.9 }), -5.55, 0.05, 2.1));
+      g.add(box(0.05, 0.05, 4.0, ledMat(0xffcf97), -5.02, 0.9, 2.1));
+      /* 머신·컵 */
+      g.add(box(0.5, 0.42, 0.44, kitMat('barMachine', { color: 0x8d9391, metalness: 0.6, roughness: 0.35 }), -5.55, 1.22, 0.8));
+      for (let i = 0; i < 4; i++) g.add(cyl(0.07, 0.05, 0.09, 10, kitMat('cup', 0xf6efe1), -5.55, 1.07, 2.6 + i * 0.42));
+      /* 스툴 3 */
+      [0.9, 2.1, 3.3].forEach(z => {
+        g.add(cyl(0.2, 0.2, 0.07, 16, kitMat('stoolSeat', { color: 0x5a4a3a, roughness: 0.85 }), -4.55, 0.62, z));
+        g.add(cyl(0.03, 0.03, 0.6, 8, METAL_BLACK(), -4.55, 0.31, z));
+        g.add(cyl(0.16, 0.18, 0.03, 12, METAL_BLACK(), -4.55, 0.02, z));
+      });
+    }
+
+    if (def.id === 'school') {
+      /* 리니어 펜던트 2 — 천장 트랙에 매달아 */
+      [[-1.3, 0.5], [1.3, 2.7]].forEach(([x, z]) => {
+        g.add(box(12.9, 0.06, 0.09, METAL_BLACK(), 0, 3.34, z));
+        g.add(box(0.012, 0.9, 0.012, METAL_BLACK(), x - 1.3, 2.89, z));
+        g.add(box(0.012, 0.9, 0.012, METAL_BLACK(), x + 1.3, 2.89, z));
+        g.add(box(2.7, 0.07, 0.13, kitMat('pendBar', { color: 0xf2ecdd, emissive: 0xfff0d0, emissiveIntensity: 0.7, roughness: 0.6 }), x, 2.44, z));
+      });
+      /* 강의 포디움 프레임 */
+      g.add(box(1.04, 0.05, 0.74, kitMat('podiumTop', { color: 0x1f2422, roughness: 0.6 }), 4.2, 0.92, 1.4));
+    }
+
+    if (def.id === 'care') {
+      /* 프로토타입 글라스 케이스 */
+      const brass = BRASS();
+      const glassItems = [
+        [5.06, 0.02, 1.46, 0, 2.02, -3.4],
+        [5.06, 0.72, 0.03, 0, 1.66, -4.12],
+        [5.06, 0.72, 0.03, 0, 1.66, -2.68],
+        [0.03, 0.72, 1.46, -2.52, 1.66, -3.4],
+        [0.03, 0.72, 1.46, 2.52, 1.66, -3.4]
+      ];
+      mergedMesh(glassItems, glassMat, g);
+      const frameItems = [
+        [5.1, 0.05, 0.05, 0, 2.03, -4.13], [5.1, 0.05, 0.05, 0, 2.03, -2.67],
+        [0.05, 0.05, 1.46, -2.53, 2.03, -3.4], [0.05, 0.05, 1.46, 2.53, 2.03, -3.4],
+        [0.05, 0.7, 0.05, -2.53, 1.67, -4.12], [0.05, 0.7, 0.05, 2.53, 1.67, -4.12],
+        [0.05, 0.7, 0.05, -2.53, 1.67, -2.68], [0.05, 0.7, 0.05, 2.53, 1.67, -2.68]
+      ];
+      mergedMesh(frameItems, brass, g);
+      g.add(box(4.6, 0.03, 0.03, ledMat(0xc4ecc6), 0, 2.0, -4.14));
+      neonSign('ButtonCare', 0xc4ecc6, -4.2, 2.86, -5.72, 0, g, 2.2);
+    }
+
+    if (def.id === 'aihub') {
+      /* 서버랙 프런트 LED */
+      const leds = [];
+      for (let i = 0; i < 2; i++) {
+        for (let j = 0; j < 7; j++) leds.push([0.86, 0.02, 0.02, -4.2 + i * 1.4, 0.32 + j * 0.28, -4.44]);
+      }
+      mergedMesh(leds, ledMat(0x8fb7ff), g);
+      neonSign('AUTOMATION', 0x8fb7ff, -3.5, 2.42, -5.72, 0, g, 2.0);
+      /* 케이블 트레이 */
+      g.add(box(3.0, 0.06, 0.22, kitMat('cableTray', { color: 0x2a343c, metalness: 0.5, roughness: 0.5 }), -3.5, 2.55, -5.2));
+    }
+
+    if (def.id === 'bid') {
+      /* 컨퍼런스 테이블 마감 + 체어 */
+      g.add(box(3.44, 0.05, 1.32, kitMat('stoneDark', { color: 0x33393a, roughness: 0.28, metalness: 0.25 }), 0, 1.1, 1.0));
+      armChair(-1.9, 1.0, Math.PI / 2, g, 0x33302b);
+      armChair(1.9, 1.0, -Math.PI / 2, g, 0x33302b);
+      armChair(0, 2.5, Math.PI, g, 0x33302b);
+      /* 캐비닛 브라스 손잡이 */
+      const handles = [];
+      for (let i = 0; i < 3; i++) handles.push([0.34, 0.035, 0.035, 4.6, 0.72 + i * 0.45, -3.1]);
+      mergedMesh(handles, BRASS(), g);
+
+    }
+
+    if (def.id === 'quote') {
+      /* 대리석 상판 + 방문객 체어 + 샘플 보드 */
+      g.add(box(3.84, 0.05, 1.42, marble, 0, 1.09, 1.2));
+      g.add(box(1.1, 0.05, 0.05, METAL_BLACK(), -1.5, 1.4, 0.55));
+      armChair(-2.4, 2.9, 0.35, g, 0x4a4038);
+      armChair(2.4, 2.9, -0.35, g, 0x4a4038);
+      g.add(box(2.6, 0.06, 0.5, marble, 4.4, 0.86, -3.2));
+      g.add(box(0.08, 0.86, 0.42, METAL_BLACK(), 3.3, 0.43, -3.2));
+      g.add(box(0.08, 0.86, 0.42, METAL_BLACK(), 5.5, 0.43, -3.2));
+      /* 견적 샘플 보드 (경사 거치) */
+      const smp = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.0), new THREE.MeshStandardMaterial({
+        map: kitTex('quoteSample', 256, (ctx, w, h) => {
+          ctx.fillStyle = '#f4f1e8'; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#1E293B'; ctx.font = '700 26px system-ui, sans-serif';
+          ctx.fillText('SAMPLE', 18, 34);
+          ctx.fillStyle = '#F26B21'; ctx.fillRect(16, 44, 120, 4);
+          ctx.strokeStyle = '#c9c2b4'; ctx.lineWidth = 2;
+          for (let i = 0; i < 6; i++) { ctx.strokeRect(18, 64 + i * 26, w - 40, 18); }
+        }, 1, 1), roughness: 0.9
+      }));
+      smp.position.set(-4.2, 0.72, -5.0);
+      smp.rotation.set(-0.18, 0.3, 0);
+      g.add(smp);
+    }
+
+    if (def.id === 'legal') {
+      /* 브라스 인장 케이스 + 서류 월 */
+      g.add(box(0.74, 0.04, 0.74, BRASS(), 2.95, 0.97, 0.9));
+      g.add(box(0.9, 0.04, 0.24, BRASS(), -4.15, 0.6, -2.78));
+      neonSign('LEGAL', 0xffdca8, -3.5, 2.86, -5.72, 0, g, 1.6);
+    }
+
+    if (def.id === 'gongsa') {
+      /* 제도 테이블 — 경사 상판 */
+      const dt = new THREE.Group();
+      dt.add(box(2.0, 0.06, 1.1, kitMat('draftTop', { color: 0x9a7c5c, roughness: 0.72 }), 0, 0.94, 0));
+      dt.children[0].rotation.x = -0.22;
+      mergedMesh([
+        [0.07, 0.9, 0.07, -0.85, 0.45, -0.45], [0.07, 0.9, 0.07, 0.85, 0.45, -0.45],
+        [0.07, 0.78, 0.07, -0.85, 0.39, 0.45], [0.07, 0.78, 0.07, 0.85, 0.39, 0.45],
+        [1.74, 0.06, 0.06, 0, 0.28, -0.45]
+      ], METAL_BLACK(), dt);
+      dt.position.set(2.2, 0, 4.1);
+      dt.rotation.y = -0.35;
+      g.add(dt);
+
+
+    }
+
+    if (def.id === 'bidroom') {
+      /* 투찰 데스크 체어 + 레드 코브 */
+      armChair(0, 2.4, Math.PI, g, 0x3a2c2a);
+      armChair(-2.6, 0.9, Math.PI / 2.2, g, 0x3a2c2a);
+      armChair(2.6, 0.9, -Math.PI / 2.2, g, 0x3a2c2a);
+      g.add(box(4.36, 0.04, 0.05, ledMat(0xff9186), 0, 0.3, 1.9));
+      neonSign('BID', 0xff9186, -3.3, 2.86, -5.72, 0, g, 1.3);
+    }
+  }
+
+
   /* ---------------------------------------------------------------- 존별 인테리어 */
   function furnish(def, g) {
     const accent = def.accent;
 
     if (def.id === 'ceo') {
       backdrop(g, def, 6.6, 2.7);
-      const sign = box(4.6, 0.8, 0.06, new THREE.MeshStandardMaterial({
+      const sign = box(4.6, 0.8, 0.05, new THREE.MeshStandardMaterial({
         map: canvasTex(1024, 180, (ctx, w, h) => {
-          ctx.fillStyle = '#04150f'; ctx.fillRect(0, 0, w, h);
-          ctx.font = '700 92px system-ui, sans-serif';
+          ctx.fillStyle = '#f2ede2'; ctx.fillRect(0, 0, w, h);
+          ctx.font = '600 78px system-ui, -apple-system, "Malgun Gothic", sans-serif';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillStyle = '#d9b26a'; ctx.shadowColor = '#d9b26a'; ctx.shadowBlur = 28;
-          ctx.fillText('WELLCOP LAB', w / 2, h / 2);
+          ctx.fillStyle = '#22282a';
+          ctx.fillText('WELLCOP LAB', w / 2, h / 2 + 4);
+          ctx.fillStyle = '#b08b52';
+          ctx.fillRect(w / 2 - 150, h - 34, 300, 4);
         }),
-        emissive: new THREE.Color(0xd9b26a), emissiveIntensity: 0.85, transparent: false
-      }), 0, 2.35, -5.78);
+        emissive: new THREE.Color(0xffffff), emissiveIntensity: 0.18, transparent: false
+      }), 0, 2.42, -5.78);
       g.add(sign);
       const warm = new THREE.PointLight(0xffb877, 0.9, 16, 2);
       warm.position.set(2.6, 2.2, 2.4);
@@ -497,14 +1360,20 @@ const U = window.WELLCOP && window.WELLCOP.util;
       /* 블라인드 창 */
       const winTex = canvasTex(256, 256, (ctx, w, h) => {
         const grd = ctx.createLinearGradient(0, 0, 0, h);
-        grd.addColorStop(0, '#0d2b3a'); grd.addColorStop(0.6, '#123a44'); grd.addColorStop(1, '#2a1f1a');
+        grd.addColorStop(0, '#122a34'); grd.addColorStop(0.55, '#16333a'); grd.addColorStop(1, '#2b2620');
         ctx.fillStyle = grd; ctx.fillRect(0, 0, w, h);
-        for (let i = 0; i < 90; i++) {
-          ctx.fillStyle = 'rgba(255,220,150,' + (0.15 + Math.random() * 0.5) + ')';
-          ctx.fillRect(Math.random() * w, h * 0.35 + Math.random() * h * 0.6, 2, 2);
+        /* 도시 불빛 — 창밖 야경 */
+        for (let i = 0; i < 260; i++) {
+          ctx.fillStyle = 'rgba(255,214,150,' + (0.12 + Math.random() * 0.45) + ')';
+          ctx.fillRect(Math.random() * w, h * 0.42 + Math.random() * h * 0.56, 1.6, 1.6);
         }
-        ctx.fillStyle = 'rgba(246,239,225,.35)';
-        for (let y = 0; y < h; y += 12) ctx.fillRect(0, y, w, 5);
+        for (let i = 0; i < 12; i++) {
+          ctx.fillStyle = 'rgba(255,226,176,.10)';
+          ctx.fillRect(Math.random() * w, h * 0.5 + Math.random() * h * 0.4, 22 + Math.random() * 40, 10 + Math.random() * 26);
+        }
+        ctx.strokeStyle = 'rgba(20,26,26,.9)'; ctx.lineWidth = 5;
+        ctx.strokeRect(2, 2, w - 4, h - 4);
+        ctx.beginPath(); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
       });
       const win = box(3.0, 2.2, 0.08, new THREE.MeshStandardMaterial({
         map: winTex, emissive: new THREE.Color(0x2a5a6a), emissiveIntensity: 0.55, roughness: 0.5
@@ -516,7 +1385,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
       g.add(box(0.34, 0.12, 4.6, mat('winTrim', 0x2a3d35), -4.4, 3.16, -1.6));
       g.add(box(0.34, 0.12, 4.6, mat('winTrim', 0x2a3d35), -4.4, 0.1, -1.6));
       g.add(box(0.1, 2.35, 3.1, mat('winFrame', 0x1b2a26), -4.24, 1.62, -1.6));
-      const rugMat = mat('rug', 0x2b3a32, { roughness: 1 });
+      const rugMat = mat('rug', 0x7c7a6b, { roughness: 1 });
       const rug = box(4.4, 0.04, 3.2, rugMat, 0.2, 0.03, 2.0);
       g.add(rug);
       plant(4.6, 3.0, g, 1.1);
@@ -694,10 +1563,15 @@ const U = window.WELLCOP && window.WELLCOP.util;
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 3; c++) {
           const dx = -2.6 + c * 2.6, dz = -0.4 + r * 2.2;
-          g.add(box(1.6, 0.1, 0.8, mat('desk2', 0x4a3a28), dx, 0.8, dz));
+          g.add(box(1.6, 0.1, 0.8, mat('desk2', 0x5d4830), dx, 0.8, dz));
           g.add(box(0.1, 0.8, 0.1, mat('desk2', 0x4a3a28), dx - 0.7, 0.4, dz));
           g.add(box(0.1, 0.8, 0.1, mat('desk2', 0x4a3a28), dx + 0.7, 0.4, dz));
-          g.add(box(0.5, 0.06, 0.5, mat('chairSeat', 0x2a2a2c), dx, 0.45, dz + 0.85));
+          g.add(box(0.5, 0.06, 0.5, mat('chairSeat', 0x4c4a41), dx, 0.45, dz + 0.85));
+          g.add(box(0.46, 0.36, 0.05, mat('chairBack', 0x3a3831), dx, 0.62, dz + 1.1));
+          mergedMesh([
+            [0.04, 0.45, 0.04, dx - 0.2, 0.22, dz + 0.66], [0.04, 0.45, 0.04, dx + 0.2, 0.22, dz + 0.66],
+            [0.04, 0.45, 0.04, dx - 0.2, 0.22, dz + 1.04], [0.04, 0.45, 0.04, dx + 0.2, 0.22, dz + 1.04]
+          ], METAL_BLACK(), g);
         }
       }
       g.add(box(1.0, 0.9, 0.7, mat('podium', 0x3a2a1e), 4.2, 0.45, 1.4));
@@ -1654,6 +2528,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     furnish(def, g);
     dressZone(g, def);
     zoneProps(g, def);
+    modernRoom(def, g);
     world.add(g);
     zones[def.id] = g;
     /* 존 이름 라벨 */
@@ -1700,7 +2575,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
   /* 전체 보기 거리 — 13개 존이 화면 안에 모두 들어오게, 좁은 화면은 더 멀리 */
   const fitOverview = () => {
     const a = camera.aspect || 1;
-    return 104 * Math.max(1, 1.05 / Math.max(a, 0.5));
+    return 94 * Math.max(1, 1.05 / Math.max(a, 0.5));
   };
 
   function applyCamera(dt) {
@@ -1919,7 +2794,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     Object.keys(zoneLabels).forEach(k => { zoneLabels[k].visible = !onlyId || k === onlyId; });
   }
 
-  function focusZone(id, silent) {
+  function focusZone(id, silent, snap) {
     const def = ZONE_DEFS.filter(z => z.id === id)[0];
     if (!def) return;
     const c = zoneCenter(def);
@@ -1927,6 +2802,12 @@ const U = window.WELLCOP && window.WELLCOP.util;
     cam.tRadius = fit(17.5);
     cam.tPhi = 0.86;
     cam.tTheta = def.col === 0 ? 0.6 : (def.col === 2 ? -0.6 : 0.0);
+    if (snap) {
+      cam.target.copy(cam.tTarget);
+      cam.radius = cam.tRadius;
+      cam.phi = cam.tPhi;
+      cam.theta = cam.tTheta;
+    }
     setLabels(id);
     if (!silent) showHud(id);
     document.querySelectorAll('#zone-warp [data-zone]').forEach(b => {
@@ -2324,6 +3205,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   /* 공개 API */
   window.WELLCOP.world = {
+    render: () => { applyCamera(1); renderer.render(scene, camera); },
+    info: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }),
     focusZone: focusZone,
     overview: overview,
     setMeeting: (v) => { meetingMode = !!v; },
