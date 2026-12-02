@@ -26,9 +26,9 @@
       ],
       assistantMood: '오늘도 대표님 곁에서 환하게 웃으며 함께해요!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '1.6.0',
+      version: '1.6.1',
       season: '2026 Christmas Edition',
-      updated: '2026-12-02'
+      updated: '2026-12-03'
     },
 
     profile: {
@@ -703,7 +703,7 @@
       { id: 'bid', name: '입찰·경영 전략실', emoji: '📊', desc: '나라장터 · 재무 · 인증 관리', focus: 'bid' },
       { id: 'bidroom', name: '입찰 참여 관리실', emoji: '🎯', desc: '투찰 상황판 · 개찰 대기 · D-Day · 미르입찰', focus: 'bidroom' },
       { id: 'quote', name: '웰캅견적실', emoji: '📋', desc: '도면 · 견적 입력 · 공식 견적서 출력', focus: 'quote' },
-      { id: 'legal', name: '법인 갱신 관리', emoji: '⚖️', desc: '공동인증서 · 직접생산확인 · 경비업허가 · 임대차 D-Day', focus: 'legal' },
+      { id: 'legal', name: '법인 갱신 관리', emoji: '⚖️', desc: '공동인증서 · 직접생산확인 · 경비업허가 · 경찰서 정기 서류 D-Day', focus: 'legal' },
       { id: 'gongsa', name: '웰캅 공사일정', emoji: '📅', desc: '현장 공사 일정표 · 진행 현황 · 공사일정 사이트', focus: 'gongsa' }
     ],
 

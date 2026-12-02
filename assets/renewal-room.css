@@ -53,6 +53,10 @@
 .rn-badge.st-완료{color:#bdf3dc;background:rgba(47,158,126,.28);border-color:rgba(126,224,184,.45)}
 .rn-badge.st-점검{color:#e6dcc8;background:rgba(255,255,255,.08);border-color:rgba(246,239,225,.22)}
 .rn-badge.st-check{color:#ffe6b8;background:rgba(217,178,106,.22);border-color:rgba(217,178,106,.45)}
+.rn-cycle{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:10.5px;
+  font-weight:600;letter-spacing:.01em;white-space:nowrap;color:#e9dcbd;
+  background:linear-gradient(160deg,rgba(217,178,106,.24),rgba(217,178,106,.08));
+  border:1px solid rgba(217,178,106,.42)}
 .rn-dday{display:inline-flex;align-items:center;justify-content:center;min-width:54px;padding:4px 9px;border-radius:9px;
   font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.02em;
   border:1px solid rgba(246,239,225,.16);background:rgba(0,0,0,.25);color:var(--cream-dim);white-space:nowrap}
@@ -135,6 +139,7 @@
   border:1px solid rgba(217,178,106,.16);background:rgba(0,0,0,.2)}
 #hud-body .rn-hud-t{font-size:11.5px;line-height:1.45;flex:1 1 100%;color:var(--cream-dim)}
 #hud-body .rn-hud-t .rn-badge{font-size:9.5px;padding:2px 7px;margin-right:3px}
+#hud-body .rn-hud-t .rn-cycle{font-size:9.5px;padding:2px 7px;margin-right:3px}
 #hud-body .rn-hud-list .rn-dday{font-size:10.5px;min-width:44px;padding:2px 7px}
 #hud-body .rn-hud-p{font-size:10px;color:rgba(246,239,225,.45);margin-left:auto}
 

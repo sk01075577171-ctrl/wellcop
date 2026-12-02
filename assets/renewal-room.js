@@ -2,8 +2,9 @@
    WELLCOP LAB · 법인 갱신 관리 (renewal-room.js)
    ----------------------------------------------------------------------------
    법인 자격·인증·계약 갱신 항목을 D-Day 로 관리합니다.
-   담는 것: 항목명 · 만료일/마감일 · 현재 상태 · 필요 서류 체크리스트 · 관할/사이트
-   담지 않는 것: 견적·계약 금액, 단가, 계좌번호, 전화번호, 주민번호, 이메일, 계정
+   담는 것: 항목명 · 만료일/마감일 · 현재 상태 · 반복 주기 · 필요 서류 체크리스트 · 관할/사이트
+   담지 않는 것: 견적·계약 금액, 단가, 계좌번호, 개인 전화번호, 주민번호, 이메일, 계정
+   (예외) 공공기관 대표번호는 담당자 확인용으로 표기할 수 있습니다. — 양산경찰서 생활안전과 055-392-0346
    이 파일은 공개 저장소에 그대로 배포됩니다. 값을 고칠 때도 같은 규칙을 지킵니다.
    ========================================================================== */
 (function () {
@@ -93,6 +94,53 @@
       status: '점검',
       note: '대표자·소재지 변경이 각 신고에 반영됐는지 정기 점검합니다.',
       checklist: ['대표자(오은향) 및 소재지 변경 반영 여부 확인']
+    },
+    {
+      id: 'police-patrol',
+      title: '경비원 순회지도점검 · 직무교육',
+      kind: '정기 서류',
+      cycle: '매월',
+      cycleLabel: '매월 1회',
+      authority: '양산경찰서 생활안전과',
+      due: '',
+      status: '점검',
+      note: '매월 1회 순회지도점검과 직무교육을 실시하고 일지·서명부를 보관합니다.',
+      checklist: [
+        '경비원 순회지도점검 실시 및 일지 작성',
+        '경비원 직무교육 실시 및 서명부 보관'
+      ]
+    },
+    {
+      id: 'police-quarterly',
+      title: '경찰보고 (양산경찰서 생활안전계)',
+      kind: '정기 서류',
+      cycle: '3개월',
+      cycleLabel: '3개월(분기) 1회',
+      authority: '양산경찰서 생활안전과',
+      phone: '055-392-0346',
+      due: '',
+      status: '점검',
+      note: '분기마다 경찰보고 서류를 작성해 생활안전계로 보내고, 보낸 뒤 담당자에게 확인전화까지 넣습니다.',
+      checklist: [
+        '분기별 경찰보고 서류 작성',
+        '양산경찰서 생활안전계 이메일 발송',
+        '발송 후 담당자 확인전화 필수 (055-392-0346)'
+      ]
+    },
+    {
+      id: 'police-annual',
+      title: '지방청 경찰보고 (경남경찰청)',
+      kind: '정기 서류',
+      cycle: '1년',
+      cycleLabel: '연 1회',
+      authority: '경남경찰청',
+      due: '',
+      status: '점검',
+      note: '연 1회 경비업 운영 실적과 정기 서류를 취합해 지방청에 제출하고 접수 여부를 확인합니다.',
+      checklist: [
+        '연간 경비업 운영 실적 및 정기 서류 취합',
+        '지방청 제출 및 접수 확인'
+      ]
     }
   ];
 
@@ -102,6 +150,7 @@
     '확인필요': '확인 필요', '점검': '점검', '임박': '임박', '긴급': '긴급'
   };
   var BUCKET_RANK = { expired: 0, soon: 1, active: 2, normal: 3, done: 4 };
+  var CYCLE_RANK = { '매월': 0, '3개월': 1, '1년': 2 };
 
   /* ---------------------------------------------------------------- 저장소 */
   var state = load();
@@ -189,6 +238,8 @@
     var item = {
       id: id, title: src.title, kind: src.kind || '', code: src.code || '',
       authority: src.authority || '', site: src.site || '',
+      cycle: src.cycle || '', cycleLabel: src.cycleLabel || src.cycle || '',
+      phone: src.phone || '',
       due: src.due || '', status: status, dday: d,
       note: state.notes[id] !== undefined ? state.notes[id] : (src.note || ''),
       checklist: list, isExtra: isExtra
@@ -224,6 +275,9 @@
       var da = a.dday === null ? 99999 : a.dday;
       var db = b.dday === null ? 99999 : b.dday;
       if (da !== db) return da - db;
+      var ca = a.cycle ? (CYCLE_RANK[a.cycle] + 1) : 0;
+      var cb = b.cycle ? (CYCLE_RANK[b.cycle] + 1) : 0;
+      if (ca !== cb) return ca - cb;
       return a.title.localeCompare(b.title, 'ko');
     });
   }
@@ -243,7 +297,7 @@
   function byQuery(it) {
     if (!query) return true;
     var q = query.toLowerCase();
-    var hay = [it.title, it.kind, it.authority, it.site, it.code, it.note]
+    var hay = [it.title, it.kind, it.authority, it.site, it.code, it.cycleLabel, it.note]
       .concat(it.checklist.map(function (c) { return c.t; })).join(' ').toLowerCase();
     return hay.indexOf(q) !== -1;
   }
@@ -271,6 +325,11 @@
 
   function ddayChip(it) {
     return '<span class="rn-dday ' + ddayClass(it.dday) + '">' + ddayText(it.dday) + '</span>';
+  }
+
+  function cycleChip(it) {
+    if (!it.cycleLabel) return '';
+    return '<span class="rn-cycle" title="반복 주기 ' + esc(it.cycleLabel) + '">🔁 ' + esc(it.cycleLabel) + '</span>';
   }
 
   function progressBar(it) {
@@ -349,7 +408,7 @@
       if (it.code) meta.push('코드 ' + esc(it.code));
       if (it.site) meta.push('📍 ' + esc(it.site));
       return '<article class="rn-card" data-bucket="' + it.bucket + '" data-rn-open="' + esc(it.id) + '" tabindex="0" role="button" aria-label="' + esc(it.title) + ' 상세 열기">' +
-        '<div class="rn-card-top">' + badge(it) + ddayChip(it) + '</div>' +
+        '<div class="rn-card-top">' + badge(it) + cycleChip(it) + ddayChip(it) + '</div>' +
         '<h3 class="rn-card-title">' + esc(it.title) + '</h3>' +
         '<p class="rn-card-meta">' + (meta.join(' · ') || '관할 미정') + '</p>' +
         '<div class="rn-card-due"><span>만료·마감</span><b>' + fmtDate(it.due) + '</b></div>' +
@@ -395,6 +454,8 @@
     if (it.kind) metaBits.push(it.kind);
     if (it.code) metaBits.push('코드 ' + it.code);
     if (it.site) metaBits.push(it.site);
+    if (it.cycleLabel) metaBits.push('주기 · ' + it.cycleLabel);
+    if (it.phone) metaBits.push('☎ ' + it.phone);
     $('rn-modal-meta').textContent = metaBits.join(' · ') || '관할 미정';
     $('rn-modal-dday').innerHTML = '<span class="rn-dday ' + ddayClass(it.dday) + '">' + ddayText(it.dday) + '</span>' +
       '<span class="rn-modal-due">만료·마감 <b>' + fmtDate(it.due) + '</b></span>';
@@ -544,7 +605,8 @@
   /* ---------------------------------------------------------------- 3D HUD */
   function hudHtml() {
     var c = counts();
-    var list = sortedItems().filter(function (it) { return it.bucket !== 'done'; }).slice(0, 4);
+    var list = sortedItems().filter(function (it) { return it.bucket !== 'done' && it.dday !== null; }).slice(0, 4);
+    var cycles = sortedItems().filter(function (it) { return it.cycleLabel && it.bucket !== 'done'; });
     var html = '<h5>갱신 현황</h5>' +
       '<p class="rn-hud-sum"><span class="bad red">만료 ' + c.expired + '</span>' +
       '<span class="bad gold">임박 ' + c.soon + '</span>' +
@@ -555,6 +617,12 @@
         '<span class="rn-dday ' + ddayClass(it.dday) + '">' + ddayText(it.dday) + '</span>' +
         '<span class="rn-hud-p">서류 ' + it.doneCount + '/' + it.checklist.length + '</span></li>';
     }).join('') + '</ul>';
+    if (cycles.length) {
+      html += '<h5>정기 서류 · 경찰서 보고</h5><ul class="rn-hud-list">' + cycles.map(function (it) {
+        return '<li><span class="rn-hud-t">' + cycleChip(it) + ' ' + esc(it.title) + '</span>' +
+          '<span class="rn-hud-p">서류 ' + it.doneCount + '/' + it.checklist.length + '</span></li>';
+      }).join('') + '</ul>';
+    }
     html += '<div class="hud-links"><a href="#renewal" data-goto="renewal">' +
       '<span aria-hidden="true">⚖️</span><span>법인 갱신 관리 전체 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
     return html;
