@@ -1,0 +1,17 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# 편집기
+.vscode/
+.idea/
+
+# 비밀값·로그 (절대 커밋 금지)
+.env
+.env.*
+*.key
+*.pem
+*.log
+
+# 개인 메모
+notes-private/
