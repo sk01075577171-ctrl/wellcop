@@ -205,7 +205,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     { id: 'gpt', col: 4, row: 0, floor: 0x18202f, accent: 0x8fb7ff },
     { id: 'brief', col: 4, row: 2, floor: 0x2c2519, accent: 0xd9b26a },
     { id: 'mandala', col: 5, row: 1, floor: 0x241d2f, accent: 0xc79bff },
-    { id: 'rodix', col: 5, row: 2, floor: 0x2b2a1e, accent: 0xe2b25e }
+    { id: 'rodix', col: 5, row: 0, floor: 0x2b2a1e, accent: 0xe2b25e }
   ];
 
   const zones = {};
