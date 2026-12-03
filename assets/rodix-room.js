@@ -126,19 +126,27 @@
       return '<span class="rx-short"><b>' + esc(s.name) + '</b> ' + esc(s.length) + ' · ' + esc(s.hook) + '</span>';
     }).join('');
 
-    var list = Y.checklist.map(function (text, i) {
-      return '<li><label><input type="checkbox" data-check="' + i + '"' + (checks[i] ? ' checked' : '') + ' />' +
-        '<span>' + esc(text) + '</span></label></li>';
-    }).join('');
-
     box.innerHTML =
       '<div class="rx-card-head"><span aria-hidden="true">🎬</span><h3>유튜브 1편 촬영 콘티</h3>' +
         '<span class="rx-chip">' + esc(Y.format) + '</span></div>' +
       '<p class="rx-title">' + esc(Y.title) + '</p>' +
       '<p class="rx-meta">' + esc(Y.tone) + ' · ' + esc(Y.place) + '</p>' +
       '<ol class="rx-scenes">' + scenes + '</ol>' +
-      '<div class="rx-shorts">' + shorts + '</div>' +
-      '<h4 class="rx-sub">촬영·편집 체크리스트 <span>누르면 이 브라우저에 저장됩니다</span></h4>' +
+      '<div class="rx-shorts">' + shorts + '</div>';
+  }
+
+  function renderChecklist() {
+    var box = el('rx-checkcard');
+    if (!box || !R) return;
+    var Y = R.youtube;
+    var list = Y.checklist.map(function (text, i) {
+      return '<li><label><input type="checkbox" data-check="' + i + '"' + (checks[i] ? ' checked' : '') + ' />' +
+        '<span>' + esc(text) + '</span></label></li>';
+    }).join('');
+
+    box.innerHTML =
+      '<div class="rx-card-head"><span aria-hidden="true">✅</span><h3>촬영·편집 체크리스트</h3>' +
+        '<span class="rx-chip">누르면 브라우저에 저장</span></div>' +
       '<ul class="rx-check" id="rx-check">' + list + '</ul>';
 
     box.querySelectorAll('[data-check]').forEach(function (cb) {
@@ -181,6 +189,7 @@
     renderCompare();
     renderDiff();
     renderConti();
+    renderChecklist();
     renderRoad();
 
     var jump = el('jump-rodix');
@@ -202,7 +211,7 @@
     if (reset) reset.addEventListener('click', function () {
       checks = checks.map(function () { return false; });
       if (store()) store().set(STORE_KEY, checks);
-      renderConti();
+      renderChecklist();
     });
   }
 

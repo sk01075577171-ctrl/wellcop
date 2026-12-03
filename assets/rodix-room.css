@@ -37,6 +37,7 @@
 
 #rodix .rx-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:12px;margin-bottom:12px;align-items:start}
 #rodix .rx-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+#rodix .rx-col{display:grid;gap:12px;align-content:start;min-width:0}
 #rodix .rx-card{
   border:1px solid var(--line-soft);border-radius:var(--radius);padding:15px 16px;
   background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.012));min-width:0;
