@@ -226,29 +226,72 @@
   if (isStandalone() && installBtn) installBtn.classList.add('hidden');
 
   /* ------------------------------------------------------------ 서비스 워커 */
+  /* 새 버전이 배포되면 자동으로 새 워커로 바꾸고 한 번만 새로고침합니다.
+     - skipWaiting + clients.claim (sw.js) → controllerchange → 아래 safeReload
+     - 무한 새로고침 방지: sessionStorage 에 시각·횟수를 남기고 15초 안, 탭당 3회까지만
+     - GitHub Pages CDN 이 예전 문서를 주는 경우를 막기 위해 sw.js?v=버전 으로 등록하고
+       updateViaCache: 'none', 화면 복귀·30분마다 업데이트 확인 */
   var hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  var RELOAD_GUARD = 'wellcop.reload.guard';
+  var SW_URL = './sw.js?v=1.9.0';
+  var swReg = null;
+  var lastUpdateCheck = 0;
+
+  function safeReload() {
+    if (reloading) return;
+    var now = Date.now(), st = { at: 0, n: 0 };
+    try { st = JSON.parse(sessionStorage.getItem(RELOAD_GUARD) || 'null') || st; } catch (e) { st = st; }
+    if (now - Number(st.at || 0) < 15000) return;   /* 방금 새로고침 → 반복 금지 */
+    if (Number(st.n || 0) >= 3) return;             /* 탭당 최대 3회 */
+    try { sessionStorage.setItem(RELOAD_GUARD, JSON.stringify({ at: now, n: Number(st.n || 0) + 1 })); } catch (e) { /* 저장 불가 환경은 이번 한 번만 */ }
+    reloading = true;
+    location.reload();
+  }
+
+  function applyUpdate(worker) {
+    if (worker && worker.state !== 'redundant') {
+      try { worker.postMessage({ type: 'SKIP_WAITING' }); } catch (e) { /* 무시 */ }
+    }
+    /* controllerchange 가 오지 않는 예외(이미 제어 중인 새 워커)도 1.8초 뒤 한 번 더 확인 */
+    setTimeout(function () { if (!reloading) safeReload(); }, 1800);
+  }
+
+  function checkForUpdate(force) {
+    if (!swReg) return;
+    var now = Date.now();
+    if (!force && now - lastUpdateCheck < 60000) return;
+    lastUpdateCheck = now;
+    swReg.update().catch(function () { /* 오프라인 등 */ });
+  }
+
   if (canUseSW) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function (reg) {
-        if (reg.waiting && navigator.serviceWorker.controller) offerUpdate(reg.waiting);
+      navigator.serviceWorker.register(SW_URL, { scope: './', updateViaCache: 'none' }).then(function (reg) {
+        swReg = reg;
+        if (reg.waiting && navigator.serviceWorker.controller) applyUpdate(reg.waiting);
         reg.addEventListener('updatefound', function () {
           var sw = reg.installing;
           if (!sw) return;
           sw.addEventListener('statechange', function () {
-            if (sw.state === 'installed' && navigator.serviceWorker.controller) offerUpdate(sw);
+            if (sw.state !== 'installed') return;
+            if (navigator.serviceWorker.controller) applyUpdate(sw);
           });
         });
+        setTimeout(function () { checkForUpdate(true); }, 2500);
       }).catch(function () {
         /* file:// 이거나 사생활 보호 모드에서는 등록되지 않습니다 — 화면은 그대로 동작합니다. */
       });
 
       navigator.serviceWorker.addEventListener('controllerchange', function () {
-        if (reloading) return;
-        // 첫 설치 때는 이미 새 화면이므로, 이미 앱을 쓰던 중 업데이트됐을 때만 새로고침합니다.
+        /* 첫 설치 때는 이미 새 화면이므로, 이미 앱을 쓰던 중 업데이트됐을 때만 새로고침합니다. */
         if (!hadController) return;
-        reloading = true;
-        location.reload();
+        safeReload();
       });
+
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkForUpdate(false);
+      });
+      setInterval(function () { if (!document.hidden) checkForUpdate(false); }, 30 * 60 * 1000);
     });
   }
 
@@ -260,6 +303,7 @@
     var rb = document.getElementById('pwa-reload');
     if (rb) rb.addEventListener('click', function () {
       worker.postMessage({ type: 'SKIP_WAITING' });
+      setTimeout(function () { location.reload(); }, 300);
     });
     toast.querySelector('.close').addEventListener('click', function () {
       toast.classList.remove('show');

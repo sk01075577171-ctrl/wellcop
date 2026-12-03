@@ -1,0 +1,150 @@
+/* ============================================================================
+   WELLCOP LAB · rodix-room.css  (v1.9.0)
+   🧹 RODIX 150 사업실 — 기존 팔레트(--emerald·--gold·--cream)만 사용합니다.
+   ========================================================================== */
+
+#rodix .rx-hero{
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch;
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;
+  background:
+    radial-gradient(520px 220px at 12% 0%,rgba(217,178,106,.20),transparent 70%),
+    radial-gradient(420px 200px at 92% 110%,rgba(47,158,126,.18),transparent 70%),
+    linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+}
+#rodix .rx-badge{
+  display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.1em;font-weight:600;
+  color:#0b3b2c;background:linear-gradient(160deg,#efd9a7,#d9b26a);border-radius:999px;padding:3px 10px;
+}
+#rodix .rx-hero-main h3{
+  margin:9px 0 6px;font-family:var(--font-display);font-size:23px;line-height:1.32;color:var(--cream);letter-spacing:.01em;
+}
+#rodix .rx-hero-main p{margin:0;font-size:12.5px;line-height:1.55;color:rgba(246,239,225,.62)}
+#rodix .rx-hero-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:center}
+#rodix .rx-num{
+  border:1px solid var(--line-soft);border-radius:12px;padding:10px 11px;background:rgba(4,32,26,.42);
+  display:flex;flex-direction:column;gap:2px;min-width:0;
+}
+#rodix .rx-num b{font-size:17px;color:var(--gold-soft);line-height:1.15;letter-spacing:.01em}
+#rodix .rx-num span{font-size:10px;line-height:1.35;color:rgba(246,239,225,.5)}
+#rodix .rx-tel{
+  grid-column:1 / -1;display:flex;align-items:center;gap:8px;text-decoration:none;
+  border:1px solid rgba(126,224,184,.4);border-radius:12px;padding:9px 12px;
+  background:rgba(126,224,184,.10);color:#d8fbec;
+}
+#rodix .rx-tel:hover{background:rgba(126,224,184,.18);text-decoration:none}
+#rodix .rx-tel b{font-size:15px;letter-spacing:.04em}
+#rodix .rx-tel small{margin-left:auto;font-size:10.5px;color:rgba(216,251,236,.7)}
+
+#rodix .rx-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:12px;margin-bottom:12px}
+#rodix .rx-grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#rodix .rx-card{
+  border:1px solid var(--line-soft);border-radius:var(--radius);padding:15px 16px;
+  background:linear-gradient(170deg,rgba(255,255,255,.05),rgba(255,255,255,.012));min-width:0;
+}
+#rodix .rx-card-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+#rodix .rx-card-head h3{margin:0;font-size:14px;color:var(--cream);font-weight:600}
+#rodix .rx-chip{
+  margin-left:auto;font-size:10.5px;color:rgba(246,239,225,.6);border:1px solid var(--line-soft);
+  border-radius:999px;padding:2px 8px;white-space:nowrap;
+}
+
+#rodix .rx-versus{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:9px;align-items:stretch}
+#rodix .rx-side{border:1px solid var(--line-soft);border-radius:12px;padding:11px 12px;background:rgba(4,32,26,.32)}
+#rodix .rx-side.after{border-color:rgba(126,224,184,.34);background:rgba(47,158,126,.10)}
+#rodix .rx-side-label{font-size:11px;color:rgba(246,239,225,.55);margin-bottom:6px}
+#rodix .rx-side-calc{font-size:12.5px;color:rgba(246,239,225,.75)}
+#rodix .rx-side-calc b{color:var(--cream);font-size:14px}
+#rodix .rx-manhours{font-family:var(--font-display);font-size:26px;line-height:1.15;color:var(--gold-soft);margin:2px 0 6px}
+#rodix .rx-side.after .rx-manhours{color:#a9ecc9}
+#rodix .rx-side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+#rodix .rx-side li{font-size:11px;line-height:1.45;color:rgba(246,239,225,.62);padding-left:10px;position:relative}
+#rodix .rx-side li::before{content:"·";position:absolute;left:1px;color:var(--gold-dim)}
+#rodix .rx-vs{align-self:center;font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+
+#rodix .rx-bars{margin:13px 0 10px;display:flex;flex-direction:column;gap:6px}
+#rodix .rx-bar-row{display:grid;grid-template-columns:44px minmax(0,1fr) 52px;align-items:center;gap:8px;font-size:10.5px;color:rgba(246,239,225,.55)}
+#rodix .rx-bar{height:9px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+#rodix .rx-bar i{display:block;height:100%;border-radius:999px}
+#rodix .rx-bar i.before{background:linear-gradient(90deg,#8d5a3f,#d4575f)}
+#rodix .rx-bar i.after{background:linear-gradient(90deg,#1f7a5c,#7ee0b8)}
+#rodix .rx-bar-row b{text-align:right;color:var(--cream-dim);font-weight:600}
+
+#rodix .rx-saving{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#rodix .rx-saving div{border:1px dashed var(--line-soft);border-radius:10px;padding:8px 9px;text-align:center}
+#rodix .rx-saving b{display:block;font-size:19px;color:var(--gold-soft);line-height:1.1}
+#rodix .rx-saving span{font-size:10px;color:rgba(246,239,225,.5)}
+#rodix .rx-saving .hot{border-style:solid;border-color:rgba(126,224,184,.4);background:rgba(126,224,184,.08)}
+#rodix .rx-saving .hot b{color:#a9ecc9}
+#rodix .rx-cost{margin:11px 0 0;font-size:11.5px;line-height:1.55;color:rgba(246,239,225,.7)}
+#rodix .rx-cost b{color:var(--gold-soft)}
+#rodix .rx-cost span{font-size:10.5px;color:rgba(246,239,225,.42)}
+
+#rodix .rx-table{width:100%;border-collapse:collapse;font-size:11.5px}
+#rodix .rx-table th,#rodix .rx-table td{border-bottom:1px solid var(--line-soft);padding:6px 7px;text-align:left;vertical-align:top}
+#rodix .rx-table thead th{font-size:10.5px;color:rgba(246,239,225,.5);font-weight:600;letter-spacing:.02em}
+#rodix .rx-table tbody th{font-weight:600;color:rgba(246,239,225,.65);white-space:nowrap;font-size:11px}
+#rodix .rx-table td.g{color:rgba(246,239,225,.5)}
+#rodix .rx-table td.r{color:#c9f2df;font-weight:600}
+#rodix .rx-note{margin:9px 0 0;font-size:10.5px;line-height:1.5;color:rgba(246,239,225,.42)}
+#rodix .rx-specs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#rodix .rx-spec{
+  display:inline-flex;flex-direction:column;gap:1px;border:1px solid var(--line-soft);border-radius:8px;
+  padding:5px 8px;font-size:9.5px;color:rgba(246,239,225,.48);background:rgba(4,32,26,.3);
+}
+#rodix .rx-spec b{font-size:11.5px;color:var(--cream-dim);font-weight:600}
+
+#rodix .rx-title{margin:0 0 3px;font-size:12.5px;color:var(--gold-soft);line-height:1.45}
+#rodix .rx-meta{margin:0 0 10px;font-size:10.5px;color:rgba(246,239,225,.45)}
+#rodix .rx-scenes{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:0}
+#rodix .rx-scenes li{
+  display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:7px 0;
+  border-bottom:1px dashed rgba(217,178,106,.14);
+}
+#rodix .rx-scenes li:last-child{border-bottom:0}
+#rodix .rx-scene-time{font-size:10px;color:var(--gold-dim);letter-spacing:.02em;padding-top:2px}
+#rodix .rx-scenes b{font-size:11.5px;color:var(--cream);font-weight:600}
+#rodix .rx-scenes p{margin:1px 0;font-size:11.5px;line-height:1.45;color:rgba(246,239,225,.72)}
+#rodix .rx-scenes small{font-size:10px;color:rgba(246,239,225,.4)}
+#rodix .rx-shorts{display:flex;flex-direction:column;gap:4px;margin:2px 0 12px}
+#rodix .rx-short{font-size:10.5px;color:rgba(246,239,225,.55);border-left:2px solid rgba(217,178,106,.5);padding-left:8px}
+#rodix .rx-short b{color:var(--cream-dim)}
+
+#rodix .rx-sub{margin:6px 0 7px;font-size:11.5px;color:var(--gold);letter-spacing:.03em}
+#rodix .rx-sub span{margin-left:6px;font-size:10px;color:rgba(246,239,225,.35);font-weight:400}
+#rodix .rx-check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:2px}
+#rodix .rx-check label{display:flex;align-items:flex-start;gap:7px;padding:4px 5px;border-radius:7px;cursor:pointer;font-size:11.5px;line-height:1.4;color:rgba(246,239,225,.72)}
+#rodix .rx-check label:hover{background:rgba(217,178,106,.07)}
+#rodix .rx-check input{margin:2px 0 0;accent-color:#d9b26a;width:13px;height:13px;flex:none}
+#rodix .rx-check input:checked + span{color:rgba(246,239,225,.4);text-decoration:line-through}
+
+#rodix .rx-quarters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#rodix .rx-q{border:1px solid var(--line-soft);border-radius:11px;padding:9px 10px;background:rgba(4,32,26,.3)}
+#rodix .rx-q header{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+#rodix .rx-q header b{font-family:var(--font-display);font-size:15px;color:var(--gold-soft)}
+#rodix .rx-q header span{font-size:10px;color:rgba(246,239,225,.42)}
+#rodix .rx-q h4{margin:0 0 3px;font-size:11.5px;color:var(--cream);font-weight:600;line-height:1.35}
+#rodix .rx-q p{margin:0 0 3px;font-size:10.5px;line-height:1.45;color:rgba(246,239,225,.62)}
+#rodix .rx-q small{font-size:10px;line-height:1.45;color:rgba(246,239,225,.42);display:block}
+#rodix .rx-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}
+#rodix .rx-kpi span{border:1px dashed var(--line-soft);border-radius:9px;padding:7px 8px;font-size:9.5px;color:rgba(246,239,225,.45);display:flex;flex-direction:column;gap:1px}
+#rodix .rx-kpi b{font-size:12px;color:var(--cream-dim);font-weight:600}
+
+@media (max-width:980px){
+  #rodix .rx-hero{grid-template-columns:1fr}
+  #rodix .rx-grid,#rodix .rx-grid2{grid-template-columns:1fr}
+  #rodix .rx-quarters{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  #rodix .rx-versus{grid-template-columns:1fr}
+  #rodix .rx-vs{justify-self:center}
+  #rodix .rx-kpi{grid-template-columns:1fr 1fr}
+  #rodix .rx-hero-main h3{font-size:19px}
+  #rodix .rx-scenes li{grid-template-columns:64px minmax(0,1fr);gap:7px}
+}
+@media print{
+  #rodix .rx-card,#rodix .rx-hero{border:1px solid #bbb !important;background:#fff !important;color:#111 !important}
+  #rodix .rx-hero-main h3,#rodix .rx-card-head h3,#rodix .rx-scenes b{color:#111 !important}
+  #rodix .rx-side,#rodix .rx-q,#rodix .rx-num{background:#fff !important;border-color:#ccc !important}
+}
+
+#rodix .rx-foot{margin:10px 0 0;font-size:11px;line-height:1.55;color:rgba(246,239,225,.42)}

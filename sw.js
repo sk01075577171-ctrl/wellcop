@@ -7,7 +7,8 @@
    ============================================================================ */
 'use strict';
 
-var CACHE_NAME = 'wellcop-lab-v1.8.0';
+var CACHE_NAME = 'wellcop-lab-v1.9.0';
+var APP_VERSION = '1.9.0';
 var CACHE_PREFIX = 'wellcop-lab-';
 var BASE_URL = new URL('./', self.location.href);
 var OFFLINE_URL = new URL('index.html', BASE_URL).href;
@@ -26,6 +27,8 @@ var CORE_ASSETS = [
   './assets/renewal-room.css',
   './assets/bid-room.js',
   './assets/bid-room.css',
+  './assets/rodix-room.js',
+  './assets/rodix-room.css',
   './assets/rooms.js',
   './assets/rooms.css',
   './assets/world3d.js',
@@ -67,6 +70,9 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('message', function (event) {
   var data = event.data || {};
+  if (data.type === 'GET_VERSION' && event.source) {
+    event.source.postMessage({ type: 'VERSION', version: APP_VERSION, cache: CACHE_NAME });
+  }
   if (data.type === 'SKIP_WAITING') self.skipWaiting();
   if (data.type === 'CLEAR_CACHE') {
     event.waitUntil(caches.keys().then(function (keys) {
@@ -103,9 +109,13 @@ function putInCache(request, response) {
   });
 }
 
-/* 화면 이동: 네트워크 우선, 오프라인이면 캐시된 셸로 폴백 */
+/* 화면 이동: 네트워크 우선, 오프라인이면 캐시된 셸로 폴백
+   - GitHub Pages CDN 이 예전 index.html 을 잠시 돌려주는 경우가 있어
+     캐시를 건너뛰고(cache: 'no-store') 항상 새 문서를 받아 옵니다. */
 function networkFirstNavigation(request) {
-  return fetch(request).then(function (resp) {
+  var fresh;
+  try { fresh = new Request(request, { cache: 'no-store' }); } catch (e) { fresh = request; }
+  return fetch(fresh).then(function (resp) {
     putInCache(new Request(OFFLINE_URL), resp);
     return resp;
   }).catch(function () {
@@ -135,7 +145,9 @@ function networkFirstNavigation(request) {
 /* 정적 자원: 캐시 우선 + 백그라운드 갱신 */
 function staleWhileRevalidate(request) {
   return caches.match(request).then(function (cached) {
-    var network = fetch(request).then(function (resp) {
+    var fresh = request;
+    try { fresh = new Request(request, { cache: 'no-cache' }); } catch (e) { /* 그대로 */ }
+    var network = fetch(fresh).then(function (resp) {
       putInCache(request, resp);
       return resp;
     }).catch(function () { return null; });

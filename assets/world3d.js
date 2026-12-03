@@ -1,6 +1,6 @@
 /* ============================================================================
    WELLCOP LAB · world3d.js  (three.js r160 · 로컬 번들 · 외부 CDN 없음)
-   - 16개 방(대표실·관제실·개인공간·SNS·라운지·창업방·케어테크·AI허브·입찰·입찰관리·견적·법인갱신·공사일정·GPT프로젝트·아침브리핑·2027 만다라트)
+   - 17개 방(대표실·관제실·개인공간·SNS·라운지·창업방·케어테크·AI허브·입찰·입찰관리·견적·법인갱신·공사일정·GPT프로젝트·아침브리핑·2027 만다라트·RODIX 150)
    - 방을 고르면 카메라와 아바타(JP·인절미)가 그 방으로 함께 부드럽게 이동
    - 드래그 회전 · 휠/핀치 줌 · 카메라 프리셋 · 조명 무드 · 자동 회전 · 전체화면
    - WASD/모바일 조이스틱 산책, 모니터·게시판 클릭 → HUD 패널
@@ -204,7 +204,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
     { id: 'bidroom', col: 4, row: 1, floor: 0x241d24, accent: 0xe0645a },
     { id: 'gpt', col: 4, row: 0, floor: 0x18202f, accent: 0x8fb7ff },
     { id: 'brief', col: 4, row: 2, floor: 0x2c2519, accent: 0xd9b26a },
-    { id: 'mandala', col: 5, row: 1, floor: 0x241d2f, accent: 0xc79bff }
+    { id: 'mandala', col: 5, row: 1, floor: 0x241d2f, accent: 0xc79bff },
+    { id: 'rodix', col: 5, row: 2, floor: 0x2b2a1e, accent: 0xe2b25e }
   ];
 
   const zones = {};
@@ -342,7 +343,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
           (c - (cols - 1) / 2) * (w + gap), 1.95 + r * (h + gap), baseZ);
         g.add(frame);
         const screenMat = new THREE.MeshStandardMaterial({
-          map: screenTexture(r === 0 && c === 0 ? [title || 'WELLCOP LAB', '실시간 관제 · 16개 방'] : ['LIVE', 'CAM ' + (r * cols + c + 1) + ' · 정상'],
+          map: screenTexture(r === 0 && c === 0 ? [title || 'WELLCOP LAB', '실시간 관제 · 17개 방'] : ['LIVE', 'CAM ' + (r * cols + c + 1) + ' · 정상'],
             '#7ee0b8'), emissive: new THREE.Color(0x2f9e7e), emissiveIntensity: 0.55, roughness: 0.6
         });
         const screen = box(w, h, 0.03, screenMat, (c - (cols - 1) / 2) * (w + gap), 1.95 + r * (h + gap), baseZ + 0.06);
@@ -447,7 +448,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
   }
 
   /* ==========================================================================
-     모던 인테리어 킷 (v1.8.0) — 16개 방 공통
+     모던 인테리어 킷 (v1.8.0) — 17개 방 공통
      · 바닥 마감: 헤링본 오크/월넛 · 오크 플랭크 · 테라조 · 대리석 · 매트 에폭시 · 카펫
      · 건축: 후면 월 + 우드 슬랫 아트월 + 간접 LED 코브 + 매립 soffit 조명
      · 파티션: 슬림 블랙 메탈 프레임 글라스 월 (브리지 진입부는 개방)
@@ -729,7 +730,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
     quote: { floor: 'marble', wall: 'greige', led: 0xffe8c6 },
     legal: { floor: 'marble', wall: 'greige', led: 0xffdca8 },
     gongsa: { floor: 'epoxy', wall: 'slate', led: 0xa9d2e8 },
-    bidroom: { floor: 'terrazzoDark', wall: 'charcoal', led: 0xff9186 }
+    bidroom: { floor: 'terrazzoDark', wall: 'charcoal', led: 0xff9186 },
+    rodix: { floor: 'epoxy', wall: 'slate', led: 0xffd28a }
   };
   const WALL_TONE = {
     greige: { color: 0xc9c1b1, roughness: 0.92 },
@@ -2132,7 +2134,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     return g;
   }
 
-  /* 바닥 러그 · 포인트 조명 · 전면 명패 · 볼라드 — 16개 방 공통 */
+  /* 바닥 러그 · 포인트 조명 · 전면 명패 · 볼라드 — 17개 방 공통 */
   function dressZone(g, def) {
     const meta = D.zones.filter(z => z.id === def.id)[0] || { name: def.id, emoji: '•' };
     const rug = new THREE.Mesh(
@@ -2566,7 +2568,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
   /* ---------------------------------------------------------------- 신규 3개 방
      🧠 GPT 프로젝트 · 🎯 2027 만다라트 · 🗓️ 아침 9시 브리핑 — 간판·보드·데스크만
      담백하게 만들어 다른 방과 같은 톤을 유지합니다. */
-  const SPECIAL_ROOMS = { gpt: 1, mandala: 1, brief: 1 };
+  const SPECIAL_ROOMS = { gpt: 1, mandala: 1, brief: 1, rodix: 1 };
 
   function wallBoard(g, def, w, h, draw) {
     const tex = canvasTex(1024, Math.round(1024 * h / w), draw);
@@ -2651,16 +2653,63 @@ const U = window.WELLCOP && window.WELLCOP.util;
     ctx.fillText('09:00', 60, h / 2 + 24);
     ctx.fillStyle = 'rgba(246,239,225,.85)';
     ctx.font = '500 26px system-ui, -apple-system, "Malgun Gothic", sans-serif';
-    const lines = ['16개 방의 어제 결과를 한 번에', '오늘 할 일 3가지 결정', '입찰 · 현장 · 갱신 · SNS 확인'];
+    const lines = ['17개 방의 어제 결과를 한 번에', '오늘 할 일 3가지 결정', '입찰 · 현장 · 갱신 · RODIX 확인'];
     lines.forEach((ln, i) => ctx.fillText('· ' + ln, 330, h / 2 - 30 + i * 38));
   }
 
+  function drawRodixBoard(ctx, w, h) {
+    ctx.fillStyle = 'rgba(34,28,16,.96)';
+    ctx.fillRect(0, 0, w, h);
+    playHeading(ctx, w, 'RODIX 150 사업실', '서면 1번가 비교 실증 · 보행식 진공 청소기');
+    const pad = 46, gap = 22, bw = (w - pad * 2 - gap) / 2, by = 132, bh = h - by - 118;
+    const cols = [
+      { x: pad, label: '기존 · 빗자루', big: '30인시', sub: '10명 × 3시간', color: '#e08a7a', bg: 'rgba(168,35,47,.14)' },
+      { x: pad + bw + gap, label: 'RODIX 150', big: '3인시', sub: '3명 × 1시간', color: '#8fe0b8', bg: 'rgba(47,158,126,.16)' }
+    ];
+    cols.forEach(c => {
+      ctx.fillStyle = c.bg;
+      ctx.fillRect(c.x, by, bw, bh);
+      ctx.strokeStyle = c.color;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(c.x + 1, by + 1, bw - 2, bh - 2);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(246,239,225,.72)';
+      ctx.font = '600 26px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(c.label, c.x + 24, by + 44);
+      ctx.fillStyle = c.color;
+      ctx.font = '800 76px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(c.big, c.x + 24, by + bh - 34);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = 'rgba(246,239,225,.6)';
+      ctx.font = '500 24px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(c.sub, c.x + bw - 24, by + bh - 34);
+    });
+    /* 하단 핵심 숫자 3개 */
+    const stats = [['528만 원', 'VAT 포함'], ['73kg', '보행식 · 150L'], ['26483570', '나라장터']];
+    ctx.textAlign = 'center';
+    stats.forEach((s, i) => {
+      const cx = w * (0.2 + i * 0.3);
+      ctx.fillStyle = '#e2b25e';
+      ctx.font = '800 38px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(s[0], cx, h - 56);
+      ctx.fillStyle = 'rgba(246,239,225,.5)';
+      ctx.font = '500 21px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(s[1], cx, h - 24);
+    });
+  }
+
   function specialRoom(def, g) {
-    const draw = def.id === 'mandala' ? drawMandalaBoard : (def.id === 'gpt' ? drawGptBoard : drawBriefBoard);
+    const draw = def.id === 'mandala' ? drawMandalaBoard
+      : def.id === 'gpt' ? drawGptBoard
+        : def.id === 'rodix' ? drawRodixBoard
+          : drawBriefBoard;
     wallBoard(g, def, 6.4, 3.0, draw);
     deskL(g, 0.3, 0.7, 0);
     laptop(-0.4, 1.1, 0.9, g, 0.1, 1);
-    desktop(1.3, 1.7, -0.2, g, def.id === 'mandala' ? '2027 만다라트' : (def.id === 'gpt' ? 'GPT 프로젝트' : '09:00 브리핑'), 0, 0.62);
+    const deskLabel = def.id === 'mandala' ? '2027 만다라트'
+      : def.id === 'gpt' ? 'GPT 프로젝트'
+        : def.id === 'rodix' ? 'RODIX 150 사업실' : '09:00 브리핑';
+    desktop(1.3, 1.7, -0.2, g, deskLabel, 0, 0.62);
     chair(0.3, 2.1, g, Math.PI);
     planter(-5.2, 3.9, 1.0, 'monstera', g);
     planter(5.1, 3.6, 0.85, 'olive', g);
@@ -2671,6 +2720,20 @@ const U = window.WELLCOP && window.WELLCOP.util;
     if (def.id === 'mandala') neonSign('2027', 0xc79bff, -3.6, 2.9, -5.7, 0, g, 1.4);
     if (def.id === 'gpt') neonSign('GPT', 0x8fb7ff, -3.6, 2.9, -5.7, 0, g, 1.3);
     if (def.id === 'brief') neonSign('09:00', 0xd9b26a, -3.7, 2.9, -5.7, 0, g, 1.5);
+    if (def.id === 'rodix') {
+      neonSign('RODIX', 0xe2b25e, -3.7, 2.9, -5.7, 0, g, 1.5);
+      /* 사업실 시그니처 — 보행식 청소기 실물 크기 모형 */
+      const body = box(1.5, 1.5, 1.1, mat('rodixBody', 0x2b3030, { roughness: 0.55, metalness: 0.25 }), -3.2, 0.98, 1.6);
+      g.add(body);
+      g.add(box(1.5, 0.12, 1.1, emissive(0xe2b25e, 0.5), -3.2, 1.78, 1.6));
+      g.add(cyl(0.12, 0.12, 1.0, 10, mat('rodixHose', 0xbfc6c2, { metalness: 0.5, roughness: 0.3 }), -2.2, 1.2, 1.6));
+      [-3.9, -2.5].forEach(x => {
+        const wheel = cyl(0.26, 0.26, 0.14, 14, mat('rodixWheel', 0x14181a), x, 0.26, 2.2);
+        wheel.rotation.z = Math.PI / 2;
+        g.add(wheel);
+      });
+      g.add(box(0.9, 0.1, 0.1, mat('rodixBar', 0x14181a), -3.2, 0.9, 0.95));
+    }
   }
 
   /* ---------------------------------------------------------------- 조립 */
@@ -2729,7 +2792,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     return base * Math.min(1.9, Math.pow(1.2 / Math.max(a, 0.5), 0.65));
   };
 
-  /* 전체 보기 거리 — 16개 방이 화면 안에 모두 들어오게, 좁은 화면은 더 멀리 */
+  /* 전체 보기 거리 — 17개 방이 화면 안에 모두 들어오게, 좁은 화면은 더 멀리 */
   const fitOverview = () => {
     const a = camera.aspect || 1;
     return 114 * Math.max(1, 1.05 / Math.max(a, 0.5));
@@ -2805,7 +2868,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
     if (zoneId === 'lounge') {
       html += '<h5>이 방의 봇</h5><ul>' + D.bots.map(b => '<li>' + b.emoji + ' ' + escHtml(b.name) + ' · ' + escHtml(b.schedule.label) + '</li>').join('') + '</ul>';
-      html += '<h5>매일 오전 9:00 전체 회의 · 브리핑</h5><p>발표자 <b>피클</b>(AI 비서 인절미) — 16개 방의 어제 결과와 오늘 할 일을 09:00에 한 번에 정리합니다.</p>';
+      html += '<h5>매일 오전 9:00 전체 회의 · 브리핑</h5><p>발표자 <b>피클</b>(AI 비서 인절미) — 17개 방의 어제 결과와 오늘 할 일을 09:00에 한 번에 정리합니다.</p>';
       html += '<div class="hud-links"><a href="#briefing" data-goto="briefing"><span aria-hidden="true">🗓️</span><span>오늘 9시 브리핑 보드 열기</span><span class="out" aria-hidden="true">↘</span></a>';
       html += '<a href="#mandala" data-goto="mandala"><span aria-hidden="true">🎯</span><span>2027 만다라트</span><span class="out" aria-hidden="true">↘</span></a></div>';
       html += '<h5>회의</h5><p>상단 📢 회의 소집을 누르면 12인이 이 원탁에 모입니다. 매일 09:00 회의도 같은 자리입니다.</p>';
@@ -2888,6 +2951,18 @@ const U = window.WELLCOP && window.WELLCOP.util;
       html += '<h5>GPT 프로젝트</h5><p>ChatGPT에서 운영 중인 업무 프로젝트를 영역별로 모았습니다.</p>';
       html += '<ul>' + G.groups.map(gp => '<li>' + gp.emoji + ' ' + escHtml(gp.title) + ' · ' + gp.items.length + '개</li>').join('') + '</ul>';
       html += '<div class="hud-links"><a href="#gpt" data-goto="gpt"><span aria-hidden="true">🧠</span><span>GPT 프로젝트 전체 보기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      return html;
+    }
+    if (zoneId === 'rodix') {
+      const R = D.rodix || null;
+      if (!R) { html += '<h5>RODIX 150 사업실</h5><p>보행식 진공 청소기 사업 — 서면 1번가 비교 실증과 2027년 계획.</p>'; }
+      else {
+        html += '<h5>서면 1번가 비교</h5><p>기존 ' + R.scenario.before.people + ' × ' + R.scenario.before.hours + ' = <b>' + R.scenario.before.manHours + '</b> · RODIX ' + R.scenario.after.people + ' × ' + R.scenario.after.hours + ' = <b>' + R.scenario.after.manHours + '</b> (인시 ' + R.scenario.saving.manHours + ')</p>';
+        html += '<h5>핵심 숫자</h5><ul><li>' + R.price + ' (' + R.priceNote + ')</li><li>73kg · 150L · 1,900㎥/h · 70dB 이하</li><li>나라장터 ' + R.marketNo + ' · ' + R.maker + '</li></ul>';
+        html += '<h5>유튜브 1편</h5><p>' + R.youtube.title + '</p>';
+        html += '<h5>2027 로드맵</h5><ul>' + R.roadmap.map(q => '<li>' + q.q + ' (' + q.period + ') — ' + escHtml(q.goal) + '</li>').join('') + '</ul>';
+      }
+      html += '<div class="hud-links"><a href="#rodix" data-goto="rodix"><span aria-hidden="true">🧹</span><span>RODIX 150 사업실 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
       return html;
     }
     if (zoneId === 'mandala') {
