@@ -1,6 +1,7 @@
 /* ============================================================================
    WELLCOP LAB · world3d.js  (three.js r160 · 로컬 번들 · 외부 CDN 없음)
-   - 4×3 그리드 12개 존 + 입찰 참여 관리실(13번째 존) + 브리지, 12월 크리스마스 장식(트리·선물·리스·가랜드·눈·산타모자)
+   - 16개 방(대표실·관제실·개인공간·SNS·라운지·창업방·케어테크·AI허브·입찰·입찰관리·견적·법인갱신·공사일정·GPT프로젝트·아침브리핑·2027 만다라트)
+   - 방을 고르면 카메라와 아바타(JP·인절미)가 그 방으로 함께 부드럽게 이동
    - 드래그 회전 · 휠/핀치 줌 · 카메라 프리셋 · 조명 무드 · 자동 회전 · 전체화면
    - WASD/모바일 조이스틱 산책, 모니터·게시판 클릭 → HUD 패널
    - 양산 날씨(Open-Meteo → wttr.in 폴백)에 따라 하늘·비/눈 변경
@@ -200,7 +201,10 @@ const U = window.WELLCOP && window.WELLCOP.util;
     { id: 'quote', col: 3, row: 1, floor: 0x262b22, accent: 0xd9b26a },
     { id: 'legal', col: 3, row: 0, floor: 0x2a2418, accent: 0xe8c67a },
     { id: 'gongsa', col: 3, row: 2, floor: 0x1b2a33, accent: 0x7fb6d9 },
-    { id: 'bidroom', col: 4, row: 1, floor: 0x241d24, accent: 0xe0645a }
+    { id: 'bidroom', col: 4, row: 1, floor: 0x241d24, accent: 0xe0645a },
+    { id: 'gpt', col: 4, row: 0, floor: 0x18202f, accent: 0x8fb7ff },
+    { id: 'brief', col: 4, row: 2, floor: 0x2c2519, accent: 0xd9b26a },
+    { id: 'mandala', col: 5, row: 1, floor: 0x241d2f, accent: 0xc79bff }
   ];
 
   const zones = {};
@@ -338,7 +342,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
           (c - (cols - 1) / 2) * (w + gap), 1.95 + r * (h + gap), baseZ);
         g.add(frame);
         const screenMat = new THREE.MeshStandardMaterial({
-          map: screenTexture(r === 0 && c === 0 ? [title || 'WELLCOP LAB', '실시간 관제 · 13개 존'] : ['LIVE', 'CAM ' + (r * cols + c + 1) + ' · 정상'],
+          map: screenTexture(r === 0 && c === 0 ? [title || 'WELLCOP LAB', '실시간 관제 · 16개 방'] : ['LIVE', 'CAM ' + (r * cols + c + 1) + ' · 정상'],
             '#7ee0b8'), emissive: new THREE.Color(0x2f9e7e), emissiveIntensity: 0.55, roughness: 0.6
         });
         const screen = box(w, h, 0.03, screenMat, (c - (cols - 1) / 2) * (w + gap), 1.95 + r * (h + gap), baseZ + 0.06);
@@ -443,7 +447,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
   }
 
   /* ==========================================================================
-     모던 인테리어 킷 (v1.7.0) — 13개 존 공통
+     모던 인테리어 킷 (v1.8.0) — 16개 방 공통
      · 바닥 마감: 헤링본 오크/월넛 · 오크 플랭크 · 테라조 · 대리석 · 매트 에폭시 · 카펫
      · 건축: 후면 월 + 우드 슬랫 아트월 + 간접 LED 코브 + 매립 soffit 조명
      · 파티션: 슬림 블랙 메탈 프레임 글라스 월 (브리지 진입부는 개방)
@@ -2128,7 +2132,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     return g;
   }
 
-  /* 바닥 러그 · 포인트 조명 · 전면 명패 · 볼라드 — 13개 존 공통 */
+  /* 바닥 러그 · 포인트 조명 · 전면 명패 · 볼라드 — 16개 방 공통 */
   function dressZone(g, def) {
     const meta = D.zones.filter(z => z.id === def.id)[0] || { name: def.id, emoji: '•' };
     const rug = new THREE.Mesh(
@@ -2406,6 +2410,43 @@ const U = window.WELLCOP && window.WELLCOP.util;
   jeolmi.position.set(1.9, 0, 3.6);
   world.add(jeolmi);
 
+  /* ---------------------------------------------------------------- 방 이동
+     방(존)을 고르면 카메라만 움직이던 것을, 아바타(JP·인절미)도 그 방 앞까지
+     부드럽게 걸어가도록 합니다. 두 값이 함께 움직이므로 화면에서 방이 바뀐 것이
+     한눈에 보입니다. */
+  const travel = {
+    active: false,
+    from: new THREE.Vector3(),
+    to: new THREE.Vector3(),
+    t: 0,
+    dur: 0.8,
+    facing: Math.PI
+  };
+  let walkMode = false;
+
+  /* 방 안쪽(게시판 쪽)을 바라보고 서는 자리 — 책상 앞, 방 가운데쯤 */
+  function zoneStandPoint(def) {
+    const c = zoneCenter(def);
+    return new THREE.Vector3(c.x, 0, c.z + 4.2);
+  }
+
+  function moveAvatarTo(def, snap) {
+    const p = zoneStandPoint(def);
+    travel.facing = Math.PI;
+    if (snap) {
+      travel.active = false;
+      jp.position.set(p.x, 0, p.z);
+      jp.rotation.y = travel.facing;
+      jeolmi.position.set(p.x + 1.4, 0, p.z + 0.5);
+      return;
+    }
+    travel.from.copy(jp.position);
+    travel.to.copy(p);
+    travel.t = 0;
+    travel.dur = clamp(0.5 + travel.from.distanceTo(p) * 0.012, 0.55, 1.25);
+    travel.active = true;
+  }
+
   /* 인절미 말풍선 */
   const bubble = spriteLabel('오늘도 활짝! 안심을 잇습니다', { height: 0.7, y: 2.5, bg: 'rgba(246,239,225,.94)', color: '#1a2a24', border: 'rgba(217,178,106,.8)', size: 40 });
   bubble.position.set(0, 2.2, 0);
@@ -2522,12 +2563,123 @@ const U = window.WELLCOP && window.WELLCOP.util;
     world.add(stars);
   }
 
+  /* ---------------------------------------------------------------- 신규 3개 방
+     🧠 GPT 프로젝트 · 🎯 2027 만다라트 · 🗓️ 아침 9시 브리핑 — 간판·보드·데스크만
+     담백하게 만들어 다른 방과 같은 톤을 유지합니다. */
+  const SPECIAL_ROOMS = { gpt: 1, mandala: 1, brief: 1 };
+
+  function wallBoard(g, def, w, h, draw) {
+    const tex = canvasTex(1024, Math.round(1024 * h / w), draw);
+    /* 조명과 무관하게 글자가 읽히도록 발광 없는 기본 재질을 씁니다. */
+    const board = box(w, h, 0.16, new THREE.MeshBasicMaterial({ map: tex }), 0, h / 2 + 0.72, -5.86);
+    board.userData.interactive = true;
+    board.userData.hud = true;
+    board.userData.zone = def.id;
+    g.add(board);
+    g.add(box(w + 0.16, 0.09, 0.2, emissive(def.accent, 0.5), 0, h + 0.78, -5.86));
+    return board;
+  }
+
+  function playHeading(ctx, w, title, sub) {
+    ctx.fillStyle = '#f6efe1';
+    ctx.textAlign = 'center';
+    ctx.font = '700 46px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+    ctx.fillText(title, w / 2, 64);
+    if (sub) {
+      ctx.fillStyle = 'rgba(246,239,225,.62)';
+      ctx.font = '500 26px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(sub, w / 2, 104);
+    }
+  }
+
+  function drawMandalaBoard(ctx, w, h) {
+    ctx.fillStyle = 'rgba(24,20,34,.96)';
+    ctx.fillRect(0, 0, w, h);
+    playHeading(ctx, w, '2027 만다라트', '박재필 2027년 · 8대 핵심 목표');
+    const goals = (D.mandala && D.mandala.goals) || [];
+    const cx = w / 2, cy = h / 2 + 44, R = Math.min(w, h) * 0.3;
+    ctx.strokeStyle = 'rgba(199,155,255,.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, 78, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#c79bff';
+    ctx.font = '700 34px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('박재필', cx, cy - 4);
+    ctx.fillText('2027년', cx, cy + 34);
+    goals.forEach((gl, i) => {
+      const a = -Math.PI / 2 + (i / Math.max(1, goals.length)) * Math.PI * 2;
+      const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * (R * 0.82);
+      ctx.fillStyle = 'rgba(199,155,255,.16)';
+      ctx.beginPath(); ctx.arc(x, y, 46, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(199,155,255,.7)'; ctx.stroke();
+      ctx.fillStyle = '#f6efe1';
+      ctx.font = '700 22px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(String(gl.emoji || ''), x, y - 8);
+      ctx.font = '600 19px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(String(gl.title || '').slice(0, 7), x, y + 20);
+    });
+  }
+
+  function drawGptBoard(ctx, w, h) {
+    ctx.fillStyle = 'rgba(16,26,38,.96)';
+    ctx.fillRect(0, 0, w, h);
+    playHeading(ctx, w, 'GPT 프로젝트', 'ChatGPT에서 운영 중인 업무 프로젝트 · 영역별');
+    const groups = (D.gptProjects && D.gptProjects.groups) || [];
+    const top = 150, rowH = (h - top - 40) / Math.max(1, groups.length);
+    ctx.textAlign = 'left';
+    groups.forEach((gp, i) => {
+      const y = top + i * rowH;
+      ctx.fillStyle = 'rgba(143,183,255,.12)';
+      ctx.fillRect(48, y, w - 96, rowH - 14);
+      ctx.fillStyle = '#f6efe1';
+      ctx.font = '700 27px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText(gp.emoji + '  ' + gp.title, 72, y + 34);
+      ctx.fillStyle = 'rgba(246,239,225,.6)';
+      ctx.font = '500 20px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+      ctx.fillText((gp.items || []).length + '개 프로젝트 · ' + (gp.items || []).slice(0, 3).join(' · '), 72, y + 62);
+    });
+  }
+
+  function drawBriefBoard(ctx, w, h) {
+    ctx.fillStyle = 'rgba(32,26,16,.96)';
+    ctx.fillRect(0, 0, w, h);
+    playHeading(ctx, w, '매일 오전 9:00 전체 회의 · 브리핑', '발표자 · 피클 (AI 비서 인절미)');
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#d9b26a';
+    ctx.font = '700 76px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+    ctx.fillText('09:00', 60, h / 2 + 24);
+    ctx.fillStyle = 'rgba(246,239,225,.85)';
+    ctx.font = '500 26px system-ui, -apple-system, "Malgun Gothic", sans-serif';
+    const lines = ['16개 방의 어제 결과를 한 번에', '오늘 할 일 3가지 결정', '입찰 · 현장 · 갱신 · SNS 확인'];
+    lines.forEach((ln, i) => ctx.fillText('· ' + ln, 330, h / 2 - 30 + i * 38));
+  }
+
+  function specialRoom(def, g) {
+    const draw = def.id === 'mandala' ? drawMandalaBoard : (def.id === 'gpt' ? drawGptBoard : drawBriefBoard);
+    wallBoard(g, def, 6.4, 3.0, draw);
+    deskL(g, 0.3, 0.7, 0);
+    laptop(-0.4, 1.1, 0.9, g, 0.1, 1);
+    desktop(1.3, 1.7, -0.2, g, def.id === 'mandala' ? '2027 만다라트' : (def.id === 'gpt' ? 'GPT 프로젝트' : '09:00 브리핑'), 0, 0.62);
+    chair(0.3, 2.1, g, Math.PI);
+    planter(-5.2, 3.9, 1.0, 'monstera', g);
+    planter(5.1, 3.6, 0.85, 'olive', g);
+    floorLamp(-5.0, 1.8, g);
+    armChair(4.3, 2.4, -Math.PI / 2.5, g, 0x3a3a33);
+    armChair(-4.4, 4.6, Math.PI / 2.6, g, 0x3a3a33);
+    roundTable(4.1, 4.3, 0.42, g);
+    if (def.id === 'mandala') neonSign('2027', 0xc79bff, -3.6, 2.9, -5.7, 0, g, 1.4);
+    if (def.id === 'gpt') neonSign('GPT', 0x8fb7ff, -3.6, 2.9, -5.7, 0, g, 1.3);
+    if (def.id === 'brief') neonSign('09:00', 0xd9b26a, -3.7, 2.9, -5.7, 0, g, 1.5);
+  }
+
   /* ---------------------------------------------------------------- 조립 */
   ZONE_DEFS.forEach(def => {
     const g = buildPlatform(def);
-    furnish(def, g);
+    if (SPECIAL_ROOMS[def.id]) specialRoom(def, g);
+    else furnish(def, g);
     dressZone(g, def);
-    zoneProps(g, def);
+    if (!SPECIAL_ROOMS[def.id]) zoneProps(g, def);
     modernRoom(def, g);
     world.add(g);
     zones[def.id] = g;
@@ -2535,6 +2687,11 @@ const U = window.WELLCOP && window.WELLCOP.util;
     const meta = D.zones.filter(z => z.id === def.id)[0] || { name: def.id, emoji: '•' };
     const tag = spriteLabel(meta.name, { height: 0.72, y: 4.55, bg: 'rgba(4,32,26,.78)', color: '#f6efe1', size: 48 });
     tag.position.x = 0; tag.position.z = -6.2;
+    /* 이름표를 눌러도 그 방으로 이동 */
+    tag.userData.interactive = true;
+    tag.userData.hud = true;
+    tag.userData.zone = def.id;
+    tag.userData.title = meta.emoji + ' ' + meta.name;
     g.add(tag);
     zoneLabels[def.id] = tag;
   });
@@ -2572,10 +2729,10 @@ const U = window.WELLCOP && window.WELLCOP.util;
     return base * Math.min(1.9, Math.pow(1.2 / Math.max(a, 0.5), 0.65));
   };
 
-  /* 전체 보기 거리 — 13개 존이 화면 안에 모두 들어오게, 좁은 화면은 더 멀리 */
+  /* 전체 보기 거리 — 16개 방이 화면 안에 모두 들어오게, 좁은 화면은 더 멀리 */
   const fitOverview = () => {
     const a = camera.aspect || 1;
-    return 94 * Math.max(1, 1.05 / Math.max(a, 0.5));
+    return 114 * Math.max(1, 1.05 / Math.max(a, 0.5));
   };
 
   function applyCamera(dt) {
@@ -2648,7 +2805,10 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
     if (zoneId === 'lounge') {
       html += '<h5>이 방의 봇</h5><ul>' + D.bots.map(b => '<li>' + b.emoji + ' ' + escHtml(b.name) + ' · ' + escHtml(b.schedule.label) + '</li>').join('') + '</ul>';
-      html += '<h5>회의</h5><p>상단 📢 회의 소집을 누르면 12인이 이 원탁에 모입니다.</p>';
+      html += '<h5>매일 오전 9:00 전체 회의 · 브리핑</h5><p>발표자 <b>피클</b>(AI 비서 인절미) — 16개 방의 어제 결과와 오늘 할 일을 09:00에 한 번에 정리합니다.</p>';
+      html += '<div class="hud-links"><a href="#briefing" data-goto="briefing"><span aria-hidden="true">🗓️</span><span>오늘 9시 브리핑 보드 열기</span><span class="out" aria-hidden="true">↘</span></a>';
+      html += '<a href="#mandala" data-goto="mandala"><span aria-hidden="true">🎯</span><span>2027 만다라트</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      html += '<h5>회의</h5><p>상단 📢 회의 소집을 누르면 12인이 이 원탁에 모입니다. 매일 09:00 회의도 같은 자리입니다.</p>';
       return html;
     }
     if (zoneId === 'personal') {
@@ -2713,6 +2873,30 @@ const U = window.WELLCOP && window.WELLCOP.util;
       html += '<h5>자동화 파이프라인</h5><ul>' + D.automations.map(a => '<li>' + a.emoji + ' ' + escHtml(a.name) + ' — ' + a.status + ' · ' + escHtml(a.schedule.label) + '</li>').join('') + '</ul>';
       return html;
     }
+    if (zoneId === 'brief') {
+      const now = new Date();
+      const hm = now.getHours() * 60 + now.getMinutes();
+      const state = hm >= 540 ? '오늘 09:00 브리핑 · 다음은 내일 09:00' : '오늘 09:00에 전체 회의가 있습니다';
+      const B = D.briefing || { items: [] };
+      html += '<h5>매일 오전 9:00 전체 회의 · 브리핑</h5><p>발표자 <b>피클</b> — ' + escHtml(state) + '</p>';
+      html += '<h5>오늘 안건</h5><ul>' + (B.items || []).map(it => '<li>' + it.emoji + ' ' + escHtml(it.title) + ' — ' + escHtml(it.headline) + '</li>').join('') + '</ul>';
+      html += '<div class="hud-links"><a href="#briefing" data-goto="briefing"><span aria-hidden="true">🗓️</span><span>9시 브리핑 보드 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      return html;
+    }
+    if (zoneId === 'gpt') {
+      const G = D.gptProjects || { groups: [] };
+      html += '<h5>GPT 프로젝트</h5><p>ChatGPT에서 운영 중인 업무 프로젝트를 영역별로 모았습니다.</p>';
+      html += '<ul>' + G.groups.map(gp => '<li>' + gp.emoji + ' ' + escHtml(gp.title) + ' · ' + gp.items.length + '개</li>').join('') + '</ul>';
+      html += '<div class="hud-links"><a href="#gpt" data-goto="gpt"><span aria-hidden="true">🧠</span><span>GPT 프로젝트 전체 보기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      return html;
+    }
+    if (zoneId === 'mandala') {
+      const M = D.mandala || { center: '', goals: [] };
+      html += '<h5>2027 만다라트</h5><p>중심 목표 <b>' + escHtml(M.center) + '</b> · 8대 핵심 목표</p>';
+      html += '<ul>' + M.goals.map(gl => '<li>' + gl.emoji + ' ' + escHtml(gl.title) + '</li>').join('') + '</ul>';
+      html += '<div class="hud-links"><a href="#mandala" data-goto="mandala"><span aria-hidden="true">🎯</span><span>만다라트 열고 고치기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      return html;
+    }
     const cat = catMap[zoneId];
     if (cat) {
       const list = D.projects.filter(p => p.cat === cat);
@@ -2742,9 +2926,11 @@ const U = window.WELLCOP && window.WELLCOP.util;
     return v > 0 ? 'D-' + v : 'D+' + Math.abs(v);
   }
 
+  let hudZoneId = null;
   function showHud(zoneId, title) {
     const hud = $('world-hud');
     if (!hud) return;
+    hudZoneId = zoneId;
     const meta = D.zones.filter(z => z.id === zoneId)[0];
     $('hud-title').textContent = title || (meta ? meta.emoji + ' ' + meta.name : '존 정보');
     $('hud-body').innerHTML = zoneInfo(zoneId);
@@ -2765,22 +2951,26 @@ const U = window.WELLCOP && window.WELLCOP.util;
     mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
     raycaster.setFromCamera(mouse, camera);
     const hits = raycaster.intersectObjects(world.children, true);
+    /* 방 안의 가구·바닥·이름표 어디를 눌러도 그 방으로 갑니다.
+       존 표시(userData.zone)가 없는 물체(눈·다리 등)는 맞은 지점이 어느 방 위인지로 판단합니다. */
     for (let i = 0; i < hits.length; i++) {
-      let o = hits[i].object;
-      while (o && !o.userData.interactive) o = o.parent;
-      if (o && o.userData.interactive) {
-        const zone = o.userData.zone || zoneAt(hits[i].point);
-        if (zone) {
-          focusZone(zone, true);
-          showHud(zone, o.userData.title);
-        }
+      let o = hits[i].object, zone = null, title = null;
+      while (o && o !== world) {
+        if (o.userData.zone) { zone = o.userData.zone; title = o.userData.title || title; break; }
+        o = o.parent;
+      }
+      if (!zone) zone = zoneAt(hits[i].point);
+      if (zone) {
+        focusZone(zone, true);
+        showHud(zone, title || undefined);
         return;
       }
     }
   }
 
   function zoneAt(point) {
-    let best = null, bestDist = 7.4;
+    /* 방 안쪽(반폭 6.7)만 인정 — 방 사이 다리·바닥을 눌렀을 때 엉뚱한 방이 잡히지 않게 */
+    let best = null, bestDist = 6.8;
     ZONE_DEFS.forEach(def => {
       const c = zoneCenter(def);
       const d = Math.hypot(point.x - c.x, point.z - c.z);
@@ -2808,6 +2998,9 @@ const U = window.WELLCOP && window.WELLCOP.util;
       cam.phi = cam.tPhi;
       cam.theta = cam.tTheta;
     }
+    /* 아바타도 같은 방으로 — 산책 중이었다면 산책을 풀고 따라오게 합니다. */
+    if (walkMode) setWalkMode(false);
+    if (!(meetingMode && id === 'lounge')) moveAvatarTo(def, snap);
     setLabels(id);
     if (!silent) showHud(id);
     document.querySelectorAll('#zone-warp [data-zone]').forEach(b => {
@@ -2934,11 +3127,10 @@ const U = window.WELLCOP && window.WELLCOP.util;
         }
         if (act === 'lights') { applyMood(moodIndex + 1); }
         if (act === 'walk') {
-          walkMode = !walkMode;
-          btn.setAttribute('aria-pressed', String(walkMode));
-          const joy = $('joystick');
-          if (joy) joy.classList.toggle('show', walkMode && window.matchMedia('(pointer: coarse)').matches);
+          setWalkMode(!walkMode);
+          if (!walkMode) travel.active = false;
           if (walkMode) {
+            travel.active = false;
             cam.tTarget.set(jp.position.x, 1.2, jp.position.z);
             cam.tRadius = 16;
           }
@@ -3005,6 +3197,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
       const active = !!(e.detail && e.detail.active);
       meetingMode = active;
       if (active) {
+        travel.active = false;
+        setWalkMode(false);
         jp.position.set(0, 0, 4.1);
         jp.rotation.y = Math.PI;
         jeolmi.position.set(1.5, 0, 3.7);
@@ -3036,12 +3230,45 @@ const U = window.WELLCOP && window.WELLCOP.util;
   }
 
   /* ---------------------------------------------------------------- 산책 */
-  let walkMode = false;
   let joyX = 0, joyY = 0;
   const keys = { up: 0, down: 0, left: 0, right: 0 };
   const walker = { pos: jp.position.clone(), rot: Math.PI, speed: 6.4, bob: 0 };
 
+  function setWalkMode(on) {
+    walkMode = !!on;
+    const btn = document.querySelector('[data-world="walk"]');
+    if (btn) btn.setAttribute('aria-pressed', String(walkMode));
+    const joy = $('joystick');
+    if (joy) joy.classList.toggle('show', walkMode && window.matchMedia('(pointer: coarse)').matches);
+  }
+
   function updateWalk(dt) {
+    /* 방 이동 중 — 정해진 시간 동안 목표 지점까지 부드럽게 걸어갑니다. */
+    if (travel.active) {
+      travel.t = Math.min(1, travel.t + dt / travel.dur);
+      const e = travel.t * travel.t * (3 - 2 * travel.t);
+      jp.position.x = travel.from.x + (travel.to.x - travel.from.x) * e;
+      jp.position.z = travel.from.z + (travel.to.z - travel.from.z) * e;
+      const moving = travel.t < 1;
+      const ddx = travel.to.x - travel.from.x, ddz = travel.to.z - travel.from.z;
+      const want = moving && Math.hypot(ddx, ddz) > 0.5 ? Math.atan2(ddx, ddz) : travel.facing;
+      let turn = want - jp.rotation.y;
+      while (turn > Math.PI) turn -= Math.PI * 2;
+      while (turn < -Math.PI) turn += Math.PI * 2;
+      jp.rotation.y += turn * Math.min(1, dt * 9);
+      jp.position.y = moving ? Math.abs(Math.sin(travel.t * Math.PI * 3.2)) * 0.09 : 0;
+      const arms = jp.userData.arms || [];
+      arms.forEach((a, i) => {
+        a.rotation.x = moving ? Math.sin(travel.t * Math.PI * 3.2 + i * Math.PI) * 0.5 : 0;
+      });
+      if (!moving) {
+        travel.active = false;
+        jp.position.set(travel.to.x, 0, travel.to.z);
+        jp.rotation.y = travel.facing;
+      }
+      return;
+    }
+
     const forward = (keys.up ? 1 : 0) - (keys.down ? 1 : 0) - joyY;
     const strafe = (keys.right ? 1 : 0) - (keys.left ? 1 : 0) + joyX;
     if (!walkMode || (!forward && !strafe)) {
@@ -3196,9 +3423,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
   /* ---------------------------------------------------------------- 시작 */
   applyMood(0);
-  cam.radius = fitOverview();
-  cam.tRadius = fitOverview();
-  applyCamera(0);
+  /* 16개 방 전체가 한 화면에 들어오도록 중심과 거리를 잡고 시작합니다. */
+  overview();
   initUi();
   fetchWeather();
   animate();
@@ -3209,6 +3435,23 @@ const U = window.WELLCOP && window.WELLCOP.util;
     info: () => ({ calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures }),
     focusZone: focusZone,
     overview: overview,
+    /* 검증·연동용: 지금 아바타가 선 자리와 카메라가 보는 곳 */
+    avatar: () => ({ x: Math.round(jp.position.x * 100) / 100, z: Math.round(jp.position.z * 100) / 100, moving: travel.active }),
+    focus: () => ({ x: Math.round(cam.tTarget.x * 100) / 100, z: Math.round(cam.tTarget.z * 100) / 100 }),
+    hudZone: () => hudZoneId,
+    zoneLabelPoint: (id) => {
+      const tag = zoneLabels[id];
+      if (!tag) return null;
+      const p = tag.getWorldPosition(new THREE.Vector3()).project(camera);
+      return { x: (p.x * 0.5 + 0.5), y: (-p.y * 0.5 + 0.5) };
+    },
+    zonePoint: (id, dz) => {
+      const def = ZONE_DEFS.filter(z => z.id === id)[0];
+      if (!def) return null;
+      const c = zoneCenter(def);
+      const p = new THREE.Vector3(c.x, 0, c.z + (dz == null ? 2.6 : dz)).project(camera);
+      return { x: (p.x * 0.5 + 0.5), y: (-p.y * 0.5 + 0.5) };
+    },
     setMeeting: (v) => { meetingMode = !!v; },
     setMood: applyMood,
     isWalk: () => walkMode

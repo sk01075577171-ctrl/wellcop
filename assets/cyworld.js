@@ -653,6 +653,13 @@
     if (jw) jw.addEventListener('click', function () {
       var w = util.el('world'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+    [['jump-gpt', 'gpt'], ['jump-mandala', 'mandala']].forEach(function (pair) {
+      var b = util.el(pair[0]);
+      if (b) b.addEventListener('click', function () {
+        var t = util.el(pair[1]);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
   }
 
   /* ------------------------------------------------------------------ init */

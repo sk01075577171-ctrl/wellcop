@@ -1,0 +1,142 @@
+/* ============================================================================
+   WELLCOP LAB · rooms.css
+   매일 09:00 전체 회의·브리핑 / 🧠 GPT 프로젝트 / 🎯 2027 만다라트
+   기존 팔레트(--emerald·--gold·--cream)만 사용합니다.
+   ========================================================================== */
+
+/* ------------------------------------------------------------------ 09:00 브리핑 */
+.brief-wrap{display:grid;grid-template-columns:264px 1fr;gap:14px;align-items:stretch}
+.brief-clock{
+  position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);
+  background:
+    radial-gradient(220px 160px at 50% 0%,rgba(217,178,106,.18),transparent 70%),
+    linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.015));
+  padding:18px 16px;display:flex;flex-direction:column;gap:10px;
+}
+.brief-clock::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(90deg,rgba(217,178,106,.05) 0 1px,transparent 1px 9px);
+  opacity:.5;
+}
+.bc-time{font-family:var(--font-display);font-size:52px;line-height:1;color:var(--gold-soft);letter-spacing:.02em}
+.bc-time .bc-colon{opacity:.55;animation:bc-blink 2.6s steps(1,end) infinite}
+@keyframes bc-blink{0%,45%{opacity:.55}50%,100%{opacity:.14}}
+.bc-label{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,239,225,.55)}
+.bc-presenter{display:flex;align-items:center;gap:9px;margin-top:2px}
+.bc-presenter img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 36%;
+  border:1px solid var(--line);box-shadow:0 0 0 3px rgba(217,178,106,.12)}
+.bc-presenter b{display:block;font-size:13px;color:var(--cream)}
+.bc-presenter span{display:block;font-size:11.5px;color:rgba(246,239,225,.55)}
+.bc-state{
+  margin-top:auto;font-size:12px;padding:7px 10px;border-radius:8px;
+  border:1px solid rgba(126,224,184,.3);background:rgba(126,224,184,.1);color:#c7efdd;
+}
+.bc-state.wait{border-color:rgba(217,178,106,.35);background:rgba(217,178,106,.1);color:var(--gold-soft)}
+.bc-actions{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bc-actions li{font-size:12px;line-height:1.45;color:rgba(246,239,225,.78);padding-left:16px;position:relative}
+.bc-actions li::before{content:"•";position:absolute;left:2px;color:var(--gold);font-size:11px}
+.bc-actions b{display:block;font-size:10.5px;letter-spacing:.12em;color:rgba(246,239,225,.45);font-weight:600;margin-bottom:2px}
+
+.brief-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.brief-card{
+  border:1px solid var(--line-soft);border-radius:var(--radius);padding:14px 15px;
+  background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  display:flex;flex-direction:column;gap:7px;transition:border-color .2s ease,transform .12s ease;
+}
+.brief-card:hover{border-color:var(--line);transform:translateY(-1px)}
+.bc-head{display:flex;align-items:center;gap:8px}
+.bc-emoji{font-size:18px;line-height:1}
+.bc-title{font-size:13.5px;font-weight:600;color:var(--cream)}
+.bc-head .chip{margin-left:auto;font-size:10.5px;padding:3px 8px}
+.bc-headline{font-size:12.5px;color:var(--gold-soft);line-height:1.45}
+.bc-points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.bc-points li{font-size:12px;line-height:1.5;color:rgba(246,239,225,.72);padding-left:12px;position:relative}
+.bc-points li::before{content:"·";position:absolute;left:2px;color:var(--gold-dim)}
+.bc-go{margin-top:auto;align-self:flex-start;font-size:11.5px;color:var(--gold-soft);
+  border-bottom:1px dotted rgba(217,178,106,.5);padding-bottom:1px}
+.bc-go:hover{text-decoration:none;color:#fff}
+
+.brief-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.brief-note{font-size:11.5px;color:rgba(246,239,225,.45)}
+.brief-board{
+  margin-top:14px;border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+  padding:16px 18px;
+}
+.bb-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line-soft);padding-bottom:10px;margin-bottom:12px}
+.bb-title{font-size:15px;color:var(--cream);font-weight:600}
+.bb-round{font-size:11.5px;color:rgba(246,239,225,.5)}
+.bb-item{margin-bottom:14px}
+.bb-item h4{margin:0 0 4px;font-size:13px;color:var(--gold-soft)}
+.bb-item ul{margin:0;padding-left:16px}
+.bb-item li{font-size:12.5px;line-height:1.6;color:rgba(246,239,225,.78)}
+.bb-actions{margin-top:6px;padding-top:10px;border-top:1px dashed var(--line-soft)}
+.bb-actions h4{margin:0 0 6px;font-size:12px;letter-spacing:.04em;color:var(--gold)}
+.bb-actions ol{margin:0;padding-left:18px}
+.bb-actions li{font-size:12.5px;line-height:1.6;color:rgba(246,239,225,.82)}
+
+/* ------------------------------------------------------------------ GPT 프로젝트 */
+.gpt-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gpt-card{border:1px solid var(--line-soft);border-radius:var(--radius);padding:14px;
+  background:linear-gradient(160deg,rgba(143,183,255,.07),rgba(255,255,255,.012))}
+.gpt-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.gpt-head h3{margin:0;font-size:13.5px;color:var(--cream);font-weight:600}
+.gpt-count{margin-left:auto;font-size:10.5px;color:rgba(246,239,225,.5);border:1px solid var(--line-soft);border-radius:999px;padding:2px 7px}
+.gpt-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gpt-chip{
+  font-size:11.5px;line-height:1.3;text-align:left;padding:5px 9px;border-radius:8px;
+  border:1px solid rgba(143,183,255,.28);background:rgba(143,183,255,.08);color:var(--cream-dim);
+  transition:background .18s ease,border-color .18s ease;
+}
+.gpt-chip:hover{border-color:rgba(143,183,255,.6);background:rgba(143,183,255,.16);color:#fff}
+.gpt-chip.copied{border-color:#7ee0b8;background:rgba(126,224,184,.18);color:#d8fbec}
+.gpt-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:rgba(246,239,225,.45)}
+
+/* ------------------------------------------------------------------ 만다라트 */
+.mandala-wrap{border:1px solid var(--line);border-radius:var(--radius);padding:14px;
+  background:linear-gradient(170deg,rgba(199,155,255,.06),rgba(255,255,255,.012));overflow-x:auto}
+.man-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.man-progress{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--cream-dim)}
+.man-bar-track{width:150px;height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.man-bar-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#c79bff,var(--gold));transition:width .3s ease}
+.man-progress b{color:var(--gold-soft);font-size:13px}
+.man-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:rgba(246,239,225,.45)}
+.man-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:middle}
+
+.man-grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;min-width:660px}
+.m-cell{
+  min-height:56px;border-radius:6px;padding:4px 5px;font-size:9.5px;line-height:1.25;
+  color:rgba(246,239,225,.85);background:rgba(255,255,255,.035);border:1px solid transparent;
+  overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;
+}
+.m-cell[contenteditable="true"]:focus{outline:none;border-color:var(--gold);background:rgba(217,178,106,.12);color:#fff}
+.m-cell.empty{background:rgba(255,255,255,.012);border:1px dashed rgba(217,178,106,.22)}
+.m-cell.goal{
+  display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:10.5px;
+  color:#20180a;background:linear-gradient(160deg,#e6c483,#c9a35c);border-color:#f0d9a6;
+}
+.m-cell.center{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  font-family:var(--font-display);font-weight:700;font-size:11.5px;color:#fff;
+  background:linear-gradient(160deg,#6d4bb0,#3a2a63);border:1px solid #c79bff;
+  box-shadow:inset 0 0 18px rgba(199,155,255,.35);
+}
+.m-cell.block-odd{background:rgba(255,255,255,.05)}
+/* 3×3 블록 사이를 벌려 9개 블록이 한눈에 구분되게 */
+.m-cell.blk-r{margin-right:7px}
+.m-cell.blk-b{margin-bottom:7px}
+
+@media (max-width:980px){
+  .gpt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brief-wrap{grid-template-columns:1fr}
+  .brief-clock{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px}
+  .brief-clock .bc-time{font-size:40px}
+  .brief-clock .bc-state{margin:0}
+  .bc-actions{flex-direction:row;flex-wrap:wrap;gap:10px}
+}
+@media (max-width:640px){
+  .brief-cards{grid-template-columns:1fr}
+  .gpt-grid{grid-template-columns:1fr}
+  .man-grid{min-width:560px}
+  .m-cell{font-size:8.5px;min-height:46px}
+}

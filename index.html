@@ -595,6 +595,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 <link rel="stylesheet" href="./assets/quote-room.css" />
 <link rel="stylesheet" href="./assets/renewal-room.css" />
 <link rel="stylesheet" href="./assets/bid-room.css" />
+<link rel="stylesheet" href="./assets/rooms.css" />
 </head>
 <body class="is-christmas">
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
@@ -621,6 +622,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <button class="btn small install-btn" id="install-btn" type="button" aria-haspopup="dialog" title="홈 화면·바탕화면에 앱처럼 설치"><span aria-hidden="true">📲</span><span class="lbl">앱 설치</span></button>
       <button class="btn small" id="jump-world" type="button">🌐 3D 월드</button>
       <button class="btn small" id="jump-quote" type="button">📋 웰캅견적실</button>
+      <button class="btn small" id="jump-gpt" type="button">🧠 GPT 프로젝트</button>
+      <button class="btn small" id="jump-mandala" type="button">🎯 2027 만다라트</button>
       <button class="btn small" id="jump-renewal" type="button">⚖️ 법인 갱신</button>
       <button class="btn small" id="jump-bid" type="button">🎯 입찰 관리</button>
       <button class="btn small" id="meeting-btn-top" type="button">📢 회의 소집</button>
@@ -723,6 +726,77 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       </div>
   </section>
 
+  <!-- ============================================================ 매일 09:00 전체 회의·브리핑 -->
+  <section class="section" id="briefing" aria-labelledby="briefing-title">
+    <div class="section-head">
+      <h2 class="section-title" id="briefing-title"><span class="num">01</span>매일 오전 9:00 전체 회의 및 브리핑</h2>
+      <p class="section-desc">발표자 · 피클 — 16개 방의 어제 결과와 오늘 할 일을 매일 09:00에 한 번에</p>
+      <div class="spacer"></div>
+      <span class="chip live"><span class="dot" aria-hidden="true"></span>매일 09:00</span>
+      <span class="chip" id="brief-next">–</span>
+    </div>
+    <div class="brief-wrap">
+      <div class="brief-clock" id="brief-clock">
+        <div class="bc-time">09<span class="bc-colon">:</span>00</div>
+        <div class="bc-label">매일 오전 · 전체 회의</div>
+        <div class="bc-presenter">
+          <img src="./assets/secretary-avatar.png" alt="" width="38" height="38" decoding="async" />
+          <div><b>발표자 · 피클</b><span>AI 비서 인절미</span></div>
+        </div>
+        <div class="bc-state" id="brief-state">오늘 브리핑 준비됨</div>
+        <ul class="bc-actions" id="brief-actions"></ul>
+      </div>
+      <div class="brief-cards" id="brief-cards"></div>
+    </div>
+    <div class="brief-bar">
+      <button class="btn primary" type="button" id="brief-open">📋 오늘 브리핑 보드 열기</button>
+      <button class="btn" type="button" id="brief-room">🗓️ 3D 브리핑 방으로 이동</button>
+      <button class="btn" type="button" id="brief-meet">📢 전체 회의 시작</button>
+      <span class="brief-note">발표자 피클 · 매일 09:00 · 대표실 → 3D 티타임 라운지</span>
+    </div>
+    <div class="brief-board hidden" id="brief-board" aria-live="polite"></div>
+  </section>
+
+  <!-- ============================================================ GPT 프로젝트 -->
+  <section class="section" id="gpt" aria-labelledby="gpt-title">
+    <div class="section-head">
+      <h2 class="section-title" id="gpt-title"><span class="num">02</span>🧠 GPT 프로젝트</h2>
+      <p class="section-desc">ChatGPT에서 운영 중인 업무 프로젝트 — 영역별로 보고, 이름을 눌러 복사해 바로 이어서</p>
+      <div class="spacer"></div>
+      <span class="chip" id="gpt-total">–</span>
+    </div>
+    <div class="gpt-grid" id="gpt-grid"></div>
+    <div class="gpt-foot">
+      <a class="btn small" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT 열기 ↗</a>
+      <span>프로젝트 이름만 정리했습니다 · 금액·계정·연락처는 넣지 않습니다.</span>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2027 만다라트 -->
+  <section class="section" id="mandala" aria-labelledby="mandala-title">
+    <div class="section-head">
+      <h2 class="section-title" id="mandala-title"><span class="num">03</span>🎯 2027 만다라트</h2>
+      <p class="section-desc">9×9 81칸 · 중심 목표 「박재필 2027년」 · 칸을 눌러 바로 고치면 이 브라우저에 저장됩니다</p>
+      <div class="spacer"></div>
+      <span class="chip" id="man-saved">자동 저장</span>
+      <button class="btn small ghost" type="button" id="man-reset">처음 내용으로</button>
+    </div>
+    <div class="mandala-wrap">
+      <div class="man-bar">
+        <div class="man-progress">
+          <span>작성률</span><b id="man-count">44 / 64</b><span id="man-rate"></span>
+          <span class="man-bar-track" aria-hidden="true"><span class="man-bar-fill" id="man-fill"></span></span>
+        </div>
+        <div class="man-legend">
+          <span><i style="background:linear-gradient(160deg,#e6c483,#c9a35c)"></i>핵심 목표</span>
+          <span><i style="background:linear-gradient(160deg,#6d4bb0,#3a2a63)"></i>최종 목표</span>
+          <span><i style="background:rgba(255,255,255,.06);border:1px dashed rgba(217,178,106,.4)"></i>빈칸 — 눌러서 작성</span>
+        </div>
+      </div>
+      <div class="man-grid" id="man-grid" aria-label="2027 만다라트 9×9 격자"></div>
+    </div>
+  </section>
+
   <!-- ============================================================ KPI -->
   <section class="section" aria-label="핵심 지표">
     <div class="kpi-grid" id="kpi-grid"></div>
@@ -731,7 +805,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ 프로젝트 -->
   <section class="section" id="projects" aria-labelledby="projects-title">
     <div class="section-head">
-      <h2 class="section-title" id="projects-title"><span class="num">01</span>프로젝트 현황</h2>
+      <h2 class="section-title" id="projects-title"><span class="num">04</span>프로젝트 현황</h2>
       <p class="section-desc">현장 · 입찰 · 케어테크 · 자동화 — 진행 중인 일 전체</p>
       <div class="spacer"></div>
       <span class="chip" id="project-count">0건</span>
@@ -754,7 +828,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ 이번 주 -->
   <section class="section" id="week" aria-labelledby="week-title">
     <div class="section-head">
-      <h2 class="section-title" id="week-title"><span class="num">02</span>이번 주 타임라인</h2>
+      <h2 class="section-title" id="week-title"><span class="num">05</span>이번 주 타임라인</h2>
       <p class="section-desc">월~일 7일 · 반복 루틴과 마감</p>
       <div class="spacer"></div>
       <span class="chip" id="week-range">–</span>
@@ -771,7 +845,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ 자동화 -->
   <section class="section" id="automations" aria-labelledby="auto-title">
     <div class="section-head">
-      <h2 class="section-title" id="auto-title"><span class="num">03</span>자동화 파이프라인</h2>
+      <h2 class="section-title" id="auto-title"><span class="num">06</span>자동화 파이프라인</h2>
       <p class="section-desc">스스로 돌아가는 루틴과 마지막 결과물</p>
       <div class="spacer"></div>
       <span class="chip live"><span class="dot" aria-hidden="true"></span>가동 <b id="auto-live">0</b></span>
@@ -782,8 +856,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ 3D 월드 -->
   <section class="section" id="world" aria-labelledby="world-title">
     <div class="section-head">
-      <h2 class="section-title" id="world-title"><span class="num">04</span>3D 미니월드</h2>
-      <p class="section-desc">13개 존 · 부서별 테마 인테리어 · 미니봇 순찰 · WASD·조이스틱 산책</p>
+      <h2 class="section-title" id="world-title"><span class="num">07</span>3D 미니월드</h2>
+      <p class="section-desc">16개 방 · 방을 누르면 카메라·아바타가 함께 이동 · 미니봇 순찰 · WASD·조이스틱 산책</p>
       <div class="spacer"></div>
       <span class="chip" id="world-status">three.js r160 · 로컬 번들</span>
     </div>
@@ -816,7 +890,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
           <div class="hud-body" id="hud-body"></div>
         </div>
         <div class="joystick" id="joystick" aria-hidden="true"><div class="stick" id="joystick-stick"></div></div>
-        <div class="world-hint">드래그 회전 · 휠/핀치 줌<br/>모니터·게시판 클릭 → 정보 패널</div>
+        <div class="world-hint">드래그 회전 · 휠/핀치 줌<br/>방·이름표·모니터를 누르면 그 방으로 이동</div>
         <div class="zone-warp" id="zone-warp" aria-label="존 이동"></div>
       </div>
     </div>
@@ -825,7 +899,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ 미니봇 -->
   <section class="section" id="bots" aria-labelledby="bots-title">
     <div class="section-head">
-      <h2 class="section-title" id="bots-title"><span class="num">05</span>미니봇 10종</h2>
+      <h2 class="section-title" id="bots-title"><span class="num">08</span>미니봇 10종</h2>
       <p class="section-desc">각 담당 방을 순찰하고, 누르면 상태 카드와 지시가 열립니다</p>
       <div class="spacer"></div>
       <button class="btn small" id="meeting-btn" type="button">📢 회의 소집</button>
@@ -846,7 +920,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ 비서 대화 -->
   <section class="section" id="assistant" aria-labelledby="assistant-title">
     <div class="section-head">
-      <h2 class="section-title" id="assistant-title"><span class="num">06</span>비서에게 지시</h2>
+      <h2 class="section-title" id="assistant-title"><span class="num">09</span>비서에게 지시</h2>
       <p class="section-desc">말로 하거나 글로 남기면 지시함에 쌓입니다</p>
       <div class="spacer"></div>
       <span class="chip" id="brain-chip">두뇌 · 기본 내장</span>
@@ -894,7 +968,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ 웰캅견적실 -->
   <section class="section" id="quote" aria-labelledby="quote-title">
     <div class="section-head">
-      <h2 class="section-title" id="quote-title"><span class="num">07</span>📋 웰캅견적실</h2>
+      <h2 class="section-title" id="quote-title"><span class="num">10</span>📋 웰캅견적실</h2>
       <p class="section-desc">도면 올리고 견적 입력 → 공식 웰캅견적서·설치 평면도가 바로 나옵니다</p>
       <div class="spacer"></div>
       <span class="chip" id="q-total-chip">총액 <b>–</b></span>
@@ -1144,7 +1218,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ ⚖️ 법인 갱신 관리 -->
   <section class="section" id="renewal" aria-labelledby="renewal-title">
     <div class="section-head">
-      <h2 class="section-title" id="renewal-title"><span class="num">08</span>⚖️ 법인 갱신 관리</h2>
+      <h2 class="section-title" id="renewal-title"><span class="num">11</span>⚖️ 법인 갱신 관리</h2>
       <p class="section-desc">법인 자격·인증·계약 갱신과 경찰서 정기 서류를 D-Day·주기로 — 항목·기한·필요 서류만 담았습니다 (금액·개인 연락처 없음)</p>
       <div class="spacer"></div>
       <span class="chip" id="rn-nearest">가장 급한 마감 –</span>
@@ -1168,7 +1242,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <!-- ============================================================ 🎯 입찰 참여 사업 관리 -->
   <section class="section" id="bidroom" aria-labelledby="bidroom-title">
     <div class="section-head">
-      <h2 class="section-title" id="bidroom-title"><span class="num">09</span>🎯 입찰 참여 사업 관리</h2>
+      <h2 class="section-title" id="bidroom-title"><span class="num">12</span>🎯 입찰 참여 사업 관리</h2>
       <p class="section-desc">공고명·발주처·공종·마감·상태만 — 투찰 금액·기초금액은 담지 않습니다</p>
       <div class="spacer"></div>
       <span class="chip" id="bd-nearest">가장 급한 일정 –</span>
@@ -1561,6 +1635,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 <script src="./assets/quote-room.js" defer></script>
 <script src="./assets/renewal-room.js" defer></script>
 <script src="./assets/bid-room.js" defer></script>
+<script src="./assets/rooms.js" defer></script>
 <script src="./assets/pwa.js" defer></script>
 <script type="module" src="./assets/world3d.js" onerror="window.__wellcopWorldFailed && window.__wellcopWorldFailed()"></script>
 </body>

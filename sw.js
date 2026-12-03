@@ -7,7 +7,7 @@
    ============================================================================ */
 'use strict';
 
-var CACHE_NAME = 'wellcop-lab-v1.7.0';
+var CACHE_NAME = 'wellcop-lab-v1.8.0';
 var CACHE_PREFIX = 'wellcop-lab-';
 var BASE_URL = new URL('./', self.location.href);
 var OFFLINE_URL = new URL('index.html', BASE_URL).href;
@@ -26,6 +26,8 @@ var CORE_ASSETS = [
   './assets/renewal-room.css',
   './assets/bid-room.js',
   './assets/bid-room.css',
+  './assets/rooms.js',
+  './assets/rooms.css',
   './assets/world3d.js',
   './assets/pwa.js',
   './assets/icon-192.png',

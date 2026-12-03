@@ -49,6 +49,20 @@
       "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
+      "name": "매일 09:00 브리핑",
+      "short_name": "9시 브리핑",
+      "description": "발표자 피클 — 입찰·현장·갱신·SNS 오늘 안건",
+      "url": "./#briefing",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "2027 만다라트",
+      "short_name": "만다라트",
+      "description": "9×9 81칸 — 박재필 2027년",
+      "url": "./#mandala",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "프로젝트 현황",
       "short_name": "프로젝트",
       "description": "진행 중 프로젝트 19건",
@@ -58,7 +72,7 @@
     {
       "name": "3D 미니월드",
       "short_name": "3D 월드",
-      "description": "웰캅 사무실 3D 미니월드 13개 존",
+      "description": "웰캅 사무실 3D 미니월드 16개 방",
       "url": "./#world",
       "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
