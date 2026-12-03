@@ -23,6 +23,13 @@
   var B = D.briefing || { items: [], actions: [] };
 
   function renderBriefing() {
+    /* 예전 화면이 캐시된 상태(index 는 새것, data 는 옛것)에서 깨진 글자가 보이지 않게
+       데이터가 없으면 이 섹션만 감춥니다. */
+    if (!D.briefing) {
+      var sec = el('briefing');
+      if (sec) sec.hidden = true;
+      return;
+    }
     var now = new Date();
     var minutes = now.getHours() * 60 + now.getMinutes();
     var nine = 9 * 60;
@@ -122,7 +129,12 @@
   function renderGpt() {
     var G = D.gptProjects;
     var grid = el('gpt-grid');
-    if (!grid || !G) return;
+    if (!G) {
+      var sec = el('gpt');
+      if (sec) sec.hidden = true;
+      return;
+    }
+    if (!grid) return;
     grid.innerHTML = G.groups.map(function (gp) {
       return '<article class="gpt-card" aria-labelledby="gpt-' + esc(gp.id) + '">' +
         '<div class="gpt-head"><span aria-hidden="true">' + esc(gp.emoji) + '</span>' +
@@ -321,7 +333,11 @@
   }
 
   function initMandala() {
-    if (!M) return;
+    if (!M) {
+      var sec = el('mandala');
+      if (sec) sec.hidden = true;
+      return;
+    }
     state = loadState();
     renderMandala();
     var reset = el('man-reset');
