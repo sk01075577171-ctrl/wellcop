@@ -179,6 +179,34 @@
       '<p class="rx-note">목표치는 1분기 실적을 보고 조정합니다. 문서: ' + esc(R.doc) + '</p>';
   }
 
+  /* 사전예약 현황 — 2027년 3월 출시 전 무료 접수 */
+  function renderReserve() {
+    var box = el('rx-reserve');
+    if (!box || !R || !R.reservation) return;
+    var v = R.reservation;
+    var rows = (R.channels || []).map(function (c) {
+      return '<li><b>' + esc(c.name) + '</b><span class="rx-rev-state">' + esc(c.state) + '</span><small>' + esc(c.detail) + '</small></li>';
+    }).join('');
+    box.innerHTML =
+      '<div class="rx-card-head"><span aria-hidden="true">🔔</span><h3>사전예약 현황</h3>' +
+        '<span class="rx-chip">' + esc(R.badge) + '</span></div>' +
+      '<div class="rx-rev-grid">' +
+        '<div><b>무료 접수</b><span>예약금 없음 · 출시 전 순서대로 연락</span></div>' +
+        '<div><b>' + esc((R.sales && R.sales.target) || '월 30대') + '</b><span>판매 목표</span></div>' +
+        '<div><b>' + esc((R.sales && R.sales.market) || '') + '</b><span>시장 4분면</span></div>' +
+      '</div>' +
+      '<p><b>혜택</b> ' + esc(v.benefit) + '</p>' +
+      '<p><b>접수 경로</b> ' + esc(v.form) + ' · ' + esc(v.alert) + '</p>' +
+      '<p><b>판매 주체</b> ' + esc(R.seller || '') + '</p>' +
+      '<h4 class="rx-sub">채널 배포 현황</h4><ul class="rx-rev-list">' + rows + '</ul>' +
+      '<div class="rx-rev-links">' +
+        '<a class="btn small" href="' + esc(v.page) + '" target="_blank" rel="noopener noreferrer">🧹 소개 페이지 ↗</a>' +
+        '<a class="btn small" href="' + esc(v.app) + '" target="_blank" rel="noopener noreferrer">📝 사전예약 앱 ↗</a>' +
+        '<a class="btn small ghost" href="' + esc(v.admin) + '" target="_blank" rel="noopener noreferrer">📊 관리자(접수 집계) ↗</a>' +
+      '</div>' +
+      '<p class="rx-note">접수는 구글 폼 → 응답 시트 「로딕스 150 사전예약」에 쌓이고, 신규 접수는 앱 채팅으로 알림이 옵니다. 이 화면에는 원가·계좌·사업자번호를 넣지 않습니다.</p>';
+  }
+
   function init() {
     if (!R) {
       var sec = el('rodix');
@@ -186,6 +214,7 @@
       return;
     }
     renderHero();
+    renderReserve();
     renderCompare();
     renderDiff();
     renderConti();

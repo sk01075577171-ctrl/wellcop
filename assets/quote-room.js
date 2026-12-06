@@ -656,7 +656,7 @@
     if (!file) return;
     var isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
     if (isPdf) {
-      flash('PDF는 브라우저에서 그림으로 바로 바꿀 수 없습니다. PDF를 화면에 띄워 캡처(PNG)하거나, 인절미에게 “이 도면 PDF를 PNG로 바꿔 줘”라고 하시면 바로 올릴 수 있습니다.');
+      flash('PDF는 브라우저에서 그림으로 바로 바꿀 수 없습니다. PDF를 화면에 띄워 캡처(PNG)하거나, 다온에게 “이 도면 PDF를 PNG로 바꿔 줘”라고 하시면 바로 올릴 수 있습니다.');
       return;
     }
     if (!/^image\//.test(file.type)) {
@@ -1303,7 +1303,7 @@
     return btoa(unescape(encodeURIComponent(str)));
   }
 
-  /* ------------------------------------------------------------------ 인절미 */
+  /* ------------------------------------------------------------------ 다온 */
   function briefText() {
     var m = compute(), c = countByType();
     var lines = [];
@@ -1334,7 +1334,7 @@
     var done = function () {
       var st = el('q-save-state');
       st.className = 'q-save-state ok';
-      st.innerHTML = '📋 요약을 복사했습니다. 인절미 앱 대화창에 붙여넣으면 견적서를 만들어 드라이브에 저장해 드립니다.';
+      st.innerHTML = '📋 요약을 복사했습니다. 다온 앱 대화창에 붙여넣으면 견적서를 만들어 드라이브에 저장해 드립니다.';
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });

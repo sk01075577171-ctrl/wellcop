@@ -1,9 +1,9 @@
 /* ============================================================================
    WELLCOP LAB · bots-voice.js
    - 미니봇 10종: 담당 방·주기·다음 실행·상태 카드, 지시 연결
-   - 📢 회의 소집: 12인(대표·인절미 + 봇 10종) 순서 브리핑
+   - 📢 회의 소집: 12인(대표·다온 + 봇 10종) 순서 브리핑
    - 음성: Web Speech API ko-KR 입력/출력 (미지원·차단 시 안내 + 텍스트 유지)
-   - 지시함: 대기중/전달완료, GitHub Issue 등록, 피클 전달용 복사
+   - 지시함: 대기중/전달완료, GitHub Issue 등록, 다온 전달용 복사
    - ⚙️ AI 두뇌: ① 내장 ② Cloudflare Worker ③ Gemini/OpenAI 키(localStorage 전용)
    외부 라이브러리·CDN 없음.
    ========================================================================== */
@@ -124,7 +124,7 @@
   function meetingSpeakers() {
     var speakers = [
       { name: 'JP', mark: 'JP', line: '오늘 회의는 12월 마무리입니다. 마감 3건과 케어테크 다음 단계만 결정합니다.' },
-      { name: '인절미', mark: '😊', line: '대표님, 오늘도 활짝 웃으며 시작할 준비 됐어요! 자동화는 5개 가동, 대기 3건입니다.' }
+      { name: '다온', mark: '😊', line: '대표님, 오늘도 활짝 웃으며 시작할 준비 됐어요! 자동화는 6개 가동, 오늘 통화 6건입니다.' }
     ];
     D.bots.forEach(function (b) {
       speakers.push({
@@ -324,9 +324,9 @@
       /* 화자 접두어 [이름] 이 있으면 라벨로 분리 */
       var m = /^\[([^\]]+)\]\s*/.exec(text);
       if (m) { speaker = m[1]; text = text.slice(m[0].length); }
-      if (!speaker) speaker = '인절미';
+      if (!speaker) speaker = '다온';
     }
-    var face = (kind === 'bot' && speaker && speaker.indexOf('인절미') >= 0)
+    var face = (kind === 'bot' && speaker && speaker.indexOf('다온') >= 0)
       ? '<img class="speaker-face" src="./assets/secretary-avatar.png" alt="" width="17" height="17" loading="lazy" decoding="async" />'
       : '';
     div.innerHTML = (speaker ? '<span class="speaker">' + face + esc(speaker) + '</span>' : '') + esc(text);
@@ -362,16 +362,16 @@
     }
 
     if (has('안녕', '반가', '누구', '소개')) {
-      return '[인절미]\n안녕하세요, 대표님! 😊 저는 대표님의 업무를 한 화면에서 챙기는 비서 인절미입니다. 현장·입찰·케어테크·자동화 현황을 보고, 오늘 할 일과 마감을 정리해 드립니다.\n[액션 아이템]\n아래 빠른 질문에서 "오늘 뭐부터 해야 해?"를 눌러 보세요.';
+      return '[다온]\n안녕하세요, 대표님! 😊 저는 대표님의 업무를 한 화면에서 챙기는 비서 다온입니다. 현장·입찰·케어테크·자동화 현황을 보고, 오늘 할 일과 마감을 정리해 드립니다.\n[액션 아이템]\n아래 빠른 질문에서 "오늘 뭐부터 해야 해?"를 눌러 보세요.';
     }
 
     if (has('오늘', '지금', '뭐부터', '우선')) {
       var items = todayItems();
-      lines.push('[인절미]\n오늘 일정은 ' + items.length + '건입니다.');
+      lines.push('[다온]\n오늘 일정은 ' + items.length + '건입니다.');
       items.slice(0, 4).forEach(function (it) { lines.push('· ' + it.time + ' ' + it.title); });
       var nexts = D.projects.filter(function (p) { return p.status === '진행중'; })
         .sort(function (a, b) { return b.progress - a.progress; }).slice(0, 3);
-      lines.push('[인절미]\n지금 손대기 좋은 것은 이 셋입니다.');
+      lines.push('[다온]\n지금 손대기 좋은 것은 이 셋입니다.');
       nexts.forEach(function (p) { lines.push('· ' + p.title + ' → ' + p.next); });
       lines.push('[액션 아이템]\n먼저 ' + (nexts[0] ? nexts[0].next : '가장 급한 마감 확인') + ' — 끝나면 알려 주세요. 지시함에 기록해 둘게요.');
       return lines.join('\n');
@@ -379,7 +379,7 @@
 
     if (has('마감', '이번 주', '주간', '일정')) {
       var ds = soonDeadlines(4);
-      lines.push('[인절미]\n이번 주 마감은 ' + ds.length + '건입니다.');
+      lines.push('[다온]\n이번 주 마감은 ' + ds.length + '건입니다.');
       ds.forEach(function (o) {
         lines.push('· ' + (o.d === 0 ? 'D-DAY' : 'D-' + o.d) + ' ' + o.x.title + ' (' + o.x.date.slice(5).replace('-', '/') + ')');
       });
@@ -412,7 +412,7 @@
     }
 
     if (has('자동화', '봇', '루틴', '스케줄')) {
-      lines.push('[인절미]\n자동화 파이프라인 ' + D.automations.length + '개 중 ' +
+      lines.push('[다온]\n자동화 파이프라인 ' + D.automations.length + '개 중 ' +
         D.automations.filter(function (a) { return a.status === '가동'; }).length + '개가 가동 중입니다.');
       D.automations.forEach(function (a) {
         lines.push('· ' + a.emoji + ' ' + a.name + ' — ' + a.schedule.label + ' · ' + a.status);
@@ -431,7 +431,7 @@
     }
 
     if (has('요약', '전체', '상태', '현황', '정리')) {
-      lines.push('[인절미]\n전체 현황입니다. ' + statusOverview());
+      lines.push('[다온]\n전체 현황입니다. ' + statusOverview());
       lines.push('[자동화]\n' + D.automations.filter(function (a) { return a.status === '가동'; }).length + '개 가동 · ' +
         D.automations.filter(function (a) { return a.status !== '가동'; }).length + '개 점검/대기');
       var ds = soonDeadlines(2);
@@ -441,7 +441,7 @@
     }
 
     /* 기본 */
-    lines.push('[인절미]\n"' + String(q).slice(0, 40) + '" — 대시보드 기준으로 답해 드릴게요.');
+    lines.push('[다온]\n"' + String(q).slice(0, 40) + '" — 대시보드 기준으로 답해 드릴게요.');
     lines.push(statusOverview());
     lines.push('[도움말]\n오늘 일정 · 이번 주 마감 · 입찰 · 현장 · 케어테크 · 자동화 · SNS 중 하나를 말씀하시면 더 자세히 정리합니다.');
     return lines.join('\n');
@@ -452,14 +452,14 @@
     var zones = D.zones.map(function (z) { return z.name; }).join(', ');
     var bots = D.bots.map(function (b) { return b.name + '(' + b.schedule.label + ')'; }).join(', ');
     return [
-      '너는 (주)웰캅 박재필 대표의 개인 AI 비서 "인절미"다.',
+      '너는 (주)웰캅 박재필 대표의 개인 AI 비서 "다온"다.',
       '지금은 WELLCOP LAB 개인 현황판 안에서 대화하고 있다.',
       '방 9개: ' + zones + '.',
       '봇 10종: ' + bots + '.',
       '현황 요약: ' + statusOverview() + '.',
       '보안 규칙(절대): 전화번호·주소·계좌·이메일·계정 ID·비밀번호·직원 실명·고객사 실명을 말하지 않는다. 고객사는 "비공개 고객사 A" 처럼, 사람은 역할+이니셜로만 부른다.',
-      '답변 형식: 각 단락을 [인절미] [트렌드SNS봇] [액션 아이템] 같은 화자 접두어로 시작한다. 3~6줄로 짧게, 실행 가능한 다음 행동을 마지막에 [액션 아이템]으로 준다.',
-      '실제 발송·결제·전화는 하지 않는다. 필요하면 "인절미 앱에서 확인 후 진행"이라고 말한다.'
+      '답변 형식: 각 단락을 [다온] [트렌드SNS봇] [액션 아이템] 같은 화자 접두어로 시작한다. 3~6줄로 짧게, 실행 가능한 다음 행동을 마지막에 [액션 아이템]으로 준다.',
+      '실제 발송·결제·전화는 하지 않는다. 필요하면 "다온 앱에서 확인 후 진행"이라고 말한다.'
     ].join('\n');
   }
 
@@ -588,7 +588,7 @@
       });
     }
 
-    appendMsg('bot', '[인절미]\n안녕하세요, 대표님! 😊 오늘도 기분 좋게 시작해요. ' + statusOverview() + ' 상태입니다.\n[액션 아이템]\n"오늘 뭐부터 해야 해?"라고 물으시면 바로 순서를 잡아 드릴게요.', '');
+    appendMsg('bot', '[다온]\n안녕하세요, 대표님! 😊 오늘도 기분 좋게 시작해요. ' + statusOverview() + ' 상태입니다.\n[액션 아이템]\n"오늘 뭐부터 해야 해?"라고 물으시면 바로 순서를 잡아 드릴게요.', '');
 
     var note = el('voice-note');
     if (note && !voice.supported) {
@@ -616,7 +616,7 @@
         '<div class="actions">' +
         '<button class="btn small" type="button" data-inbox-done="' + i + '">' + (it.state === '대기중' ? '전달완료' : '대기로') + '</button>' +
         '<button class="btn small ghost" type="button" data-inbox-issue="' + i + '">GitHub Issue</button>' +
-        '<button class="btn small ghost" type="button" data-inbox-copy="' + i + '">피클 전달용 복사</button>' +
+        '<button class="btn small ghost" type="button" data-inbox-copy="' + i + '">다온 전달용 복사</button>' +
         '</div></li>';
     }).join('');
 
@@ -683,7 +683,7 @@
   function initInbox() {
     var target = el('inbox-target');
     if (target) {
-      target.innerHTML = '<option value="인절미">인절미</option>' +
+      target.innerHTML = '<option value="다온">다온</option>' +
         D.bots.map(function (b) { return '<option value="' + esc(b.name) + '">' + esc(b.name) + '</option>'; }).join('');
     }
     var form = el('inbox-form');
@@ -695,7 +695,7 @@
       var items = inboxItems();
       var d = new Date();
       items.unshift({
-        target: target ? target.value : '인절미',
+        target: target ? target.value : '다온',
         text: text.slice(0, 120),
         state: '대기중',
         date: U.fmtDate(d) + ' ' + U.pad(d.getHours()) + ':' + U.pad(d.getMinutes())

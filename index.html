@@ -193,7 +193,7 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
   border-color:var(--gold-soft);text-decoration:none;transform:translate(-50%,-50%) scale(1.06)}
 .profile-stats{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line-soft);display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;color:rgba(246,239,225,.6)}
 .profile-stats b{display:block;color:var(--cream);font-size:14px;font-variant-numeric:tabular-nums}
-/* 비서 인절미 — 얼굴 아바타 카드 (항상 밝고 생기 있는 표정) */
+/* 비서 다온 — 얼굴 아바타 카드 (항상 밝고 생기 있는 표정) */
 .secretary-card{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid rgba(217,178,106,.4);border-radius:14px;
   padding:9px 10px;background:linear-gradient(150deg,rgba(217,178,106,.16),rgba(126,224,184,.08) 55%,rgba(0,0,0,.24));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
@@ -382,6 +382,42 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
   background:rgba(4,32,26,.8);border:1px solid var(--line-soft);color:var(--cream-dim);backdrop-filter:blur(6px)}
 .zone-warp{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:5px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
 .zone-warp .wbtn{white-space:nowrap}
+/* 좌/우 방 이동 — 화면 가운데 높이에 손가락이 닿기 쉬운 크기로 */
+.world-overlay .zone-step{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 8px;pointer-events:none;z-index:6}
+.world-overlay .zone-step .stepbtn{pointer-events:auto;display:inline-flex;align-items:center;gap:7px;min-height:48px;padding:10px 13px;
+  border-radius:14px;border:1px solid rgba(217,178,106,.5);background:rgba(4,21,15,.78);color:var(--cream);
+  font-size:12.5px;font-weight:600;line-height:1.2;box-shadow:0 8px 22px rgba(0,0,0,.38);backdrop-filter:blur(7px);cursor:pointer}
+.zone-step .stepbtn:hover{background:rgba(217,178,106,.24);border-color:var(--gold)}
+.zone-step .stepbtn:active{transform:scale(.97)}
+.zone-step .stepbtn .big{font-size:16px;line-height:1}
+.zone-step .step-now{pointer-events:none;flex:1;text-align:center;font-size:10.5px;color:rgba(246,239,225,.62);
+  background:rgba(4,21,15,.6);border:1px solid var(--line-soft);border-radius:999px;padding:4px 10px;max-width:190px;margin:0 auto;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){
+  .world-overlay .zone-step{padding:0 6px}
+  .zone-step .stepbtn{min-height:46px;padding:9px 11px;font-size:11px;border-radius:12px}
+  .zone-step .step-now{display:none}
+}
+/* 정보통신 유지보수 · 실버케어 보드 */
+.biz-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.biz-kpi{border:1px solid var(--line-soft);border-radius:13px;padding:12px;background:rgba(255,255,255,.035)}
+.biz-kpi b{display:block;font-family:var(--font-display);font-size:21px;color:var(--gold-soft);line-height:1.2}
+.biz-kpi span{display:block;margin-top:3px;font-size:11px;color:rgba(246,239,225,.6);line-height:1.45}
+.biz-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.biz-card{border:1px solid var(--line-soft);border-radius:13px;padding:14px;background:rgba(255,255,255,.03)}
+.biz-card h4{margin:0 0 8px;font-size:12.5px;color:var(--gold-soft);letter-spacing:.02em}
+.biz-card ul{margin:0;padding-left:16px;font-size:11.5px;line-height:1.65;color:rgba(246,239,225,.74)}
+.biz-card p{margin:0 0 6px;font-size:11.5px;line-height:1.6;color:rgba(246,239,225,.74)}
+.biz-card .tag{display:inline-block;margin:0 4px 4px 0;padding:2px 7px;border-radius:999px;border:1px solid var(--line-soft);font-size:10.5px;color:rgba(246,239,225,.7)}
+.biz-table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:6px}
+.biz-table th,.biz-table td{border-bottom:1px solid var(--line-soft);padding:6px;text-align:left;color:rgba(246,239,225,.76)}
+.biz-table th{font-size:10.5px;color:rgba(246,239,225,.5);font-weight:600}
+.biz-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.biz-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border:1px solid var(--line);border-radius:13px;
+  padding:12px 14px;margin-bottom:12px;background:linear-gradient(90deg,rgba(217,178,106,.16),rgba(217,178,106,.02))}
+.biz-banner b{font-family:var(--font-display);font-size:14px;color:var(--gold-soft)}
+.biz-banner span{font-size:11.5px;color:rgba(246,239,225,.72)}
+@media(max-width:900px){.biz-grid{grid-template-columns:repeat(2,1fr)}.biz-cols{grid-template-columns:1fr}}
 .world-hud{position:absolute;right:10px;top:56px;width:min(340px,calc(100% - 20px));max-height:calc(100% - 130px);overflow:auto;
   background:rgba(4,32,26,.94);border:1px solid var(--line);border-radius:12px;padding:13px;display:none;backdrop-filter:blur(10px);z-index:7}
 .world-hud.show{display:block}
@@ -608,7 +644,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <div class="brand-mark" aria-hidden="true">WL</div>
       <div class="brand-text">
         <div class="brand-title">WELLCOP LAB</div>
-        <div class="brand-sub">박재필 대표 · AI 비서 인절미</div>
+        <div class="brand-sub">박재필 대표 · AI 비서 다온</div>
       </div>
     </div>
     <div class="header-kpis">
@@ -628,6 +664,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <button class="btn small" id="jump-renewal" type="button">⚖️ 법인 갱신</button>
       <button class="btn small" id="jump-bid" type="button">🎯 입찰 관리</button>
       <button class="btn small" id="jump-rodix" type="button">🧹 RODIX 150</button>
+      <button class="btn small" id="jump-ict" type="button">📡 ICT 유지보수</button>
+      <button class="btn small" id="jump-silver" type="button">🧩 실버케어</button>
       <button class="btn small" id="meeting-btn-top" type="button">📢 회의 소집</button>
       <button class="btn small ghost" id="print-btn" type="button">🖨️ 인쇄</button>
       <button class="btn small ghost" id="settings-btn" type="button" aria-haspopup="dialog">⚙️ AI 두뇌</button>
@@ -636,7 +674,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 </header>
 
 <main>
-  <h1 class="sr-only">WELLCOP LAB — 박재필 대표 · AI 비서 인절미 개인 업무 현황판</h1>
+  <h1 class="sr-only">WELLCOP LAB — 박재필 대표 · AI 비서 다온 개인 업무 현황판</h1>
   <!-- ============================================================ 싸이월드 프레임 -->
   <section class="section" id="home" aria-labelledby="home-title">
     <h2 class="sr-only" id="home-title">오늘의 미니홈피</h2>
@@ -651,7 +689,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <div class="cy-grid">
         <div class="cy-left">
           <div class="profile-card">
-            <div class="avatar" data-face-cycle role="button" tabindex="0" aria-label="인절미 표정 — 지금 웃음. 누르면 다음 표정으로 바뀝니다">
+            <div class="avatar" data-face-cycle role="button" tabindex="0" aria-label="다온 표정 — 지금 웃음. 누르면 다음 표정으로 바뀝니다">
               <img class="face on" src="./assets/secretary-avatar.png" alt="" width="140" height="140" decoding="async" />
               <img class="face" src="./assets/secretary-smile.png" alt="" width="140" height="140" decoding="async" />
             </div>
@@ -665,21 +703,21 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
               <div><b id="p-progress">0</b>진행 프로젝트</div>
             </div>
           </div>
-          <div class="secretary-card" aria-label="AI 비서 인절미 프로필">
-            <div class="secretary-face" data-face-cycle role="button" tabindex="0" aria-label="인절미 표정 바꾸기 — 누르면 다음 표정으로 바뀝니다">
+          <div class="secretary-card" aria-label="AI 비서 다온 프로필">
+            <div class="secretary-face" data-face-cycle role="button" tabindex="0" aria-label="다온 표정 바꾸기 — 누르면 다음 표정으로 바뀝니다">
               <span class="face-clip">
-                <img class="face on" src="./assets/secretary-avatar.png" alt="AI 비서 인절미 — 환하게 웃는 얼굴" width="64" height="64" decoding="async" />
+                <img class="face on" src="./assets/secretary-avatar.png" alt="AI 비서 다온 — 환하게 웃는 얼굴" width="64" height="64" decoding="async" />
                 <img class="face" src="./assets/secretary-cheer.png" alt="" width="64" height="64" decoding="async" />
               </span>
               <span class="spark" aria-hidden="true">✦</span>
             </div>
             <div class="secretary-body">
-              <div class="secretary-name">인절미</div>
+              <div class="secretary-name">다온</div>
               <div class="secretary-role">AI 비서 · 대표실 상주</div>
               <div class="secretary-mood">😊 오늘도 대표님 곁에서 환하게 웃으며 함께해요!</div>
             </div>
           </div>
-          <div class="mood-pick" role="group" aria-label="인절미 표정 선택">
+          <div class="mood-pick" role="group" aria-label="다온 표정 선택">
             <span class="mood-pick-label">표정</span>
             <button type="button" class="mood-btn" data-expr="laugh" aria-pressed="true">😊 웃음</button>
             <button type="button" class="mood-btn" data-expr="smile" aria-pressed="false">✨ 미소</button>
@@ -687,7 +725,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
           </div>
           <div class="bgm" id="bgm">
             <div class="bgm-head"><span>BGM</span><span id="bgm-state">OFF</span></div>
-            <div class="bgm-title">Winter Study · 인절미 앰비언트</div>
+            <div class="bgm-title">Winter Study · 다온 앰비언트</div>
             <div class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div class="bgm-foot">
               <button class="btn small" id="bgm-btn" type="button" aria-pressed="false">▶ 재생</button>
@@ -732,7 +770,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <section class="section" id="briefing" aria-labelledby="briefing-title">
     <div class="section-head">
       <h2 class="section-title" id="briefing-title"><span class="num">01</span>매일 오전 9:00 전체 회의 및 브리핑</h2>
-      <p class="section-desc">발표자 · 피클 — 17개 방의 어제 결과와 오늘 할 일을 매일 09:00에 한 번에</p>
+      <p class="section-desc">발표자 · 다온 — 17개 방의 어제 결과와 오늘 할 일을 매일 09:00에 한 번에</p>
       <div class="spacer"></div>
       <span class="chip live"><span class="dot" aria-hidden="true"></span>매일 09:00</span>
       <span class="chip" id="brief-next">–</span>
@@ -743,7 +781,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
         <div class="bc-label">매일 오전 · 전체 회의</div>
         <div class="bc-presenter">
           <img src="./assets/secretary-avatar.png" alt="" width="38" height="38" decoding="async" />
-          <div><b>발표자 · 피클</b><span>AI 비서 인절미</span></div>
+          <div><b>발표자 · 다온</b><span>AI 비서 다온</span></div>
         </div>
         <div class="bc-state" id="brief-state">오늘 브리핑 준비됨</div>
         <ul class="bc-actions" id="brief-actions"></ul>
@@ -754,7 +792,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <button class="btn primary" type="button" id="brief-open">📋 오늘 브리핑 보드 열기</button>
       <button class="btn" type="button" id="brief-room">🗓️ 3D 브리핑 방으로 이동</button>
       <button class="btn" type="button" id="brief-meet">📢 전체 회의 시작</button>
-      <span class="brief-note">발표자 피클 · 매일 09:00 · 대표실 → 3D 티타임 라운지</span>
+      <span class="brief-note">발표자 다온 · 매일 09:00 · 대표실 → 3D 티타임 라운지</span>
     </div>
     <div class="brief-board hidden" id="brief-board" aria-live="polite"></div>
   </section>
@@ -859,7 +897,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   <section class="section" id="world" aria-labelledby="world-title">
     <div class="section-head">
       <h2 class="section-title" id="world-title"><span class="num">07</span>3D 미니월드</h2>
-      <p class="section-desc">17개 방 · 방을 누르면 카메라·아바타가 함께 이동 · 미니봇 순찰 · WASD·조이스틱 산책</p>
+      <p class="section-desc">17개 방 · 방을 누르거나 ◀ ▶ 버튼·← → 키로 한 칸씩 걸어서 이동 · 도착하면 방 정보가 열립니다 · 미니봇 순찰</p>
       <div class="spacer"></div>
       <span class="chip" id="world-status">three.js r160 · 로컬 번들</span>
     </div>
@@ -891,8 +929,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
           </div>
           <div class="hud-body" id="hud-body"></div>
         </div>
+        <div class="zone-step" id="zone-step" role="group" aria-label="방 이동">
+          <button class="stepbtn" type="button" data-world="prev" aria-label="이전 방으로 걸어가기 (왼쪽 방향키)"><span class="big" aria-hidden="true">◀</span><span>이전 방</span></button>
+          <span class="step-now" id="zone-step-now" aria-hidden="true">17개 방</span>
+          <button class="stepbtn" type="button" data-world="next" aria-label="다음 방으로 걸어가기 (오른쪽 방향키)"><span>다음 방</span><span class="big" aria-hidden="true">▶</span></button>
+        </div>
         <div class="joystick" id="joystick" aria-hidden="true"><div class="stick" id="joystick-stick"></div></div>
-        <div class="world-hint">드래그 회전 · 휠/핀치 줌<br/>방·이름표·모니터를 누르면 그 방으로 이동</div>
+        <div class="world-hint">드래그 회전 · 휠/핀치 줌<br/>◀ ▶ 버튼·← → 키로 방 이동 · 방·이름표·모니터를 눌러도 이동</div>
         <div class="zone-warp" id="zone-warp" aria-label="존 이동"></div>
       </div>
     </div>
@@ -934,7 +977,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
             <img class="face on" src="./assets/secretary-avatar.png" alt="" width="34" height="34" decoding="async" />
             <img class="face" src="./assets/secretary-cheer.png" alt="" width="34" height="34" decoding="async" />
           </span>
-          <span class="chat-title">인절미</span>
+          <span class="chat-title">다온</span>
           <span class="chat-mood">😊 환하게</span>
           <span class="chip">ko-KR</span>
           <span class="chat-brain" id="chat-brain-note">대시보드 데이터로 답합니다</span>
@@ -1128,7 +1171,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
                 <button class="btn small primary" type="button" data-plan-pick>도면 올리기</button>
                 <button class="btn small" type="button" data-plan-sample>상북 도면으로 해 보기</button>
               </div>
-              <div style="font-size:10.5px;color:rgba(246,239,225,.45);margin-top:8px">PDF는 화면 캡처(PNG)로 올리거나 인절미에게 “도면 PDF를 PNG로 바꿔 줘”라고 하면 됩니다.</div>
+              <div style="font-size:10.5px;color:rgba(246,239,225,.45);margin-top:8px">PDF는 화면 캡처(PNG)로 올리거나 다온에게 “도면 PDF를 PNG로 바꿔 줘”라고 하면 됩니다.</div>
             </div>
           </div>
         </div>
@@ -1179,7 +1222,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
         <p class="qcard-note">이 화면은 정적 사이트라 혼자 힘으로 구글 드라이브에 올릴 수는 없습니다. 아래 <b>두 가지 실제 경로</b> 중 하나로 저장합니다. (과장 없이, 실제로 동작하는 방식만 넣었습니다.)<br/><b>보내기</b>는 <b>견적서 HTML · 평면도 PNG · 데이터 JSON</b> 3개 파일을 저장합니다. 제출용 PDF는 위 <b>🖨️ 인쇄 / PDF 저장</b>으로 만드세요(한글·직인이 가장 정확합니다).</p>
         <div class="qrow" style="margin-top:10px">
           <button class="btn primary" id="q-gas-send" type="button">☁️ 드라이브로 보내기 (견적서·평면도)</button>
-          <button class="btn" id="q-brief" type="button">📋 인절미에게 맡기기 (요약 복사)</button>
+          <button class="btn" id="q-brief" type="button">📋 다온에게 맡기기 (요약 복사)</button>
           <button class="btn ghost" id="q-inbox" type="button">📥 지시함에 담기</button>
         </div>
         <div class="q-save-state" id="q-save-state"></div>
@@ -1207,9 +1250,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
           </div>
         </details>
         <details style="margin-top:8px">
-          <summary>경로 2 · 인절미에게 맡기기 (복사해서 붙여넣기)</summary>
+          <summary>경로 2 · 다온에게 맡기기 (복사해서 붙여넣기)</summary>
           <div class="body">
-            <p class="qcard-note" style="margin-top:0">요약을 복사해 인절미 앱 대화창에 붙여넣으면, 인절미가 공식 XLSX·PDF를 만들어 드라이브 <b>피클/03_업무·자료</b>에 저장하고 링크를 드립니다. 도면 이미지는 함께 전달되지 않으니, 필요하면 “도면은 웰캅견적실에 올려 둔 상북 도면”처럼 알려 주세요.</p>
+            <p class="qcard-note" style="margin-top:0">요약을 복사해 다온 앱 대화창에 붙여넣으면, 다온이 공식 XLSX·PDF를 만들어 드라이브 <b>피클/03_업무·자료</b>에 저장하고 링크를 드립니다. 도면 이미지는 함께 전달되지 않으니, 필요하면 “도면은 웰캅견적실에 올려 둔 상북 도면”처럼 알려 주세요.</p>
             <div class="qrow"></div>
           </div>
         </details>
@@ -1281,6 +1324,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <button class="btn small ghost" id="rx-reset" type="button">체크 초기화</button>
     </div>
     <div class="rx-hero" id="rx-hero"></div>
+    <article class="rx-card" id="rx-reserve" aria-label="사전예약 현황" style="margin-bottom:12px"></article>
     <div class="rx-grid">
       <article class="rx-card" id="rx-compare" aria-label="서면 1번가 효율 비교"></article>
       <article class="rx-card" id="rx-diff" aria-label="글루통 대비 차별화"></article>
@@ -1295,6 +1339,146 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
     <p class="rx-foot">체크리스트는 이 브라우저에만 저장됩니다. 이 화면에는 계좌·개인 연락처·직원 실명을 넣지 않습니다 (대표번호 1661-4112만 표기). 정식 기획안: 드라이브 `피클/03_업무·자료/RODIX150_2027_마케팅기획안.pdf`</p>
   </section>
 
+  <!-- ============================================================ 📡 정보통신 유지보수 -->
+  <section class="section" id="ict" aria-labelledby="ict-title">
+    <div class="section-head">
+      <h2 class="section-title" id="ict-title"><span class="num">14</span>📡 정보통신 유지보수 영업</h2>
+      <p class="section-desc">5,000㎡ 이상 건물의 정보통신설비 유지보수 선임 의무 — 경남 양산·김해 관공서·대형건물이 새 영업 축입니다</p>
+      <div class="spacer"></div>
+      <span class="chip">🏢 후보 38건</span>
+      <span class="chip">⏰ 2027-01-18 유예 종료</span>
+      <span class="chip live"><span class="dot" aria-hidden="true"></span>구글 노출 확인</span>
+    </div>
+    <div class="biz-banner">
+      <b>지금이 창구입니다</b>
+      <span>1만~3만㎡ 건물의 과태료 유예가 2027-01-18에 끝납니다. 미선임 과태료를 피하려는 건물주·관리사무소가 업체를 찾기 시작하는 시기입니다.</span>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-kpi"><b>5,000㎡</b><span>법정 유지보수 대상 연면적(1,512.5평)<br/>공동주택·초중고 제외, 대학·유치원 포함</span></div>
+      <div class="biz-kpi"><b>97건</b><span>양산시 2026년 정보통신·CCTV·관제·전산 위탁 계약<br/>관공서 청사도 예외가 아닙니다</span></div>
+      <div class="biz-kpi"><b>38건 + 41건</b><span>공개자료로 확인한 대상 건물 / 추가 확인 후보<br/>3만㎡↑ 16 · 1~3만㎡ 10 · 5천~1만㎡ 12</span></div>
+      <div class="biz-kpi"><b>2027-01-18</b><span>1만~3만㎡ 과태료 유예 종료<br/>3만㎡↑는 2026-07-19부터 부과 중</span></div>
+    </div>
+    <div class="biz-cols">
+      <div class="biz-card">
+        <h4>왜 지금인가</h4>
+        <ul>
+          <li>「정보통신공사업법」 제37조의2~4 · 시행령 제37조의2(고시 제2025-48호)</li>
+          <li>미선임 과태료 최대 300만 원 — 건물주가 가장 먼저 찾는 것이 업체입니다</li>
+          <li>양산시만 연 97건을 외부에 맡겼고, 김해·사천·함양도 매년 12월 위탁 발주</li>
+          <li>웅상출장소 과업지시서에는 법정 반기 점검표·연 1회 성능점검·선임신고 문구가 없어 <b>법정 유지보수 패키지</b>로 제안할 틈이 있습니다</li>
+        </ul>
+      </div>
+      <div class="biz-card">
+        <h4>자격 관문</h4>
+        <ul>
+          <li><b>필수</b> 정보시스템유지관리서비스(8111189901) 직접생산확인증명서 — 웰캅 미보유</li>
+          <li><b>보유</b> 정보통신공사업(0036) · 소프트웨어사업자(1468) 등록 여부는 미확인</li>
+          <li>여기에 제조사 기술지원확약서 · 네트워크관리사 2급 이상이 붙습니다</li>
+          <li>2027년 물량은 8111189901 없이는 참가가 어렵고, 2028년 물량(2027년 12월 공고)을 겨냥한 지금 취득 결정이 남았습니다</li>
+        </ul>
+      </div>
+      <div class="biz-card">
+        <h4>페이지 · 검색 현황</h4>
+        <ul>
+          <li>정식 페이지 <b>wellcop-ict-care</b> — 대표번호 1661-4112 · 정보통신공사업 등록 · 기술자 6명</li>
+          <li>구글 서치 콘솔: 소유확인·색인 요청 완료, 12-06 검색 노출 확인</li>
+          <li>네이버 서치어드바이저: 소유확인·사이트맵 제출 완료, 수집·색인 대기</li>
+          <li>홍보: 22초 쇼츠 · 네이버 블로그 글 게시 (이미지·영상은 드라이브 02_SNS·이미지)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="biz-cols">
+      <div class="biz-card">
+        <h4>대상 건물 (공개자료 확인분)</h4>
+        <table class="biz-table">
+          <thead><tr><th>구간</th><th>건수</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td>3만㎡ 이상</td><td>16</td><td>유예 이미 종료 · 과태료 부과 중</td></tr>
+            <tr><td>1만~3만㎡</td><td>10</td><td>2027-01-18 종료 — 최우선 영업 구간</td></tr>
+            <tr><td>5천~1만㎡</td><td>12</td><td>선임 의무 대상</td></tr>
+            <tr><td>추가 후보</td><td>41</td><td>연면적 확인 전 — 건축물대장 조회</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="biz-card">
+        <h4>다음 할 일</h4>
+        <ul>
+          <li>8111189901 취득 절차를 시작할지 결정 (2028년 물량 대비)</li>
+          <li>1만~3만㎡ 건물주·관리사무소에 법정 점검 안내문 발송</li>
+          <li>양산시 웅상출장소처럼 법정 문구가 빠진 과업지시서에 패키지 제안</li>
+          <li>건축물대장 API 전수 추출 또는 양산시청 협조 요청 중 선택</li>
+        </ul>
+      </div>
+      <div class="biz-card">
+        <h4>바로 열기</h4>
+        <p>정식 페이지와 홍보물 — 새 탭에서 열립니다.</p>
+        <div class="biz-links" style="margin-top:6px">
+          <a class="btn small" href="https://sk01075577171-ctrl.github.io/wellcop-ict-care/" target="_blank" rel="noopener noreferrer">📡 ICT 유지보수 페이지 ↗</a>
+          <a class="btn small" href="https://www.youtube.com/shorts/Ktx_VcZZycs" target="_blank" rel="noopener noreferrer">▶️ 22초 쇼츠 ↗</a>
+          <a class="btn small" href="https://blog.naver.com/well4112/224505456391" target="_blank" rel="noopener noreferrer">📝 네이버 블로그 ↗</a>
+          <a class="btn small ghost" href="#bidroom">🎯 입찰 참여 관리 열기</a>
+        </div>
+      </div>
+    </div>
+    <p class="bd-foot">건물 목록·계약 건수는 공개 계약 자료와 공고문으로 확인한 값입니다. 이 화면에는 견적·투찰 금액, 계좌, 개인 연락처를 넣지 않습니다.</p>
+  </section>
+
+  <!-- ============================================================ 🧩 실버케어 -->
+  <section class="section" id="silver" aria-labelledby="silver-title">
+    <div class="section-head">
+      <h2 class="section-title" id="silver-title"><span class="num">15</span>🧩 실버케어 사업</h2>
+      <p class="section-desc">어르신 이상 신호를 24시간 살피고, 자녀에게 알리고, 필요하면 찾아가는 케어 — 12-05부터 상품화 작업 중</p>
+      <div class="spacer"></div>
+      <span class="chip">MVP 검증 단계</span>
+      <span class="chip">☎️ 12-07 지자체 2곳</span>
+    </div>
+    <div class="biz-banner">
+      <b>혼자 있는 부모님, 안심하세요. 웰캅이 함께 합니다.</b>
+      <span>기존 무인경비 단말·관제를 그대로 쓰고, 방문 케어를 더하는 구조입니다. 지금은 25가구 3개월 MVP로 확인하는 단계입니다.</span>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-kpi"><b>5단계</b><span>안심벨 · 안심벨 플러스 · 케어 · 케어 플러스 · 프리미엄<br/>주력은 「케어」</span></div>
+      <div class="biz-kpi"><b>25가구 · 3개월</b><span>MVP 검증 설계<br/>초기 투자·손익은 원가표로 관리</span></div>
+      <div class="biz-kpi"><b>2곳</b><span>12-07 지자체 협의<br/>10:30 양산시 노인장애인과 · 14:00 김해시 노인복지과</span></div>
+      <div class="biz-kpi"><b>10명</b><span>자녀 인터뷰 명단 확보<br/>대원·관제 인터뷰 문안도 준비</span></div>
+    </div>
+    <div class="biz-cols">
+      <div class="biz-card">
+        <h4>상품 구조</h4>
+        <ul>
+          <li><b>안심벨</b> — 비상 호출·출동, 지자체 배포용</li>
+          <li><b>안심벨 플러스</b> — 호출 + 안부 확인</li>
+          <li><b>케어</b> (주력) — 장비 4종 + 서비스 6가지 + SLA</li>
+          <li><b>케어 플러스</b> — 케어 + 방문 케어 확대</li>
+          <li><b>프리미엄</b> — 동석 식사·병원 동행까지</li>
+          <li>결제는 자녀(B2C) 중심, 지자체는 시범사업·비수급 가구로 접근</li>
+        </ul>
+      </div>
+      <div class="biz-card">
+        <h4>검증 계획</h4>
+        <ul>
+          <li>25가구 · 3개월 시범 — 돈을 크게 들이지 않고 먼저 확인</li>
+          <li>자녀 인터뷰 10명 (관계·연락처 보완 중)</li>
+          <li>대원·관제 인터뷰 5명 — 24시간 관제 운영 가능성 확인</li>
+          <li>12-07 통화 결과를 상품·가격·SLA에 바로 반영</li>
+          <li>지자체에는 「법정 댁내장비 단가(월 1.5만 원대)」보다 서비스 차별로 접근</li>
+        </ul>
+      </div>
+      <div class="biz-card">
+        <h4>기술 · 연동</h4>
+        <ul>
+          <li>기존 단말(유비스마트 SMART-A1·C60, 링벨 RB-3010)의 유선 비상존으로 24시간 통보·출동 연동</li>
+          <li>무선 팬틱은 단말에 직접 등록이 안 돼 씨스콜 무선 수신기 접점을 비상존에 물리는 2단 구성</li>
+          <li>관제는 외부 위탁 + 자체 상황실 병행</li>
+          <li>알림은 유비스마트 유캅스 앱을 주 채널, 카카오 알림톡을 긴급 호출 보조로</li>
+          <li>참고 모델: AI 스피커 음성 SOS → 24시간 관제 3회 통화 → 119 신고·출동</li>
+        </ul>
+      </div>
+    </div>
+    <p class="bd-foot">이 화면에는 상품 라인과 진행 상태만 담았습니다. 가격·원가·마진·계약 조건은 공개 화면에 넣지 않고 원가표(드라이브 03_업무·자료)에서 관리합니다.</p>
+  </section>
+
   <!-- ============================================================ 인쇄용 요약 -->
   <section class="section print-only" aria-label="인쇄 요약">
     <div class="card">
@@ -1306,8 +1490,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 
 <footer>
   <div class="footer-in">
-    <b>WELLCOP LAB</b> · 박재필 대표 · AI 비서 인절미 — 개인 업무 현황판<br/>
-    민감정보(연락처·주소·계좌·이메일·사업자번호·계정·직원 실명·고객사 실명) 없이 구성되었습니다. 화면의 봇·자동화 상태는 로컬 시뮬레이션이며 실제 발송은 인절미 앱에서 처리합니다.<br/>
+    <b>WELLCOP LAB</b> · 박재필 대표 · AI 비서 다온 — 개인 업무 현황판<br/>
+    민감정보(연락처·주소·계좌·이메일·사업자번호·계정·직원 실명·고객사 실명) 없이 구성되었습니다. 화면의 봇·자동화 상태는 로컬 시뮬레이션이며 실제 발송은 다온 앱에서 처리합니다.<br/>
     <span id="footer-built">–</span>
   </div>
 </footer>
@@ -1348,7 +1532,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <input type="text" id="gh-repo" placeholder="예: sk01075577171-ctrl/wellcop" />
       <small>비워 두면 Issue 등록 버튼이 안내만 표시합니다.</small>
     </div>
-    <div class="warn">이 현황판은 정적 사이트입니다. 여기서 누르는 것은 화면 안 시뮬레이션이며, 실제 메일·게시·전화는 인절미 앱의 확인 절차를 거칩니다.</div>
+    <div class="warn">이 현황판은 정적 사이트입니다. 여기서 누르는 것은 화면 안 시뮬레이션이며, 실제 메일·게시·전화는 다온 앱의 확인 절차를 거칩니다.</div>
     <div class="modal-actions">
       <button class="btn ghost" type="button" id="settings-clear">저장값 지우기</button>
       <button class="btn primary" type="button" id="settings-save">저장</button>
@@ -1621,7 +1805,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       });
       var mainAvatar = stacks[0];
       if (mainAvatar && mainAvatar.hasAttribute('role')) {
-        mainAvatar.setAttribute('aria-label', '인절미 표정 — 지금 ' + face.label + '. 누르면 다음 표정으로 바뀝니다');
+        mainAvatar.setAttribute('aria-label', '다온 표정 — 지금 ' + face.label + '. 누르면 다음 표정으로 바뀝니다');
       }
       if (manual) restart();
     }
@@ -1665,6 +1849,17 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 <script src="./assets/rodix-room.js" defer></script>
 <script src="./assets/rooms.js" defer></script>
 <script src="./assets/pwa.js" defer></script>
+<script>
+  /* 새 사업 보드(정보통신 유지보수 · 실버케어)로 바로 가는 버튼 */
+  (function () {
+    'use strict';
+    [['jump-ict', 'ict'], ['jump-silver', 'silver']].forEach(function (pair) {
+      var btn = document.getElementById(pair[0]);
+      var sec = document.getElementById(pair[1]);
+      if (btn && sec) btn.addEventListener('click', function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    });
+  })();
+</script>
 <script type="module" src="./assets/world3d.js" onerror="window.__wellcopWorldFailed && window.__wellcopWorldFailed()"></script>
 </body>
 </html>

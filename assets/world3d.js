@@ -1,7 +1,8 @@
 /* ============================================================================
    WELLCOP LAB · world3d.js  (three.js r160 · 로컬 번들 · 외부 CDN 없음)
    - 17개 방(대표실·관제실·개인공간·SNS·라운지·창업방·케어테크·AI허브·입찰·입찰관리·견적·법인갱신·공사일정·GPT프로젝트·아침브리핑·2027 만다라트·RODIX 150)
-   - 방을 고르면 카메라와 아바타(JP·인절미)가 그 방으로 함께 부드럽게 이동
+   - 방을 고르면 카메라와 아바타(JP·다온)가 그 방으로 함께 부드럽게 이동
+   - ◀ 이전 방 / ▶ 다음 방 버튼·방향키(← →)로 17개 방을 순서대로 걸어서 이동, 도착하면 HUD가 열림
    - 드래그 회전 · 휠/핀치 줌 · 카메라 프리셋 · 조명 무드 · 자동 회전 · 전체화면
    - WASD/모바일 조이스틱 산책, 모니터·게시판 클릭 → HUD 패널
    - 양산 날씨(Open-Meteo → wttr.in 폴백)에 따라 하늘·비/눈 변경
@@ -2408,12 +2409,12 @@ const U = window.WELLCOP && window.WELLCOP.util;
   jp.rotation.y = Math.PI;
   world.add(jp);
 
-  const jeolmi = makeCharacter({ kind: 'blob', body: 0xf3d9a4, label: '인절미', scale: 0.9 });
+  const jeolmi = makeCharacter({ kind: 'blob', body: 0xf3d9a4, label: '다온', scale: 0.9 });
   jeolmi.position.set(1.9, 0, 3.6);
   world.add(jeolmi);
 
   /* ---------------------------------------------------------------- 방 이동
-     방(존)을 고르면 카메라만 움직이던 것을, 아바타(JP·인절미)도 그 방 앞까지
+     방(존)을 고르면 카메라만 움직이던 것을, 아바타(JP·다온)도 그 방 앞까지
      부드럽게 걸어가도록 합니다. 두 값이 함께 움직이므로 화면에서 방이 바뀐 것이
      한눈에 보입니다. */
   const travel = {
@@ -2422,9 +2423,14 @@ const U = window.WELLCOP && window.WELLCOP.util;
     to: new THREE.Vector3(),
     t: 0,
     dur: 0.8,
-    facing: Math.PI
+    facing: Math.PI,
+    /* 도착했을 때 할 일 — 좌/우 버튼 이동은 도착한 뒤에 그 방 HUD를 엽니다. */
+    onArrive: null
   };
   let walkMode = false;
+  /* 지금 서 있는 방(좌/우 버튼의 기준점) */
+  let currentZoneId = null;
+  const ZONE_ORDER = ZONE_DEFS.map(z => z.id);
 
   /* 방 안쪽(게시판 쪽)을 바라보고 서는 자리 — 책상 앞, 방 가운데쯤 */
   function zoneStandPoint(def) {
@@ -2435,6 +2441,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
   function moveAvatarTo(def, snap) {
     const p = zoneStandPoint(def);
     travel.facing = Math.PI;
+    travel.onArrive = null;
     if (snap) {
       travel.active = false;
       jp.position.set(p.x, 0, p.z);
@@ -2449,7 +2456,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     travel.active = true;
   }
 
-  /* 인절미 말풍선 */
+  /* 다온 말풍선 */
   const bubble = spriteLabel('오늘도 활짝! 안심을 잇습니다', { height: 0.7, y: 2.5, bg: 'rgba(246,239,225,.94)', color: '#1a2a24', border: 'rgba(217,178,106,.8)', size: 40 });
   bubble.position.set(0, 2.2, 0);
   jeolmi.add(bubble);
@@ -2646,7 +2653,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
   function drawBriefBoard(ctx, w, h) {
     ctx.fillStyle = 'rgba(32,26,16,.96)';
     ctx.fillRect(0, 0, w, h);
-    playHeading(ctx, w, '매일 오전 9:00 전체 회의 · 브리핑', '발표자 · 피클 (AI 비서 인절미)');
+    playHeading(ctx, w, '매일 오전 9:00 전체 회의 · 브리핑', '발표자 · 다온 (AI 비서)');
     ctx.textAlign = 'left';
     ctx.fillStyle = '#d9b26a';
     ctx.font = '700 76px system-ui, -apple-system, "Malgun Gothic", sans-serif';
@@ -2868,7 +2875,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
 
     if (zoneId === 'lounge') {
       html += '<h5>이 방의 봇</h5><ul>' + D.bots.map(b => '<li>' + b.emoji + ' ' + escHtml(b.name) + ' · ' + escHtml(b.schedule.label) + '</li>').join('') + '</ul>';
-      html += '<h5>매일 오전 9:00 전체 회의 · 브리핑</h5><p>발표자 <b>피클</b>(AI 비서 인절미) — 17개 방의 어제 결과와 오늘 할 일을 09:00에 한 번에 정리합니다.</p>';
+      html += '<h5>매일 오전 9:00 전체 회의 · 브리핑</h5><p>발표자 <b>다온</b>(AI 비서) — 17개 방의 어제 결과와 오늘 할 일을 09:00에 한 번에 정리합니다.</p>';
       html += '<div class="hud-links"><a href="#briefing" data-goto="briefing"><span aria-hidden="true">🗓️</span><span>오늘 9시 브리핑 보드 열기</span><span class="out" aria-hidden="true">↘</span></a>';
       html += '<a href="#mandala" data-goto="mandala"><span aria-hidden="true">🎯</span><span>2027 만다라트</span><span class="out" aria-hidden="true">↘</span></a></div>';
       html += '<h5>회의</h5><p>상단 📢 회의 소집을 누르면 12인이 이 원탁에 모입니다. 매일 09:00 회의도 같은 자리입니다.</p>';
@@ -2941,7 +2948,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
       const hm = now.getHours() * 60 + now.getMinutes();
       const state = hm >= 540 ? '오늘 09:00 브리핑 · 다음은 내일 09:00' : '오늘 09:00에 전체 회의가 있습니다';
       const B = D.briefing || { items: [] };
-      html += '<h5>매일 오전 9:00 전체 회의 · 브리핑</h5><p>발표자 <b>피클</b> — ' + escHtml(state) + '</p>';
+      html += '<h5>매일 오전 9:00 전체 회의 · 브리핑</h5><p>발표자 <b>다온</b> — ' + escHtml(state) + '</p>';
       html += '<h5>오늘 안건</h5><ul>' + (B.items || []).map(it => '<li>' + it.emoji + ' ' + escHtml(it.title) + ' — ' + escHtml(it.headline) + '</li>').join('') + '</ul>';
       html += '<div class="hud-links"><a href="#briefing" data-goto="briefing"><span aria-hidden="true">🗓️</span><span>9시 브리핑 보드 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
       return html;
@@ -2972,6 +2979,31 @@ const U = window.WELLCOP && window.WELLCOP.util;
       html += '<div class="hud-links"><a href="#mandala" data-goto="mandala"><span aria-hidden="true">🎯</span><span>만다라트 열고 고치기</span><span class="out" aria-hidden="true">↘</span></a></div>';
       return html;
     }
+    if (zoneId === 'care') {
+      const S = D.silvercare;
+      if (S) {
+        html += '<h5>' + escHtml(S.brand) + '</h5><p>' + escHtml(S.slogan) + '</p>';
+        html += '<h5>지금 단계</h5><p>' + escHtml(S.stage) + '</p>';
+        html += '<h5>상품 라인</h5><ul>' + S.lines.map(l => '<li>' + escHtml(l.name) + ' — ' + escHtml(l.role) + '</li>').join('') + '</ul>';
+        html += '<h5>이번 주 할 일</h5><ul>' + S.checks.slice(0, 4).map(c => '<li>' + escHtml(c) + '</li>').join('') + '</ul>';
+      }
+      html += '<div class="hud-links"><a href="#silver" data-goto="silver"><span aria-hidden="true">🧩</span><span>실버케어 사업 보드 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      return html;
+    }
+    if (zoneId === 'sns') {
+      html += '<h5>운영 채널</h5><ul><li>네이버 블로그 · 유튜브 쇼츠 · 틱톡 — 로그인됨, 게시·댓글 답글 가능</li><li>인스타그램 · 쓰레드 — 로그아웃(비밀번호 재설정 전에는 시도하지 않음)</li></ul>';
+      html += '<h5>매일 루틴</h5><p>20:15 트렌드 콘텐츠 준비 → 20:30 게시 · 15:00 댓글 답글·이웃·팔로우(남성 계정만)</p>';
+      var snsLinks = [
+        { u: 'https://blog.naver.com/well4112', e: '📝', t: '네이버 블로그' },
+        { u: 'https://www.youtube.com/@박재필', e: '▶️', t: '유튜브 채널' },
+        { u: 'https://www.tiktok.com/@user1188813056008', e: '🎵', t: '틱톡' },
+        { u: 'https://sk01075577171-ctrl.github.io/rodix150/', e: '🧹', t: 'RODIX 150 소개 페이지' }
+      ];
+      html += '<div class="hud-links">' + snsLinks.map(l =>
+        '<a href="' + escHtml(l.u) + '" target="_blank" rel="noopener noreferrer" title="' + escHtml(l.t) + ' — 새 탭에서 열기">' +
+        '<span aria-hidden="true">' + l.e + '</span><span>' + escHtml(l.t) + '</span><span class="out" aria-hidden="true">↗</span></a>').join('') + '</div>';
+      return html;
+    }
     const cat = catMap[zoneId];
     if (cat) {
       const list = D.projects.filter(p => p.cat === cat);
@@ -2979,7 +3011,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
       html += '<h5>다음 할 일</h5><p>' + escHtml(list[0] ? list[0].next : '-') + '</p>';
       if (zoneId === 'bid') {
         html += '<div class="hud-links"><a href="#bidroom" data-goto="bidroom">' +
-          '<span aria-hidden="true">🎯</span><span>입찰 참여 사업 관리 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+          '<span aria-hidden="true">🎯</span><span>입찰 참여 사업 관리 열기</span><span class="out" aria-hidden="true">↘</span></a>' +
+          '<a href="#ict" data-goto="ict"><span aria-hidden="true">📡</span><span>정보통신 유지보수 영업 보기</span><span class="out" aria-hidden="true">↘</span></a></div>';
       }
     }
     return html;
@@ -3062,6 +3095,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
   function focusZone(id, silent, snap) {
     const def = ZONE_DEFS.filter(z => z.id === id)[0];
     if (!def) return;
+    currentZoneId = id;
+    travel.onArrive = null;
     const c = zoneCenter(def);
     cam.tTarget.set(c.x, 1.4, c.z);
     cam.tRadius = fit(17.5);
@@ -3078,9 +3113,59 @@ const U = window.WELLCOP && window.WELLCOP.util;
     if (!(meetingMode && id === 'lounge')) moveAvatarTo(def, snap);
     setLabels(id);
     if (!silent) showHud(id);
+    markZoneButtons(id);
+  }
+
+  /* ---------------------------------------------------------------- 좌/우 방 이동
+     ◀ 이전 방 / ▶ 다음 방 — 17개 방을 ZONE_ORDER 순서로 하나씩 옵니다.
+     아바타가 실제로 걸어가고(updateWalk 의 travel), 도착한 뒤에 그 방 HUD 가 열립니다.
+     방을 아직 고르지 않았으면 아바타가 서 있는 자리에서 가장 가까운 방을 기준으로 잡습니다. */
+  function zoneTitle(id) {
+    const meta = D.zones.filter(z => z.id === id)[0];
+    return meta ? meta.emoji + ' ' + meta.name : undefined;
+  }
+
+  function markZoneButtons(id) {
     document.querySelectorAll('#zone-warp [data-zone]').forEach(b => {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-zone') === id));
     });
+    const label = $('zone-step-now');
+    if (label) {
+      const i = ZONE_ORDER.indexOf(id);
+      const meta = D.zones.filter(z => z.id === id)[0];
+      label.textContent = (i >= 0 ? (i + 1) + '/' + ZONE_ORDER.length + ' · ' : '') + (meta ? meta.name : '');
+    }
+  }
+
+  function nearestZone() {
+    let best = ZONE_ORDER[0], bestDist = Infinity;
+    ZONE_DEFS.forEach(def => {
+      const c = zoneCenter(def);
+      const d = Math.hypot(jp.position.x - c.x, jp.position.z - c.z);
+      if (d < bestDist) { bestDist = d; best = def.id; }
+    });
+    return best;
+  }
+
+  /** 이 방으로 걸어가고, 도착하면 HUD 를 연다. */
+  function walkToZone(id) {
+    if (ZONE_ORDER.indexOf(id) < 0) return;
+    focusZone(id, true);
+    const title = zoneTitle(id);
+    if (travel.active) {
+      travel.onArrive = function () { showHud(id, title); };
+    } else {
+      showHud(id, title);
+    }
+    markZoneButtons(id);
+  }
+
+  /** dir: +1 다음 방, -1 이전 방 (끝에서 처음으로 이어집니다) */
+  function stepZone(dir) {
+    if (!ZONE_ORDER.length) return;
+    const base = currentZoneId && ZONE_ORDER.indexOf(currentZoneId) >= 0 ? ZONE_ORDER.indexOf(currentZoneId) : ZONE_ORDER.indexOf(nearestZone());
+    const next = ZONE_ORDER[(base + (dir < 0 ? -1 : 1) + ZONE_ORDER.length) % ZONE_ORDER.length];
+    walkToZone(next);
   }
 
   function overview() {
@@ -3102,6 +3187,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
     const hud = $('world-hud');
     if (hud) hud.classList.remove('show');
     document.querySelectorAll('#zone-warp [data-zone]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+    const nowLabel = $('zone-step-now');
+    if (nowLabel) nowLabel.textContent = ZONE_ORDER.length + '개 방';
   }
 
   /* ---------------------------------------------------------------- 조명 무드 */
@@ -3211,6 +3298,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
           }
         }
         if (act === 'fullscreen') toggleFullscreen();
+        if (act === 'prev') stepZone(-1);
+        if (act === 'next') stepZone(1);
       });
     });
 
@@ -3220,10 +3309,8 @@ const U = window.WELLCOP && window.WELLCOP.util;
         D.zones.map(z => '<button class="wbtn" type="button" data-zone="' + z.id + '">' + z.emoji + ' ' + escHtml(z.name) + '</button>').join('');
       warp.querySelectorAll('[data-zone]').forEach(b => {
         b.addEventListener('click', () => {
-          const id = b.getAttribute('data-zone');
-          focusZone(id);
-          const meta = D.zones.filter(z => z.id === id)[0];
-          showHud(id, meta ? meta.emoji + ' ' + meta.name : undefined);
+          /* 방 목록 버튼도 좌/우 버튼과 같은 방식 — 걸어가서 도착하면 HUD 가 열립니다. */
+          walkToZone(b.getAttribute('data-zone'));
         });
       });
       warp.querySelector('[data-overview]').addEventListener('click', overview);
@@ -3252,10 +3339,16 @@ const U = window.WELLCOP && window.WELLCOP.util;
       }
     }
 
-    /* 키보드 산책 */
+    /* 키보드 산책 + 좌/우 방 이동
+       산책 모드일 때는 ← → 가 좌우 걷기, 아닐 때는 이전 방/다음 방입니다. */
     window.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
       if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+      if (!walkMode && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault();
+        stepZone(e.key === 'ArrowRight' ? 1 : -1);
+        return;
+      }
       if (e.key === 'w' || e.key === 'W' || e.key === 'ArrowUp') keys.up = 1;
       if (e.key === 's' || e.key === 'S' || e.key === 'ArrowDown') keys.down = 1;
       if (e.key === 'a' || e.key === 'A' || e.key === 'ArrowLeft') keys.left = 1;
@@ -3340,6 +3433,10 @@ const U = window.WELLCOP && window.WELLCOP.util;
         travel.active = false;
         jp.position.set(travel.to.x, 0, travel.to.z);
         jp.rotation.y = travel.facing;
+        /* 도착 — 좌/우 버튼으로 왔다면 이제 그 방 HUD 를 엽니다. */
+        const onArrive = travel.onArrive;
+        travel.onArrive = null;
+        if (onArrive) onArrive();
       }
       return;
     }
@@ -3481,7 +3578,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
     updateBots(dt, t);
     updateSnow(dt, t);
 
-    /* 인절미 둥둥 */
+    /* 다온 둥둥 */
     if (!walkMode) {
       jeolmi.position.y = 0.12 + Math.sin(t * 1.6) * 0.09;
       jeolmi.rotation.y = Math.sin(t * 0.5) * 0.3;
@@ -3514,6 +3611,9 @@ const U = window.WELLCOP && window.WELLCOP.util;
     avatar: () => ({ x: Math.round(jp.position.x * 100) / 100, z: Math.round(jp.position.z * 100) / 100, moving: travel.active }),
     focus: () => ({ x: Math.round(cam.tTarget.x * 100) / 100, z: Math.round(cam.tTarget.z * 100) / 100 }),
     hudZone: () => hudZoneId,
+    currentZone: () => currentZoneId,
+    stepZone: stepZone,
+    walkToZone: walkToZone,
     zoneLabelPoint: (id) => {
       const tag = zoneLabels[id];
       if (!tag) return null;

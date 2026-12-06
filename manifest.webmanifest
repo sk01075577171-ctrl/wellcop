@@ -2,7 +2,7 @@
   "id": "./",
   "name": "WELLCOP LAB",
   "short_name": "웰캅LAB",
-  "description": "박재필 대표의 개인 AI 비서 현황판 — 현장·입찰·케어테크·자동화를 한 화면에서.",
+  "description": "박재필 대표의 개인 AI 비서 다온 — 3D 미니월드 17개 방·입찰·정보통신 유지보수·실버케어·RODIX 150을 한 화면에서.",
   "lang": "ko-KR",
   "dir": "ltr",
   "start_url": "./",
@@ -51,7 +51,7 @@
     {
       "name": "매일 09:00 브리핑",
       "short_name": "9시 브리핑",
-      "description": "발표자 피클 — 입찰·현장·갱신·SNS 오늘 안건",
+      "description": "발표자 다온 — 입찰·현장·갱신·SNS 오늘 안건",
       "url": "./#briefing",
       "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
@@ -65,7 +65,7 @@
     {
       "name": "프로젝트 현황",
       "short_name": "프로젝트",
-      "description": "진행 중 프로젝트 19건",
+      "description": "진행 중 프로젝트 20건",
       "url": "./#projects",
       "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
