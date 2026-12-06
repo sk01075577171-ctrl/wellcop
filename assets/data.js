@@ -26,9 +26,9 @@
       ],
       assistantMood: '오늘도 대표님 곁에서 환하게 웃으며 함께해요!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '2.0.0',
+      version: '2.0.1',
       season: '2026 Christmas Edition',
-      updated: '2026-12-06'
+      updated: '2026-12-07'
     },
 
     profile: {
@@ -57,8 +57,8 @@
       },
       {
         id: 'ict',
-        label: '정보통신 유지보수 페이지',
-        short: 'ICT 유지보수',
+        label: '정보통신설비 유지보수 페이지',
+        short: '정보통신설비',
         emoji: '📡',
         desc: '법정 유지보수 안내 페이지 (검색 노출 중)',
         url: 'https://sk01075577171-ctrl.github.io/wellcop-ict-care/'
@@ -283,7 +283,7 @@
       {
         id: 'p-ict',
         cat: 'bid',
-        title: '정보통신 유지보수 영업 (법정 선임 의무)',
+        title: '정보통신설비 유지보수 영업 (법정 선임 의무)',
         client: '경남 양산·김해 관공서·대형건물',
         status: '진행중',
         progress: 35,
@@ -573,7 +573,7 @@
           points: [
             '갱신 결제·발급 완료 확인이 가장 급합니다',
             '직접생산확인증명서 만료 2건 — 시설물경비서비스(9212159901)·출입통제시스템(4617161901)',
-            '신규 필요 — 정보시스템유지관리서비스(8111189901): 관공서 정보통신 유지보수 입찰의 필수 관문',
+            '신규 필요 — 정보시스템유지관리서비스(8111189901): 관공서 정보통신설비 유지보수 입찰의 필수 관문',
             '경찰서 정기 서류 3건(매월·3개월·연 1회)은 계속 관리 · 시설관리 정기 서류 12-15'
           ],
           go: 'renewal', goLabel: '법인 갱신 관리'
@@ -889,8 +889,8 @@
       ],
       deadlines: [
         { date: '2026-12-07', title: '한국전자인증 공동인증서·소프트웨어 갱신 마감', cat: 'bid' },
-        { date: '2026-12-08', title: '함양군 정보통신 유지보수 마감 · 양산 웅상 자격등록 18:00', cat: 'bid' },
-        { date: '2026-12-09', title: '사천시 정보통신 유지보수 마감', cat: 'bid' },
+        { date: '2026-12-08', title: '함양군 정보통신설비 유지보수 마감 · 양산 웅상 자격등록 18:00', cat: 'bid' },
+        { date: '2026-12-09', title: '사천시 정보통신설비 유지보수 마감', cat: 'bid' },
         { date: '2026-12-10', title: '함양군 한방 웰니스관광 통신공사 마감', cat: 'bid' },
         { date: '2026-12-14', title: '김해가야테마파크 경비 · 부산 동래구 정보통신 마감', cat: 'bid' },
         { date: '2026-12-15', title: '시설관리 정기 서류 마감 · 위원회 발표', cat: 'bid' },
@@ -1095,7 +1095,7 @@
       { id: 'school', name: '동명대 창업방', emoji: '🎓', desc: '강의 · 스터디 · 로컬콘텐츠', focus: 'school' },
       { id: 'care', name: '실버케어 사업실', emoji: '🧩', desc: '실버케어 5단계 상품 · 25가구 MVP · 지자체 협의', focus: 'care' },
       { id: 'aihub', name: 'AI 자동화 허브', emoji: '⚙️', desc: 'AI Studio · API · 피클 드라이브 보관함', focus: 'aihub' },
-      { id: 'bid', name: '입찰·경영 전략실', emoji: '📊', desc: '나라장터 · 재무 · 인증 관리 · 정보통신 유지보수 영업', focus: 'bid' },
+      { id: 'bid', name: '입찰·경영 전략실', emoji: '📊', desc: '나라장터 · 재무 · 인증 관리 · 정보통신설비 유지보수 영업', focus: 'bid' },
       { id: 'bidroom', name: '입찰 참여 관리실', emoji: '🎯', desc: '투찰 상황판 · 개찰 대기 · D-Day · 미르입찰', focus: 'bidroom' },
       { id: 'quote', name: '웰캅견적실', emoji: '📋', desc: '도면 · 견적 입력 · 공식 견적서 출력', focus: 'quote' },
       { id: 'legal', name: '법인 갱신 관리', emoji: '⚖️', desc: '공동인증서 · 직접생산확인 · 경비업허가 · 경찰서 정기 서류 D-Day', focus: 'legal' },

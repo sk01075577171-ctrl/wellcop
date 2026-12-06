@@ -3012,7 +3012,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
       if (zoneId === 'bid') {
         html += '<div class="hud-links"><a href="#bidroom" data-goto="bidroom">' +
           '<span aria-hidden="true">🎯</span><span>입찰 참여 사업 관리 열기</span><span class="out" aria-hidden="true">↘</span></a>' +
-          '<a href="#ict" data-goto="ict"><span aria-hidden="true">📡</span><span>정보통신 유지보수 영업 보기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+          '<a href="#ict" data-goto="ict"><span aria-hidden="true">📡</span><span>정보통신설비 유지보수 영업 보기</span><span class="out" aria-hidden="true">↘</span></a></div>';
       }
     }
     return html;
