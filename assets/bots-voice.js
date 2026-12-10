@@ -620,8 +620,9 @@
 
   /* 화면에 보이는 상태: 시트(피클)가 정한 상태가 있으면 그것을, 없으면 내 브라우저 상태 */
   function effectiveState(it) {
-    if (it.sheetStatus) return it.sheetStatus;
-    if (it.sheet === 'sent') return '시트전송됨';
+    var ss = it.sheetStatus || '';
+    if (ss && ss !== '대기중') return ss;            /* 피클이 진행중·완료로 바꾼 상태가 우선 */
+    if (it.sheet === 'sent' || ss === '대기중') return '시트전송됨';
     return it.state || '대기중';
   }
 
