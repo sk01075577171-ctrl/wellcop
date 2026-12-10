@@ -3,7 +3,7 @@
    - 미니봇 10종: 담당 방·주기·다음 실행·상태 카드, 지시 연결
    - 📢 회의 소집: 12인(대표·다온 + 봇 10종) 순서 브리핑
    - 음성: Web Speech API ko-KR 입력/출력 (미지원·차단 시 안내 + 텍스트 유지)
-   - 지시함: 대기중/전달완료, GitHub Issue 등록, 다온 전달용 복사
+   - 지시함: 대기중/전달완료 · 시트(WELLCOP_봇_업무지시함) 연동 · GitHub Issue 등록 · 다온 전달용 복사
    - ⚙️ AI 두뇌: ① 내장 ② Cloudflare Worker ③ Gemini/OpenAI 키(localStorage 전용)
    외부 라이브러리·CDN 없음.
    ========================================================================== */
@@ -18,9 +18,10 @@
   var store = window.WELLCOP.store;
 
   var settings = store.get('settings', {
-    mode: 'builtin', worker: '', provider: 'gemini', model: '', key: '', repo: 'sk01075577171-ctrl/wellcop'
+    mode: 'builtin', worker: '', provider: 'gemini', model: '', key: '', repo: 'sk01075577171-ctrl/wellcop', appsScriptUrl: ''
   });
   if (!settings.mode) settings.mode = 'builtin';
+  if (settings.appsScriptUrl == null) settings.appsScriptUrl = '';
 
   var speakEnabled = store.get('speakEnabled', true);
   var voice = { rec: null, listening: false, supported: false, note: '' };
@@ -596,27 +597,86 @@
     }
   }
 
-  /* ====================================================================== 지시함 */
+  /* ====================================================================== 지시함 · 시트 연동 */
+  /* 지시는 먼저 이 브라우저(localStorage)에 남기고, 설정에 Apps Script 웹앱 URL 이 있으면
+     WELLCOP_봇_업무지시함 시트에 올린 뒤(input) 피클이 바꾼 상태·결과를 되받아 옵니다(output).
+     시트 ID·웹앱 URL 은 코드·저장소에 넣지 않고 settings.appsScriptUrl(localStorage)에만 둡니다. */
   function inboxItems() { return store.get('inbox', []); }
+
+  function sheetUrl() { return String(settings.appsScriptUrl || '').trim(); }
+
+  function newId() {
+    var d = new Date();
+    return 'LAB-' + U.fmtDate(d).replace(/-/g, '') + '-' +
+      U.pad(d.getHours()) + U.pad(d.getMinutes()) + U.pad(d.getSeconds()) + '-' +
+      Math.random().toString(36).slice(2, 6);
+  }
+
+  function stamp(d) {
+    return U.fmtDate(d) + 'T' + U.pad(d.getHours()) + ':' + U.pad(d.getMinutes()) + ':' + U.pad(d.getSeconds());
+  }
+
+  var sheet = { busy: false, lastAt: '', count: 0, promise: null };
+
+  /* 화면에 보이는 상태: 시트(피클)가 정한 상태가 있으면 그것을, 없으면 내 브라우저 상태 */
+  function effectiveState(it) {
+    if (it.sheetStatus) return it.sheetStatus;
+    if (it.sheet === 'sent') return '시트전송됨';
+    return it.state || '대기중';
+  }
+
+  function setSyncState(text, cls) {
+    var s = el('inbox-sync-state');
+    if (!s) return;
+    s.className = 'sync-state' + (cls ? ' ' + cls : '');
+    s.textContent = text;
+  }
+
+  function updateSyncUi() {
+    if (!sheetUrl()) {
+      setSyncState('시트 미연결 · ⚙️ 연결에서 웹앱 URL을 넣어 주세요', 'warn');
+      return;
+    }
+    if (sheet.lastAt) setSyncState('시트 연결됨 · ' + sheet.count + '건 · 마지막 확인 ' + sheet.lastAt, 'ok');
+    else setSyncState('시트 연결됨 · 🔄 를 누르면 지금 상태를 확인합니다', 'ok');
+  }
 
   function renderInbox() {
     var list = el('inbox-list');
     var cnt = el('inbox-count');
     if (!list) return;
     var items = inboxItems();
-    if (cnt) cnt.textContent = '(' + items.filter(function (x) { return x.state === '대기중'; }).length + ' 대기)';
+    if (cnt) {
+      var open = items.filter(function (x) { return effectiveState(x) !== '완료'; }).length;
+      cnt.textContent = '(' + open + ' 대기' + (items.length ? ' · 전체 ' + items.length + '건' : '') + ')';
+    }
     if (!items.length) {
       list.innerHTML = '<li class="section-desc" style="font-size:11px;padding:6px 2px">아직 지시가 없습니다. 아래에 한 줄 남겨 보세요.</li>';
       return;
     }
+    var linked = !!sheetUrl();
     list.innerHTML = items.slice(0, 12).map(function (it, i) {
+      var st = effectiveState(it);
+      var note = '';
+      if (it.sheet === 'failed') {
+        note = '<div class="res" style="background:rgba(255,157,157,.08);border-color:rgba(255,157,157,.28);color:#ffc9c9">' +
+          '시트 전송 실패 — ‘시트로 보내기’로 다시 시도할 수 있습니다.</div>';
+      } else if (it.result) {
+        note = '<div class="res">↳ ' + esc(it.result) + '</div>';
+      }
+      var done = it.sheetStatus
+        ? ''
+        : '<button class="btn small" type="button" data-inbox-done="' + i + '">' + (it.state === '대기중' ? '전달완료' : '대기로') + '</button>';
+      var push = (linked && it.sheet !== 'sent' && it.sheet !== 'sending')
+        ? '<button class="btn small ghost" type="button" data-inbox-push="' + i + '">시트로 보내기</button>'
+        : '';
       return '<li class="inbox-item"><header><span>' + esc(it.target) + ' · ' + esc(it.date) + '</span>' +
-        '<span class="st ' + esc(it.state) + '">' + esc(it.state) + '</span></header>' +
-        '<div>' + esc(it.text) + '</div>' +
-        '<div class="actions">' +
-        '<button class="btn small" type="button" data-inbox-done="' + i + '">' + (it.state === '대기중' ? '전달완료' : '대기로') + '</button>' +
+        '<span class="st ' + esc(st) + '">' + esc(st) + '</span></header>' +
+        '<div>' + esc(it.text) + '</div>' + note +
+        '<div class="actions">' + done +
         '<button class="btn small ghost" type="button" data-inbox-issue="' + i + '">GitHub Issue</button>' +
-        '<button class="btn small ghost" type="button" data-inbox-copy="' + i + '">다온 전달용 복사</button>' +
+        '<button class="btn small ghost" type="button" data-inbox-copy="' + i + '">피클 전달용 복사</button>' +
+        push +
         '</div></li>';
     }).join('');
 
@@ -641,6 +701,7 @@
         }
         var title = '[WELLCOP LAB] ' + it.target + ' · ' + it.text.slice(0, 40);
         var body = '## 지시\n' + it.text + '\n\n- 담당: ' + it.target + '\n- 기록: ' + it.date +
+          '\n- 지시 ID: ' + (it.id || '-') +
           '\n- 출처: WELLCOP LAB 개인 현황판\n';
         var url = 'https://github.com/' + settings.repo + '/issues/new?title=' +
           encodeURIComponent(title) + '&body=' + encodeURIComponent(body) + '&labels=wellcop';
@@ -651,8 +712,16 @@
       b.addEventListener('click', function () {
         var it = inboxItems()[Number(b.getAttribute('data-inbox-copy'))];
         if (!it) return;
-        var text = '[WELLCOP LAB 지시] 담당 ' + it.target + ' · ' + it.date + '\n' + it.text;
+        var text = '[WELLCOP LAB 지시] 담당 ' + it.target + ' · ' + it.date +
+          (it.id ? ' · ' + it.id : '') + '\n' + it.text;
         copyText(text, b);
+      });
+    });
+    list.querySelectorAll('[data-inbox-push]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var it = inboxItems()[Number(b.getAttribute('data-inbox-push'))];
+        if (!it) return;
+        pushToSheet(it.id);
       });
     });
   }
@@ -680,6 +749,142 @@
     document.body.removeChild(ta);
   }
 
+  /* ---------------------------------------------------------------- 시트로 보내기 (POST) */
+  /* Content-Type 을 text/plain 으로 보내면 브라우저가 CORS 사전요청(preflight)을 하지 않아
+     Apps Script 웹앱이 그대로 받습니다. 본문은 JSON 문자열입니다. */
+  function postToSheet(it) {
+    return fetch(sheetUrl(), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      redirect: 'follow',
+      body: JSON.stringify({
+        action: 'add',
+        id: it.id,
+        created_at: it.createdAt || stamp(new Date()),
+        source: 'WELLCOP_LAB',
+        bot_name: it.target,
+        task: it.text
+      })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (e) { /* JSON 이 아니면 아래에서 오류 처리 */ }
+        if (!j) throw new Error('웹앱 응답을 읽지 못했습니다');
+        if (j.ok !== true) throw new Error(j.error || '시트가 거절했습니다');
+        return j;
+      });
+    });
+  }
+
+  function patchItem(id, patch) {
+    var items = inboxItems();
+    items.forEach(function (x) { if (x.id === id) { for (var k in patch) if (Object.prototype.hasOwnProperty.call(patch, k)) x[k] = patch[k]; } });
+    store.set('inbox', items);
+    renderInbox();
+  }
+
+  function pushToSheet(id) {
+    if (!sheetUrl()) {
+      setSyncState('시트 미연결 · ⚙️ 연결에서 웹앱 URL을 먼저 넣어 주세요', 'warn');
+      return Promise.resolve(false);
+    }
+    var it = null;
+    inboxItems().forEach(function (x) { if (x.id === id) it = x; });
+    if (!it) return Promise.resolve(false);
+    patchItem(id, { sheet: 'sending' });
+    return postToSheet(it).then(function (j) {
+      patchItem(id, { sheet: 'sent', sheetStatus: '대기중', result: it.result || '' });
+      updateSyncUi();
+      return j;
+    }).catch(function (err) {
+      patchItem(id, { sheet: 'failed' });
+      setSyncState('시트 전송 실패 — ' + (err && err.message ? err.message : '연결 오류'), 'warn');
+      return false;
+    });
+  }
+
+  /* ---------------------------------------------------------------- 시트에서 받기 (GET) */
+  function mergeSheetRows(rows) {
+    var items = inboxItems();
+    var byId = {};
+    items.forEach(function (it) { if (it.id) byId[it.id] = it; });
+    var added = 0;
+    rows.forEach(function (r) {
+      var id = String(r.id || '').trim();
+      if (!id) return;
+      var status = String(r.status || '').trim();
+      var result = String(r.result == null ? '' : r.result).trim();
+      var it = byId[id];
+      if (it) {
+        it.sheet = 'sent';
+        if (status) it.sheetStatus = status;
+        it.result = result;
+        if (r.updated_at) it.sheetUpdated = String(r.updated_at);
+      } else {
+        added += 1;
+        items.push({
+          id: id,
+          target: String(r.bot_name || '다온'),
+          text: String(r.task || ''),
+          state: status || '대기중',
+          date: String(r.created_at || '').replace('T', ' ').slice(0, 16),
+          createdAt: String(r.created_at || ''),
+          sheet: 'sent',
+          sheetStatus: status || '대기중',
+          result: result
+        });
+      }
+    });
+    items.sort(function (a, b) {
+      return String(b.createdAt || b.date || '').localeCompare(String(a.createdAt || a.date || ''));
+    });
+    store.set('inbox', items.slice(0, 40));
+    return added;
+  }
+
+  function syncFromSheet(quiet) {
+    if (!sheetUrl()) {
+      setSyncState('시트 미연결 · ⚙️ 연결에서 웹앱 URL을 넣어 주세요', 'warn');
+      if (!quiet) openSettings();
+      return Promise.resolve(false);
+    }
+    if (sheet.busy) return sheet.promise || Promise.resolve(false);
+    sheet.busy = true;
+    var btn = el('inbox-sync-btn');
+    if (btn) btn.disabled = true;
+    setSyncState('시트 확인 중…', 'busy');
+    var url = sheetUrl();
+    var sep = url.indexOf('?') === -1 ? '?' : '&';
+    sheet.promise = fetch(url + sep + 't=' + Date.now(), {
+      method: 'GET', redirect: 'follow', cache: 'no-store'
+    }).then(function (r) {
+      return r.text();
+    }).then(function (t) {
+      var j = null;
+      try { j = JSON.parse(t); } catch (e) { /* 아래에서 오류 처리 */ }
+      if (!j) throw new Error('응답이 JSON 이 아닙니다(배포 주소·액세스 확인)');
+      if (j.ok !== true) throw new Error(j.error || '시트 응답 오류');
+      var rows = j.items || [];
+      var added = mergeSheetRows(rows);
+      var d = new Date();
+      sheet.lastAt = U.pad(d.getHours()) + ':' + U.pad(d.getMinutes());
+      sheet.count = rows.length;
+      setSyncState('시트 연결됨 · ' + rows.length + '건' + (added ? ' · 새 지시 ' + added + '건' : '') +
+        ' · 마지막 확인 ' + sheet.lastAt, 'ok');
+      renderInbox();
+      return true;
+    }).catch(function (err) {
+      setSyncState('동기화 실패 — ' + (err && err.message ? err.message : '연결 오류') +
+        ' · 배포 액세스가 ‘모든 사용자’인지 확인해 주세요', 'warn');
+      return false;
+    }).then(function (ok) {
+      sheet.busy = false;
+      if (btn) btn.disabled = false;
+      return ok;
+    });
+    return sheet.promise;
+  }
+
   function initInbox() {
     var target = el('inbox-target');
     if (target) {
@@ -692,19 +897,38 @@
       var input = el('inbox-input');
       var text = (input.value || '').trim();
       if (!text) { input.focus(); return; }
-      var items = inboxItems();
       var d = new Date();
-      items.unshift({
+      var it = {
+        id: newId(),
         target: target ? target.value : '다온',
         text: text.slice(0, 120),
         state: '대기중',
-        date: U.fmtDate(d) + ' ' + U.pad(d.getHours()) + ':' + U.pad(d.getMinutes())
-      });
+        date: U.fmtDate(d) + ' ' + U.pad(d.getHours()) + ':' + U.pad(d.getMinutes()),
+        createdAt: stamp(d),
+        sheet: sheetUrl() ? 'pending' : 'none',
+        sheetStatus: '',
+        result: ''
+      };
+      var items = inboxItems();
+      items.unshift(it);
       store.set('inbox', items.slice(0, 40));
       input.value = '';
       renderInbox();
+      if (sheetUrl()) pushToSheet(it.id);
     });
+
+    var syncBtn = el('inbox-sync-btn');
+    if (syncBtn) syncBtn.addEventListener('click', function () {
+      if (!sheetUrl()) { openSettings(); return; }
+      syncFromSheet(false);
+    });
+    var setupBtn = el('inbox-sync-setup');
+    if (setupBtn) setupBtn.addEventListener('click', openSettings);
+
     renderInbox();
+    updateSyncUi();
+    /* 열 때 한 번 조용히 확인 — 실패해도 화면을 막지 않습니다 */
+    if (sheetUrl()) setTimeout(function () { syncFromSheet(true); }, 1200);
   }
 
   /* ====================================================================== 설정 */
@@ -718,6 +942,7 @@
     el('key-model').value = settings.model || '';
     el('key-value').value = settings.key || '';
     el('gh-repo').value = settings.repo || '';
+    if (el('apps-script-url')) el('apps-script-url').value = settings.appsScriptUrl || '';
     syncMode();
     modal.classList.add('show');
   }
@@ -751,17 +976,23 @@
       settings.model = (el('key-model').value || '').trim();
       settings.key = (el('key-value').value || '').trim();
       settings.repo = (el('gh-repo').value || '').trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+      settings.appsScriptUrl = (el('apps-script-url') ? el('apps-script-url').value || '' : '').trim();
       store.set('settings', settings);
       updateBrainChip();
       modal.classList.remove('show');
+      renderInbox();
+      updateSyncUi();
+      if (settings.appsScriptUrl) syncFromSheet(true);
     });
     var clear = el('settings-clear');
     if (clear) clear.addEventListener('click', function () {
-      if (!confirm('이 브라우저에 저장한 AI 키·Worker URL·저장소 설정을 지웁니다. 계속할까요?')) return;
-      settings = { mode: 'builtin', worker: '', provider: 'gemini', model: '', key: '', repo: 'sk01075577171-ctrl/wellcop' };
+      if (!confirm('이 브라우저에 저장한 AI 키·Worker URL·저장소·시트 웹앱 URL 설정을 지웁니다. 계속할까요?')) return;
+      settings = { mode: 'builtin', worker: '', provider: 'gemini', model: '', key: '', repo: 'sk01075577171-ctrl/wellcop', appsScriptUrl: '' };
       store.set('settings', settings);
       updateBrainChip();
       modal.classList.remove('show');
+      renderInbox();
+      updateSyncUi();
     });
   }
 

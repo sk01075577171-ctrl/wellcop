@@ -500,7 +500,12 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .inbox-item header{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:rgba(246,239,225,.5);margin-bottom:3px}
 .inbox-item .st{padding:1px 6px;border-radius:999px;border:1px solid currentColor}
 .inbox-item .st.대기중{color:#ffd79a}.inbox-item .st.전달완료{color:#8fe3c0}
+.inbox-item .st.시트전송됨{color:#a9d4ff}.inbox-item .st.진행중{color:#ffd79a}.inbox-item .st.완료{color:#8fe3c0}.inbox-item .st.오류{color:#ff9d9d}
 .inbox-item .actions{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+.inbox-item .res{margin-top:5px;padding:5px 7px;border-radius:7px;background:rgba(126,224,184,.08);border:1px solid rgba(126,224,184,.22);font-size:11px;color:#c7ecdc}
+.inbox-sync{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.inbox-sync .sync-state{flex:1;min-width:0;font-size:10.5px;line-height:1.4;color:rgba(246,239,225,.45)}
+.inbox-sync .sync-state.ok{color:#8fe3c0}.inbox-sync .sync-state.warn{color:#ffd79a}.inbox-sync .sync-state.busy{color:#a9d4ff}
 .inbox-form{display:flex;gap:6px;margin-top:8px}
 .inbox-form input{flex:1;min-width:0;padding:7px 9px;border-radius:8px;border:1px solid var(--line-soft);background:rgba(255,255,255,.92);font-size:12px}
 .inbox-form select{width:88px;padding:6px;border-radius:8px;border:1px solid var(--line-soft);background:rgba(255,255,255,.92);font-size:11px}
@@ -998,13 +1003,18 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
         </div>
         <div class="side-card">
           <h4>지시함 <span id="inbox-count" style="color:rgba(246,239,225,.35);font-weight:400"></span></h4>
+          <div class="inbox-sync">
+            <button class="btn small ghost" type="button" id="inbox-sync-btn" title="피클이 처리한 상태·결과를 시트에서 가져옵니다">🔄 시트 동기화</button>
+            <button class="btn small ghost" type="button" id="inbox-sync-setup" title="Apps Script 웹앱 URL 설정">⚙️ 연결</button>
+            <span class="sync-state" id="inbox-sync-state">시트 미연결 · ⚙️ 연결에서 웹앱 URL을 넣어 주세요</span>
+          </div>
           <ul class="inbox-list" id="inbox-list"></ul>
           <form class="inbox-form" id="inbox-form" autocomplete="off">
             <select id="inbox-target" aria-label="담당 봇"></select>
             <input type="text" id="inbox-input" placeholder="지시 내용" maxlength="120" aria-label="지시 내용" />
             <button class="btn small" type="submit">담기</button>
           </form>
-          <p class="voice-note">지시는 이 브라우저에만 저장됩니다. GitHub Issue로 올리려면 ⚙️에서 저장소(owner/repo)를 지정하세요.</p>
+          <p class="voice-note">지시는 이 브라우저에 저장되고, 시트가 연결되면 <b>WELLCOP_봇_업무지시함</b>에 바로 올려집니다. 시트가 없어도 ‘피클 전달용 복사’·GitHub Issue로 그대로 보낼 수 있습니다.</p>
         </div>
       </div>
     </div>
@@ -1531,6 +1541,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <label for="gh-repo">GitHub 저장소 (owner/repo) — 지시를 Issue로 올릴 때</label>
       <input type="text" id="gh-repo" placeholder="예: sk01075577171-ctrl/wellcop" />
       <small>비워 두면 Issue 등록 버튼이 안내만 표시합니다.</small>
+    </div>
+    <div class="field">
+      <label for="apps-script-url">피클 연동 Apps Script 웹앱 URL</label>
+      <input type="url" id="apps-script-url" placeholder="https://script.google.com/macros/s/AKfy…/exec" autocomplete="off" />
+      <small><b>WELLCOP_봇_업무지시함</b> 시트 → 확장 프로그램 → Apps Script 에 <b>apps-script/wellcop_inbox.gs</b>를 붙여넣고 웹앱으로 배포한 주소입니다(액세스: 모든 사용자). 주소는 이 브라우저(localStorage)에만 저장되고 저장소에는 들어가지 않습니다.</small>
     </div>
     <div class="warn">이 현황판은 정적 사이트입니다. 여기서 누르는 것은 화면 안 시뮬레이션이며, 실제 메일·게시·전화는 다온 앱의 확인 절차를 거칩니다.</div>
     <div class="modal-actions">
