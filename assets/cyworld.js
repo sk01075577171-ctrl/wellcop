@@ -428,6 +428,37 @@
       '</button>';
   }
 
+  /* ------------------------------------------------------------ 공무 · 폐기물 처리 순서 */
+  function renderFieldProc() {
+    var box = util.el('field-proc');
+    if (!box || !D.fieldProc) return;
+    var g = D.fieldProc;
+    var labels = { done: '완료', check: '확인 필요', todo: '예정' };
+    var steps = (g.steps || []).map(function (s) {
+      var st = s.state || 'todo';
+      return '<li class="proc-step ' + util.esc(st) + '">' +
+        '<span class="proc-no">' + util.esc(String(s.no)) + '단계</span>' +
+        '<b class="proc-t">' + util.esc(s.title) + '</b>' +
+        '<span class="proc-d">' + util.esc(s.desc) + '</span>' +
+        '<span class="proc-state">' + (labels[st] || '예정') + '</span>' +
+        '</li>';
+    }).join('');
+    box.innerHTML =
+      '<details class="proc-guide" open>' +
+        '<summary>' +
+          '<span class="pg-emoji" aria-hidden="true">♻️</span>' +
+          '<span class="pg-title">' + util.esc(g.title) + '</span>' +
+          '<span class="pg-chip">공무 업무</span>' +
+          '<span class="pg-hint" aria-hidden="true">▾</span>' +
+        '</summary>' +
+        '<div class="proc-body">' +
+          '<p class="proc-lead">' + util.esc(g.sub || '') + '</p>' +
+          '<ol class="proc-steps">' + steps + '</ol>' +
+          (g.note ? '<p class="proc-note">' + util.esc(g.note) + '</p>' : '') +
+        '</div>' +
+      '</details>';
+  }
+
   function renderProjects() {
     var grid = util.el('project-grid');
     if (!grid) return;
@@ -672,6 +703,7 @@
     renderFilterTabs();
     renderStatusFilter();
     initSearch();
+    renderFieldProc();
     renderProjects();
     renderWeek();
     renderAutomations();

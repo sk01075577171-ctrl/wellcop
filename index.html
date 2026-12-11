@@ -321,6 +321,33 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 .tag{font-size:10px;color:rgba(246,239,225,.45)}
 .empty{padding:26px;text-align:center;color:rgba(246,239,225,.45);font-size:13px;border:1px dashed var(--line-soft);border-radius:14px}
 
+/* ---------------------------------------- 공무 업무 · 폐기물 처리 순서 */
+.proc-guide{border:1px solid rgba(217,178,106,.26);border-radius:14px;background:linear-gradient(160deg,rgba(217,178,106,.11),rgba(255,255,255,.02));margin-bottom:14px;overflow:hidden}
+.proc-guide summary{display:flex;align-items:center;gap:9px;padding:12px 14px;cursor:pointer;list-style:none}
+.proc-guide summary::-webkit-details-marker{display:none}
+.proc-guide summary:focus-visible{outline:2px solid var(--gold-soft);outline-offset:-2px}
+.pg-emoji{font-size:15px;line-height:1}
+.pg-title{font-size:13.5px;font-weight:600;color:var(--cream);letter-spacing:.01em}
+.pg-chip{font-size:10.5px;padding:3px 7px;border-radius:6px;border:1px solid rgba(217,178,106,.5);color:var(--gold-soft);white-space:nowrap}
+.pg-hint{margin-left:auto;font-size:12px;color:rgba(246,239,225,.45);transition:transform .18s ease}
+.proc-guide[open] .pg-hint{transform:rotate(180deg)}
+.proc-body{padding:0 14px 14px}
+.proc-lead{margin:0 0 11px;font-size:12px;line-height:1.6;color:rgba(246,239,225,.65)}
+.proc-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.proc-step{position:relative;display:flex;flex-direction:column;gap:5px;padding:10px;border-radius:11px;
+  border:1px solid var(--line-soft);background:rgba(0,0,0,.24)}
+.proc-step.done{border-color:rgba(47,158,126,.45);background:rgba(47,158,126,.09)}
+.proc-step.check{border-color:rgba(217,178,106,.5);background:rgba(217,178,106,.1)}
+.proc-no{font-family:var(--font-display);font-size:11px;letter-spacing:.06em;color:var(--gold-soft)}
+.proc-t{font-size:12.5px;font-weight:600;line-height:1.4;color:var(--cream)}
+.proc-d{font-size:11.5px;line-height:1.5;color:rgba(246,239,225,.62)}
+.proc-state{align-self:flex-start;margin-top:2px;font-size:10px;padding:2px 6px;border-radius:999px;
+  border:1px solid currentColor;color:rgba(246,239,225,.45)}
+.proc-step.done .proc-state{color:#8fe3c0}
+.proc-step.check .proc-state{color:#ffd79a}
+.proc-note{margin:11px 0 0;padding:9px 11px;border-radius:10px;background:rgba(217,178,106,.09);
+  border-left:2px solid var(--gold);font-size:11.5px;line-height:1.6;color:var(--gold-soft)}
+
 /* ------------------------------------------------------------------ week */
 .week-wrap{display:grid;grid-template-columns:1fr 280px;gap:12px}
 .week-wrap > *{min-width:0}
@@ -555,6 +582,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 /* ------------------------------------------------------------------ responsive */
 @media (max-width:1000px){
   .project-grid,.auto-grid{grid-template-columns:repeat(2,1fr)}
+  .proc-steps{grid-template-columns:repeat(3,1fr)}
   .bot-grid{grid-template-columns:repeat(3,1fr)}
   .kpi-grid{grid-template-columns:repeat(3,1fr)}
   .chat-shell{grid-template-columns:1fr}
@@ -584,6 +612,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   .hotspot{white-space:nowrap;font-size:10px;padding:5px 8px}
   .kpi .k-value{font-size:25px}
   .project-grid,.auto-grid{grid-template-columns:1fr}
+  .proc-steps{grid-template-columns:1fr}
+  .pg-title{font-size:12.5px}
   .bot-grid{grid-template-columns:repeat(2,1fr)}
   .week-grid{grid-template-columns:repeat(7,minmax(112px,1fr));overflow-x:auto;padding-bottom:4px}
   .miniroom{aspect-ratio:16/11;min-height:0}
@@ -855,6 +885,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <div class="spacer"></div>
       <span class="chip" id="project-count">0건</span>
     </div>
+    <!-- 공무 업무 · 폐기물 처리 표준 순서 (data.js fieldProc) -->
+    <div id="field-proc"></div>
     <div class="toolbar">
       <div class="tabs" id="filter-tabs" role="tablist" aria-label="카테고리 필터"></div>
       <label class="search">
