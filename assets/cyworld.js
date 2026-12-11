@@ -482,6 +482,75 @@
     });
   }
 
+  /* ------------------------------------------------------------ 2027 전략 카드 (공용) */
+  /* 결과물 보기·프로젝트 상세 모달에서 함께 쓰는 카드 조각.
+     다크 에메랄드 바탕 + 골드 테두리로 다른 화면과 톤을 맞춥니다. */
+  function wgSection(cls, head, inner) {
+    return '<section class="wg-sec ' + cls + '"><h4 class="wg-sec-h">' + head + '</h4>' + inner + '</section>';
+  }
+
+  function wgProposal(pr) {
+    if (!pr) return '';
+    return wgSection('wg-proposal', '💡 구체적 제안 &amp; 방향성',
+      '<p class="wg-title">' + util.esc(pr.title || '') + '</p>' +
+      (pr.direction ? '<p>' + util.esc(pr.direction) + '</p>' : '') +
+      ((pr.actions && pr.actions.length) ? '<ol class="wg-acts">' +
+        pr.actions.map(function (a) { return '<li>' + util.esc(a) + '</li>'; }).join('') + '</ol>' : ''));
+  }
+
+  function wgTrend(tr) {
+    if (!tr) return '';
+    return wgSection('wg-trend', '📈 시장 트렌드 반영',
+      '<p class="wg-title">' + util.esc(tr.title || '') + '</p>' +
+      ((tr.points && tr.points.length) ? '<ul class="wg-pts">' +
+        tr.points.map(function (p) { return '<li>' + util.esc(p) + '</li>'; }).join('') + '</ul>' : ''));
+  }
+
+  function wgMoney(m) {
+    if (!m) return '';
+    var out = '<p class="wg-title">' + util.esc(m.modelName || '') +
+      (m.isBusiness ? ' <span class="wg-chip">사업</span>' : ' <span class="wg-tag">간접</span>') + '</p>';
+    if (m.packages && m.packages.length) {
+      out += '<div class="wg-pkg">' + m.packages.map(function (pk) {
+        return '<div><b>' + util.esc(pk.name || '') + '</b>' +
+          '<span>' + util.esc(pk.price || '') + '</span>' +
+          (pk.desc ? '<small>' + util.esc(pk.desc) + '</small>' : '') + '</div>';
+      }).join('') + '</div>';
+    }
+    if (m.pricing) out += '<p style="margin-top:7px">' + util.esc(m.pricing) + '</p>';
+    if (m.target2027) out += '<div class="wg-target">2027 목표 · ' + util.esc(m.target2027) + '</div>';
+    return wgSection('wg-money', '💰 수익화 기획', out);
+  }
+
+  /* 🤖 버튼 → 09 비서에게 지시 입력창을 채우고 그 자리로 이동합니다. */
+  function instructBot(owner, title, modal) {
+    var input = util.el('chat-input');
+    var target = util.el('inbox-target');
+    if (input) {
+      input.value = '[' + (owner || '다온') + '] ' + title + ' — 이 기획대로 실행 계획을 세우고 첫 액션부터 진행해 줘.';
+    }
+    if (target) {
+      for (var i = 0; i < target.options.length; i++) {
+        if (target.options[i].value === owner) { target.value = owner; break; }
+      }
+    }
+    if (modal) modal.classList.remove('show');
+    var chat = util.el('assistant');
+    if (chat) chat.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (input) setTimeout(function () {
+      try { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+    }, 380);
+  }
+
+  function ctaButton(label, owner, title, modal) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn primary wg-cta';
+    b.textContent = label;
+    b.addEventListener('click', function () { instructBot(owner, title, modal); });
+    return b;
+  }
+
   /* ------------------------------------------------------------------ 상세 */
   function openDetail(id) {
     var p = null;
@@ -495,13 +564,19 @@
       return '<li>' + (t.done ? '✅ ' : '⬜ ') + util.esc(t.t) + '</li>';
     }).join('');
     var people = (p.people || []).join(' · ');
-    util.el('detail-body').innerHTML =
+    var body = util.el('detail-body');
+    body.innerHTML =
       '<p>' + util.esc(p.summary) + '</p>' +
       '<h5>체크리스트</h5><ul>' + tasks + '</ul>' +
       '<h5>다음 할 일</h5><p>' + util.esc(p.next) + '</p>' +
       '<h5>담당</h5><p>' + util.esc(people || '-') + '</p>' +
       '<h5>기간</h5><p>' + util.esc(p.due || '-') + ' · 최근 업데이트 ' + util.esc(p.updated || '-') + '</p>' +
-      '<h5>태그</h5><p>' + util.esc((p.tags || []).join(' · ')) + '</p>';
+      '<h5>태그</h5><p>' + util.esc((p.tags || []).join(' · ')) + '</p>' +
+      wgProposal(p.proposal) + wgMoney(p.monetization);
+    if (p.proposal || p.monetization) {
+      body.appendChild(ctaButton('🤖 이 사업 기획으로 봇에게 지시하기', '다온',
+        (p.proposal && p.proposal.title) || p.title, modal));
+    }
     modal.classList.add('show');
     var close = util.el('detail-close');
     close.focus();
@@ -597,13 +672,23 @@
     var modal = util.el('detail-modal');
     util.el('detail-title').textContent = a.emoji + ' ' + a.name;
     util.el('detail-sub').textContent = a.schedule.label + ' · 담당 ' + a.owner + ' · ' + a.status;
-    util.el('detail-body').innerHTML =
+
+    var outs = (a.outputs || []).map(function (o) {
+      return '<li><span class="wg-chip">' + util.esc(o.label) + '</span><span>' + util.esc(o.detail) + '</span></li>';
+    }).join('');
+    var meta = '<p class="wg-meta">결과물 위치 · ' + util.esc(a.link || '-') +
+      ' · 다음 실행 ' + util.esc(util.relLabel(util.nextRun(a.schedule))) + '</p>';
+
+    var body = util.el('detail-body');
+    body.innerHTML =
       '<p>' + util.esc(a.desc) + '</p>' +
-      '<h5>최근 결과</h5><ul>' + (a.outputs || []).map(function (o) {
-        return '<li><b>' + util.esc(o.label) + '</b> — ' + util.esc(o.detail) + '</li>';
-      }).join('') + '</ul>' +
-      '<h5>결과물 위치</h5><p>' + util.esc(a.link || '-') + '</p>' +
-      '<h5>다음 실행</h5><p>' + util.esc(util.relLabel(util.nextRun(a.schedule))) + '</p>';
+      wgSection('wg-out-sec', '🗂 최근 성과 · 산출물',
+        '<ul class="wg-out">' + outs + '</ul>' + meta) +
+      wgProposal(a.proposal) + wgTrend(a.trend) + wgMoney(a.monetization);
+
+    var planTitle = (a.proposal && a.proposal.title) || a.name;
+    body.appendChild(ctaButton('🤖 이 기획으로 봇에게 지시하기', a.owner, planTitle, modal));
+
     modal.classList.add('show');
   }
 

@@ -1,0 +1,158 @@
+/* ============================================================================
+   WELLCOP LAB · strategy.css  (v2.3.0)
+   - 결과물 보기 · 프로젝트 상세 모달의 전략 카드 (제안 / 트렌드 / 수익화)
+   - 08 미니봇 10종 · 🚀 2027 매출 200%+ 봇 전략기획실 (4대 엔진 · 기간 탭)
+   다크 에메랄드 바탕 + 골드 포인트. 외부 의존 없음.
+   ========================================================================== */
+
+/* ------------------------------------------------ 모달 안 전략 카드 */
+.wg-sec{
+  margin-top:11px;padding:12px 13px;border-radius:13px;
+  background:linear-gradient(165deg,rgba(10,50,39,.96),rgba(4,32,26,.96));
+  border:1px solid rgba(217,178,106,.30);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);
+}
+.wg-sec-h{
+  display:flex;align-items:center;gap:6px;margin:0 0 8px;
+  font-size:11px;letter-spacing:.09em;color:var(--gold-soft,#efd9a7);font-weight:700;
+}
+.wg-sec p{margin:0 0 6px;font-size:12px;line-height:1.62;color:rgba(246,239,225,.82)}
+.wg-sec p:last-child{margin-bottom:0}
+.wg-title{
+  font-size:12.5px;color:#fff;font-weight:700;margin:0 0 6px;line-height:1.45;
+}
+.wg-meta{margin:7px 0 0 !important;font-size:10.5px;color:rgba(246,239,225,.5)}
+
+.wg-out{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.wg-out li{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:start;
+  font-size:11.5px;line-height:1.5;color:rgba(246,239,225,.85)}
+.wg-chip{
+  display:inline-block;padding:2px 7px;border-radius:999px;font-size:9.5px;font-weight:700;
+  color:#20180a;background:linear-gradient(160deg,var(--gold-soft,#efd9a7),var(--gold,#d9b26a));
+  white-space:nowrap;letter-spacing:.01em;
+}
+.wg-tag{
+  display:inline-block;padding:1px 7px;border-radius:999px;font-size:9.5px;font-weight:700;
+  border:1px solid rgba(217,178,106,.5);color:var(--gold-soft,#efd9a7);vertical-align:middle;
+}
+.wg-acts{counter-reset:wg;list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.wg-acts li{
+  counter-increment:wg;position:relative;padding-left:22px;
+  font-size:11.5px;line-height:1.55;color:rgba(246,239,225,.88);
+}
+.wg-acts li::before{
+  content:counter(wg);position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;
+  display:grid;place-items:center;font-size:9px;font-weight:700;color:#04201a;
+  background:linear-gradient(160deg,var(--gold-soft,#efd9a7),var(--gold,#d9b26a));
+}
+.wg-pts{margin:4px 0 0;padding-left:15px;font-size:11.5px;line-height:1.62;color:rgba(246,239,225,.8)}
+.wg-pts li{margin:3px 0}
+.wg-pkg{
+  display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));margin-top:7px;
+}
+.wg-pkg div{
+  padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.10);
+}
+.wg-pkg b{display:block;font-size:10.5px;color:var(--gold-soft,#efd9a7);letter-spacing:.02em}
+.wg-pkg span{display:block;font-size:11.5px;color:#fff;font-weight:700;margin:2px 0 3px;line-height:1.35}
+.wg-pkg small{display:block;font-size:10px;color:rgba(246,239,225,.58);line-height:1.45}
+.wg-target{
+  margin-top:9px;padding:8px 10px;border-radius:10px;font-size:11.5px;line-height:1.5;
+  border:1px dashed rgba(217,178,106,.55);background:rgba(217,178,106,.10);
+  color:var(--gold-soft,#efd9a7);font-weight:600;
+}
+.wg-cta{width:100%;margin-top:12px;justify-content:center}
+
+.hud-body .wg-out{padding-left:0;margin:0}
+.hud-body .wg-acts{padding-left:0;margin:6px 0 0}
+.hud-body .wg-pts{padding-left:15px;margin:4px 0 0}
+.hud-body .wg-sec p{margin:0 0 6px}
+
+/* ------------------------------------------------ 2027 전략기획 패널 */
+.strategy-panel{
+  margin-top:16px;padding:16px 16px 14px;border-radius:16px;
+  background:
+    radial-gradient(130% 130% at 0% 0%,rgba(217,178,106,.18),transparent 58%),
+    linear-gradient(165deg,#0a3227,#04201a);
+  border:1px solid rgba(217,178,106,.32);
+  box-shadow:0 18px 46px rgba(0,0,0,.34);
+}
+.wg-st-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;justify-content:space-between}
+.wg-st-title{font-family:var(--font-display,Georgia,serif);font-size:15.5px;color:var(--gold-soft,#efd9a7);letter-spacing:.03em}
+.wg-st-title span{color:#fff}
+.wg-st-sub{font-size:11.5px;color:rgba(246,239,225,.62);margin-top:4px;line-height:1.5}
+.wg-st-big{font-family:var(--font-display,Georgia,serif);font-size:27px;color:#fff;line-height:1;letter-spacing:.01em}
+.wg-st-big small{display:block;font-family:inherit;font-size:9.5px;letter-spacing:.14em;color:rgba(246,239,225,.5);margin-top:5px}
+.wg-st-note{font-size:11px;color:rgba(246,239,225,.62);line-height:1.55;margin:11px 0 0;max-width:760px}
+.wg-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-top:12px}
+.wg-kpi{padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.wg-kpi b{display:block;font-size:17px;color:var(--gold-soft,#efd9a7);font-family:var(--font-display,Georgia,serif);line-height:1.1}
+.wg-kpi em{display:block;font-style:normal;font-size:10.5px;color:#fff;margin-top:3px}
+.wg-kpi small{display:block;font-size:9.5px;color:rgba(246,239,225,.48);margin-top:2px;line-height:1.4}
+.wg-engines{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:8px;margin-top:12px}
+.wg-engine{
+  padding:10px 11px;border-radius:12px;background:rgba(4,32,26,.72);
+  border:1px solid rgba(217,178,106,.24);
+}
+.wg-engine header{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.wg-engine .en{font-size:11px;color:var(--gold-soft,#efd9a7);font-weight:700;line-height:1.35}
+.wg-engine .share{font-family:var(--font-display,Georgia,serif);font-size:16px;color:#fff;white-space:nowrap}
+.wg-bar{height:5px;border-radius:99px;background:rgba(255,255,255,.10);margin:8px 0 7px;overflow:hidden}
+.wg-bar i{display:block;height:100%;border-radius:99px;
+  background:linear-gradient(90deg,var(--gold,#d9b26a),var(--emerald-400,#2f9e7e))}
+.wg-engine p{margin:0;font-size:10.5px;line-height:1.5;color:rgba(246,239,225,.62)}
+.wg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 10px}
+.wg-tab{
+  padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.04);color:rgba(246,239,225,.82);
+  font-size:11.5px;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s;
+}
+.wg-tab:hover{border-color:var(--gold,#d9b26a);background:rgba(217,178,106,.16)}
+.wg-tab[aria-selected="true"]{
+  background:linear-gradient(160deg,var(--gold-soft,#efd9a7),var(--gold,#d9b26a));
+  color:#20180a;border-color:#f0d9a6;font-weight:700;
+}
+.wg-period-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin:2px 0 8px}
+.wg-period-head b{font-size:12.5px;color:#fff}
+.wg-period-head span{font-size:11px;color:rgba(246,239,225,.58);line-height:1.5}
+.wg-rows{display:grid;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.09)}
+.wg-row{display:grid;grid-template-columns:74px 1fr;gap:9px;padding:9px 11px;background:rgba(255,255,255,.03)}
+.wg-row:nth-child(even){background:rgba(255,255,255,.058)}
+.wg-k{font-size:10.5px;font-weight:700;color:var(--gold-soft,#efd9a7);padding-top:1px;letter-spacing:.02em}
+.wg-row b{display:block;font-size:11.5px;color:#fff;font-weight:600;line-height:1.4}
+.wg-row p{margin:2px 0 0;font-size:11px;line-height:1.5;color:rgba(246,239,225,.68)}
+.wg-matrix{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin-top:11px}
+.wg-matrix div{
+  padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.09);font-size:10.5px;line-height:1.45;color:rgba(246,239,225,.72);
+}
+.wg-matrix b{display:block;font-size:11px;color:var(--gold-soft,#efd9a7);margin-bottom:2px}
+.wg-matrix-head{font-size:11px;color:rgba(246,239,225,.55);margin-top:14px;letter-spacing:.06em}
+.wg-guards{display:grid;gap:5px;margin-top:13px;padding-top:11px;border-top:1px solid rgba(255,255,255,.10)}
+.wg-guards div{font-size:10.5px;color:rgba(246,239,225,.55);line-height:1.5}
+.wg-guards div::before{content:"🔒 ";}
+
+/* 봇 상태 카드 안의 계획 탭 */
+.wg-botplan{margin-top:12px;padding:11px 12px;border-radius:12px;
+  background:rgba(4,32,26,.7);border:1px solid rgba(217,178,106,.24)}
+.wg-botrole{font-size:11.5px;line-height:1.55;color:rgba(246,239,225,.86);margin:0 0 8px}
+.wg-botrole b{color:var(--gold-soft,#efd9a7)}
+.wg-botplan .wg-tabs{margin:8px 0 8px}
+.wg-botplan .wg-tab{padding:5px 10px;font-size:10.5px}
+.wg-botplan .wg-row{grid-template-columns:1fr}
+.wg-botplan .wg-row b{font-size:11px}
+
+@media (max-width:560px){
+  .wg-st-big{font-size:22px}
+  .wg-row{grid-template-columns:60px 1fr}
+  .wg-k{font-size:10px}
+  .strategy-panel{padding:13px 12px}
+}
+
+@media print{
+  .strategy-panel,.wg-sec{background:#fff !important;border-color:#999 !important;box-shadow:none !important}
+  .wg-title,.wg-row b,.wg-engine .share,.wg-kpi b,.wg-engine .en,.wg-k{color:#111 !important}
+  .wg-sec p,.wg-row p,.wg-engine p,.wg-pts li,.wg-acts li{color:#333 !important}
+  .wg-tabs,.wg-guards,.wg-cta{display:none !important}
+}

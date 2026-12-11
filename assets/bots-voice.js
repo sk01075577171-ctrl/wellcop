@@ -92,7 +92,7 @@
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">' +
       '<button class="btn small primary" type="button" id="bot-tell">💬 이 봇에게 지시</button>' +
       '<button class="btn small ghost" type="button" id="bot-focus">🌐 월드에서 보기</button>' +
-      '</div>';
+      '</div>' + planHtml(b);
 
     el('bot-tell').addEventListener('click', function () {
       var input = el('chat-input');
@@ -117,6 +117,103 @@
       }
       dispatch('wellcop:focusbot', { bot: b.id });
     });
+
+    /* 봇 카드 안 계획 탭 — 기간을 바꾸면 카드를 다시 그립니다 */
+    panel.querySelectorAll('[data-botp]').forEach(function (t) {
+      t.addEventListener('click', function () {
+        botPlanPeriod = t.getAttribute('data-botp');
+        showBotCard(b.id);
+      });
+    });
+  }
+
+  /* ====================================================================== 2027 전략기획실 */
+  var SPERIODS = ['daily', 'weekly', 'monthly', 'quarterly', 'yearly'];
+  var PLABEL = {
+    daily: '☀️ 하루', weekly: '📅 한 주', monthly: '🗓️ 월간',
+    quarterly: '🧭 분기', yearly: '🏁 연간'
+  };
+  var strategyPeriod = 'daily';
+  var botPlanPeriod = 'daily';
+
+  function engineCard(e) {
+    var w = Math.max(8, Math.round((e.share / 35) * 100));
+    return '<article class="wg-engine">' +
+      '<header><span class="en">' + esc(e.no + ' ' + e.name) + '</span>' +
+      '<span class="share">' + e.share + '%</span></header>' +
+      '<div class="wg-bar"><i style="width:' + w + '%"></i></div>' +
+      '<p><b style="color:var(--gold-soft);font-weight:700">' + esc(e.metric || '') + '</b>' +
+      ((e.targets && e.targets.length) ? ' · ' + esc(e.targets.join(' · ')) : '') + '</p>' +
+      '</article>';
+  }
+
+  function renderStrategyPanel() {
+    var panel = el('bot-strategy-panel');
+    var S = D.botStrategy2027;
+    if (!panel || !S) return;
+
+    var tabs = SPERIODS.map(function (k) {
+      var p = S.periods[k];
+      if (!p) return '';
+      return '<button class="wg-tab" type="button" role="tab" data-period="' + k + '" aria-selected="' +
+        (k === strategyPeriod) + '">' + esc((p.icon || '') + ' ' + p.label) + '</button>';
+    }).join('');
+
+    var cur = S.periods[strategyPeriod] || S.periods.daily;
+    var rows = (cur.rows || []).map(function (r) {
+      return '<div class="wg-row"><span class="wg-k">' + esc(r.k) + '</span>' +
+        '<div><b>' + esc(r.v) + '</b><p>' + esc(r.d) + '</p></div></div>';
+    }).join('');
+
+    var matrix = '';
+    if (cur.showMatrix) {
+      matrix = '<div class="wg-matrix-head">봇 10종 · 2027 연간 목표</div><div class="wg-matrix">' +
+        D.bots.map(function (b) {
+          var y = (b.plans && b.plans.yearly) || '';
+          return '<div><b>' + esc(b.emoji + ' ' + b.name) + '</b>' + esc(y) + '</div>';
+        }).join('') + '</div>';
+    }
+
+    panel.innerHTML =
+      '<div class="wg-st-head">' +
+        '<div><div class="wg-st-title">🚀 2027 매출 200%+ <span>봇 전략기획실</span></div>' +
+        '<div class="wg-st-sub">' + esc(S.tagline) + '</div></div>' +
+        '<div class="wg-st-big">' + esc(S.target || '200%+') +
+          '<small>' + esc(S.targetNote || '2027년 목표 · 2026년 실적 = 100') + '</small></div>' +
+      '</div>' +
+      '<p class="wg-st-note">' + esc(S.lead) + '</p>' +
+      '<div class="wg-kpis">' + S.kpis.map(function (k) {
+        return '<div class="wg-kpi"><b>' + esc(k.value) + '</b><em>' + esc(k.label) + '</em>' +
+          '<small>' + esc(k.note || '') + '</small></div>';
+      }).join('') + '</div>' +
+      '<div class="wg-engines">' + S.engines.map(engineCard).join('') + '</div>' +
+      '<div class="wg-tabs" role="tablist" aria-label="기간별 계획">' + tabs + '</div>' +
+      '<div class="wg-period-head"><b>' + esc(cur.title) + '</b><span>' + esc(cur.lead || '') + '</span></div>' +
+      '<div class="wg-rows">' + rows + '</div>' + matrix +
+      '<div class="wg-guards">' + (S.guards || []).map(function (g) { return '<div>' + esc(g) + '</div>'; }).join('') + '</div>';
+
+    panel.querySelectorAll('[data-period]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        strategyPeriod = b.getAttribute('data-period');
+        renderStrategyPanel();
+      });
+    });
+  }
+
+  /* 봇 카드 안의 2027 매출 기여 역할 + 일·주·월·분기·연 탭 */
+  function planHtml(b) {
+    if (!b.plans) return '';
+    var tabs = SPERIODS.map(function (k) {
+      return '<button class="wg-tab" type="button" data-botp="' + k + '" aria-selected="' +
+        (k === botPlanPeriod) + '">' + esc(PLABEL[k]) + '</button>';
+    }).join('');
+    var cur = b.plans[botPlanPeriod] || b.plans.daily || '';
+    return '<div class="wg-botplan">' +
+      '<p class="wg-botrole"><b>2027 매출 기여</b> — ' + esc(b.revenueRole || '') + '</p>' +
+      '<div class="wg-tabs" role="tablist" aria-label="봇 계획 기간">' + tabs + '</div>' +
+      '<div class="wg-rows"><div class="wg-row"><div>' +
+        '<b>' + esc(PLABEL[botPlanPeriod]) + ' 계획</b><p>' + esc(cur) + '</p>' +
+      '</div></div></div></div>';
   }
 
   /* ====================================================================== 회의 */
@@ -1000,6 +1097,7 @@
   /* ====================================================================== init */
   function init() {
     renderBots();
+    renderStrategyPanel();
     initMeeting();
     initSpeakToggle();
     initRecognition();
