@@ -540,8 +540,14 @@ main{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:18px
 /* ------------------------------------------------------------------ settings / modal */
 .modal{position:fixed;inset:0;z-index:80;display:none;background:rgba(2,12,9,.72);backdrop-filter:blur(4px);padding:16px;overflow:auto}
 .modal.show{display:grid;place-items:start center}
-.modal-card{width:min(560px,100%);margin:6vh auto;background:linear-gradient(170deg,#0a3227,#06251c);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.modal-card{position:relative;width:min(560px,100%);margin:6vh auto;background:linear-gradient(170deg,#0a3227,#06251c);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .modal-card h3{margin:0 0 4px;font-family:var(--font-display);font-size:17px;letter-spacing:.04em}
+/* 모바일에서 스크롤 없이 바로 닫을 수 있는 상단 닫기 버튼 */
+.modal-x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;font-size:13px;line-height:1;color:var(--cream);
+  border:1px solid var(--line-soft);background:rgba(255,255,255,.06)}
+.modal-x:hover,.modal-x:focus-visible{background:rgba(255,255,255,.14);border-color:var(--line)}
+.modal-x + h3{padding-right:38px}
 .modal-card p.lead{margin:0 0 14px;font-size:12px;color:rgba(246,239,225,.6);line-height:1.5}
 .field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}
 .field label{font-size:11.5px;color:rgba(246,239,225,.7)}
@@ -1539,6 +1545,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 <!-- ============================================================ 설정 모달 -->
 <div class="modal" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
   <div class="modal-card">
+    <button class="modal-x" type="button" data-wc-close aria-label="설정 닫기">✕</button>
     <h3 id="settings-title">⚙️ AI 두뇌 설정</h3>
     <p class="lead">기본은 내장 두뇌(대시보드 데이터로 답변)입니다. 더 똑똑한 답이 필요할 때만 프록시나 개인 키를 연결하세요. <b>키는 이 브라우저(localStorage)에만 저장</b>되고 저장소에는 절대 들어가지 않습니다.</p>
     <div class="radio-row" id="brain-radios">
@@ -1752,6 +1759,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 <!-- ============================================================ 프로젝트 상세 -->
 <div class="modal" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
   <div class="modal-card">
+    <button class="modal-x" type="button" data-wc-close aria-label="상세 닫기">✕</button>
     <h3 id="detail-title">프로젝트</h3>
     <p class="lead" id="detail-sub">–</p>
     <div class="hud-body" id="detail-body"></div>
@@ -1885,6 +1893,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
     restart();
   })();
 </script>
+<script src="./assets/backnav.js"></script>
 <script src="./assets/data.js"></script>
 <script src="./assets/cyworld.js" defer></script>
 <script src="./assets/bots-voice.js" defer></script>
