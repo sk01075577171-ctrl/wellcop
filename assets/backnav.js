@@ -1,5 +1,5 @@
 /* ============================================================================
-   WELLCOP LAB · backnav.js  (v2.2.1)
+   WELLCOP LAB · backnav.js  (v2.2.2)
    ----------------------------------------------------------------------------
    안드로이드·모바일 브라우저와 홈 화면 앱(PWA)에서 '뒤로가기'를 눌렀을 때
    보던 화면이 통째로 닫히거나 빠져나가던 문제를 고칩니다.
@@ -201,7 +201,7 @@
   /* ---------------------------------------------------------------- 공개 API */
   window.WELLCOP = window.WELLCOP || {};
   window.WELLCOP.back = {
-    version: '2.2.1',
+    version: '2.2.2',
     open: openLayer,
     close: function (el) { if (isLayer(el)) hideLayer(el, false); },
     closeTop: function () {

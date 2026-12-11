@@ -233,7 +233,7 @@
        updateViaCache: 'none', 화면 복귀·30분마다 업데이트 확인 */
   var hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
   var RELOAD_GUARD = 'wellcop.reload.guard';
-  var SW_URL = './sw.js?v=2.2.1';
+  var SW_URL = './sw.js?v=2.2.2';
   var swReg = null;
   var lastUpdateCheck = 0;
 
