@@ -559,9 +559,16 @@
       if (g) {
         e.preventDefault();
         var target = $(g.getAttribute('data-goto'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         var hud = $('world-hud');
         if (hud) hud.classList.remove('show');
+        /* 상세 창 안의 이동 버튼이면 창을 닫고 그 자리로 갑니다 (v2.3.3) */
+        var host = g.closest ? g.closest('.modal') : null;
+        if (host && host.id === 'submit-modal') closeDetail();
+        else if (host && host.id === 'submit-new-modal') closeNew();
+        if (target) {
+          if (host) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+          else target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         return;
       }
       var o = t.closest ? t.closest('[data-sb-open]') : null;
