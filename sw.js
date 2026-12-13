@@ -7,11 +7,11 @@
    ============================================================================ */
 'use strict';
 
-var CACHE_NAME = 'wellcop-lab-v2.3.2';
-var APP_VERSION = '2.3.2';
+var CACHE_NAME = 'wellcop-lab-v2.3.3';
+var APP_VERSION = '2.3.3';
 /* BUILD 는 셸 자산이 바뀔 때마다 갱신합니다 — 값이 바뀌면 새 워커가 설치되며
    CORE_ASSETS 를 다시 받아 옵니다(캐시 이름은 버전 그대로). */
-var BUILD = '2026-12-12T14:40';
+var BUILD = '2026-12-13T10:45';
 var CACHE_PREFIX = 'wellcop-lab-';
 var BASE_URL = new URL('./', self.location.href);
 var OFFLINE_URL = new URL('index.html', BASE_URL).href;
@@ -29,6 +29,10 @@ var CORE_ASSETS = [
   './assets/quote-room.css',
   './assets/renewal-room.js',
   './assets/renewal-room.css',
+  './assets/submit-room.js',
+  './assets/submit-room.css',
+  './assets/assoc-room.js',
+  './assets/assoc-room.css',
   './assets/bid-room.js',
   './assets/bid-room.css',
   './assets/rodix-room.js',

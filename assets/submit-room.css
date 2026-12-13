@@ -1,5 +1,5 @@
 /* ============================================================================
-   WELLCOP LAB · 📤 제출 서류 + 홈 요약 띠 (submit-room.css)  v2.3.2
+   WELLCOP LAB · 📤 제출 서류 + 홈 요약 띠 (submit-room.css)  v2.3.3
    카드·배지·D-Day는 갱신 업무(renewal-room.css)의 rn- 서식을 그대로 씁니다.
    여기서는 제출 서류 화면에만 필요한 것과 홈 요약 띠만 더합니다.
    ========================================================================== */
@@ -18,6 +18,14 @@
 #submit .sb-duenote{color:rgba(246,239,225,.42);font-size:10px}
 #submit .sb-next{margin:0 0 9px;font-size:11.5px;line-height:1.5;color:#f0d9a8;
   overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
+/* 협회 설립실로 바로 가는 연결 (v2.3.3) */
+.sb-go{padding:3px 9px;border-radius:999px;border:1px solid rgba(217,178,106,.45);
+  background:rgba(217,178,106,.14);color:var(--gold-soft);font-size:10.5px;white-space:nowrap}
+.sb-go:hover{border-color:var(--gold);background:rgba(217,178,106,.24);color:#fff}
+.sb-go-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.sb-go-row:empty{display:none}
+.sb-go-note{font-size:10.5px;color:rgba(246,239,225,.42)}
 
 /* ---------------------------------------------------------------- 홈 요약 띠 */
 .ops-band{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}

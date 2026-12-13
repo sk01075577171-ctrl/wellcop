@@ -77,6 +77,13 @@
       "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
+      "name": "🏛️ 협회 설립실",
+      "short_name": "협회 설립",
+      "description": "부울경 스마트안전돌봄협회 — 4일 로드맵·서식 8종·교육 과정",
+      "url": "./#assoc",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
       "name": "법인 갱신 관리",
       "short_name": "법인 갱신",
       "description": "인증·자격·계약 갱신 D-Day와 필요 서류",

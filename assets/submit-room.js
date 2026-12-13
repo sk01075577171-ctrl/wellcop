@@ -1,5 +1,5 @@
 /* ============================================================================
-   WELLCOP LAB · 📤 제출 서류 (submit-room.js)  v2.3.2
+   WELLCOP LAB · 📤 제출 서류 (submit-room.js)  v2.3.3
    ----------------------------------------------------------------------------
    '우리가 기관·지자체·조합에 내는 서류'만 모은 표시입니다.
    갱신 업무(🔄)와 섞지 않습니다 — 같은 항목이 양쪽에 겹쳐 보이지 않게 나눕니다.
@@ -52,6 +52,8 @@
       id: 'association-setup',
       title: '부울경 스마트안전돌봄협회 설립 서류',
       to: '발기인·창립총회 (임의단체 · 별도 신고 없음)',
+      go: 'assoc',
+      goLabel: '🏛️ 협회 설립실 열기',
       due: '2026-12-17',
       dueNote: '4일 내 출범 목표',
       status: '준비 중',
@@ -175,6 +177,7 @@
       dueNote: src.dueNote || '', status: state.status[id] || src.status || '준비 중',
       dday: ddayOf(src.due),
       next: src.next || '',
+      go: src.go || '', goLabel: src.goLabel || '',
       note: state.notes[id] !== undefined ? state.notes[id] : (src.note || ''),
       checklist: list, isExtra: isExtra
     };
@@ -307,7 +310,8 @@
         progressBar(it) +
         '<div class="rn-card-foot">' +
           '<span class="rn-count">준비 <b>' + it.doneCount + '</b>/' + it.checklist.length + '</span>' +
-          '<span class="rn-next">' + esc(it.status) + '</span>' +
+          (it.go ? '<button class="sb-go" type="button" data-goto="' + esc(it.go) + '">' + esc(it.goLabel || '자세히') + ' ↗</button>' :
+            '<span class="rn-next">' + esc(it.status) + '</span>') +
         '</div>' +
         '</article>';
     }).join('');
@@ -350,6 +354,33 @@
     var sbItems = sortedItems();
     var sbList = sbItems.slice(0, 3);
 
+    /* 🏛️ 협회 설립실 요약 — assoc-room.js 가 있으면 세 번째 칸으로 붙입니다. */
+    var as = (window.WELLCOP && window.WELLCOP.assoc) ? window.WELLCOP.assoc : null;
+    var asCol = '';
+    if (as) {
+      var ap = as.progress();
+      var ad = as.dday();
+      var adLabel = ad === null ? 'D-?' : (ad > 0 ? 'D-' + ad : (ad === 0 ? 'D-DAY' : 'D+' + Math.abs(ad)));
+      asCol =
+        '<div class="ops-col ops-assoc">' +
+          '<div class="ops-head"><b>🏛️ 협회 설립</b>' +
+            '<span class="ops-badges"><span class="ops-b gold">오늘 결정 3</span>' +
+            '<span class="ops-b blue">서식 ' + ap.forms + '/8</span></span>' +
+            '<button class="ops-go" type="button" data-goto="assoc">전체 열기 ↘</button></div>' +
+          '<ul class="ops-list">' +
+            '<li><span class="rn-dday ' + (ad !== null && ad <= 3 ? 'urgent' : 'ok') + '">' + adLabel + '</span>' +
+              '<span class="ops-t">창립총회 12/17(목) 14:00</span>' +
+              '<span class="ops-s">김해 · 임의단체</span></li>' +
+            '<li><span class="rn-dday ok">준비</span>' +
+              '<span class="ops-t">4일 로드맵 ' + ap.done + '/' + ap.total + '</span>' +
+              '<span class="ops-s">체크 저장</span></li>' +
+            '<li><span class="rn-dday ok">교육</span>' +
+              '<span class="ops-t">스마트 안전돌봄 실무</span>' +
+              '<span class="ops-s">커리큘럼 설계 중</span></li>' +
+          '</ul>' +
+        '</div>';
+    }
+
     band.innerHTML =
       '<div class="ops-col">' +
         '<div class="ops-head"><b>🔄 갱신 업무</b>' +
@@ -372,7 +403,7 @@
             '<span class="ops-t">' + esc(it.title) + '</span>' +
             '<span class="ops-s">' + esc(it.to) + ' · ' + esc(it.status) + '</span></li>';
         }).join('') : '<li class="ops-empty">등록된 제출 서류가 없습니다.</li>') + '</ul>' +
-      '</div>';
+      '</div>' + asCol;
   }
 
   /* ---------------------------------------------------------------- 상세 */
@@ -393,6 +424,13 @@
     $('sb-status-row').innerHTML = '<span class="rn-status-label">상태</span>' + STATUSES.map(function (s) {
       return '<button class="rn-status' + (it.status === s ? ' is-active' : '') + '" type="button" data-sb-status="' + s + '">' + s + '</button>';
     }).join('');
+    var goRow = $('sb-go-row');
+    if (goRow) {
+      goRow.innerHTML = it.go
+        ? '<button class="sb-go" type="button" data-goto="' + esc(it.go) + '">' + esc(it.goLabel || '자세히') + ' ↗</button>' +
+          '<span class="sb-go-note">4일 로드맵·서식 8종·교육 과정은 협회 설립실에서 봅니다</span>'
+        : '';
+    }
     renderChecklist(it);
     $('sb-modal-memo').value = it.note || '';
     modal.classList.add('show');

@@ -667,7 +667,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
 </style>
 <link rel="stylesheet" href="./assets/quote-room.css" />
 <link rel="stylesheet" href="./assets/renewal-room.css" />
-<link rel="stylesheet" href="./assets/submit-room.css?v=2.3.2" />
+<link rel="stylesheet" href="./assets/submit-room.css?v=2.3.3" />
+<link rel="stylesheet" href="./assets/assoc-room.css?v=2.3.3" />
 <link rel="stylesheet" href="./assets/bid-room.css" />
 <link rel="stylesheet" href="./assets/rooms.css" />
 <link rel="stylesheet" href="./assets/strategy.css" />
@@ -693,6 +694,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <span class="chip" id="hdr-dday">마감 <b>D-0</b></span>
       <span class="chip" id="hdr-renewal">🔄 갱신 <b>–</b></span>
       <span class="chip" id="hdr-submit">📤 제출 <b>–</b></span>
+      <span class="chip" id="hdr-assoc">🏛️ 협회 <b>–</b></span>
       <span class="chip" id="hdr-bid">🎯 입찰 <b>–</b></span>
       <span class="chip" id="hdr-weather">☁️ 날씨 확인 중</span>
     </div>
@@ -704,6 +706,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
       <button class="btn small" id="jump-mandala" type="button">🎯 2027 만다라트</button>
       <button class="btn small" id="jump-renewal" type="button">🔄 갱신 업무</button>
       <button class="btn small" id="jump-submit" type="button">📤 제출 서류</button>
+      <button class="btn small" id="jump-assoc" type="button">🏛️ 협회 설립</button>
       <button class="btn small" id="jump-bid" type="button">🎯 입찰 관리</button>
       <button class="btn small" id="jump-rodix" type="button">🧹 RODIX 150</button>
       <button class="btn small" id="jump-ict" type="button">📡 정보통신설비 유지보수</button>
@@ -1559,6 +1562,130 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
     <p class="bd-foot">이 화면에는 상품 라인과 진행 상태만 담았습니다. 가격·원가·마진·계약 조건은 공개 화면에 넣지 않고 원가표(드라이브 03_업무·자료)에서 관리합니다.</p>
   </section>
 
+  <!-- ============================================================ 🏛️ 협회 설립실 -->
+  <section class="section" id="assoc" aria-labelledby="assoc-title">
+    <div class="section-head">
+      <h2 class="section-title" id="assoc-title"><span class="num">17</span>🏛️ 협회 설립실</h2>
+      <p class="section-desc">부울경 스마트안전돌봄협회(BSCA) — 12/13 시작, 4일 뒤 <b>12/17 창립총회</b>로 출범. 임의단체라 신고·허가·법정 비용 없이 규약 의결로 시작하고, 쌓이면 사단법인으로 전환합니다.</p>
+      <div class="spacer"></div>
+      <span class="chip" id="as-dday">창립총회까지 <b>D-4</b></span>
+      <span class="chip" id="as-progress">준비 <b>0/0</b></span>
+      <a class="btn small ghost" href="#submit" data-goto="submit">📤 제출 서류</a>
+      <button class="btn small ghost" id="as-reset" type="button">체크 초기화</button>
+    </div>
+
+    <!-- ---------------------------------------------------------- 개요 -->
+    <div class="as-ident">
+      <div class="as-ident-main">
+        <span class="as-tag">정식 명칭 · 2026-12-13 대표 승인</span>
+        <b class="as-name">부울경 스마트안전돌봄협회</b>
+        <span class="as-line">약칭 <b>부울경안전돌봄협회</b> · 영문 <b>BSCA</b> (Busan·Ulsan·Gyeongnam Smart Safety Care Association)</span>
+        <div class="as-facts">
+          <div><span>출범 방식</span><b>임의단체 협회</b><small>신고·허가 없음 · 법정 설립비용 0원</small></div>
+          <div><span>고유번호증</span><b>무료 발급</b><small>주사무소 관할 세무서 · 접수 후 10일 이내</small></div>
+          <div><span>발기인</span><b>5~7명</b><small>동명대 동창사·협력사 중심</small></div>
+          <div><span>출범 일정</span><b>12/17(목) 14:00</b><small>김해 창립총회 · D-4부터 4일</small></div>
+        </div>
+      </div>
+      <div class="as-ident-side">
+        <h4>단계별 순서 — 하나에 집중하고, 다음은 미룹니다</h4>
+        <ol class="as-steps">
+          <li><b>1단계 · 지금</b><span>실버케어(노인 안전돌봄)에 집중 — 회원 5곳으로도 “경남에서 이 일을 하는 사람들”이라는 정체성이 섭니다.</span></li>
+          <li><b>2단계 · 시기 미정</b><span>정보통신설비 유지보수는 별도 법인으로 따로 진행 — 협회 이름·사업 목록에는 넣지 않습니다.</span></li>
+          <li><b>확장 · 규약 제5조</b><span>총회 재적 <b>2/3 이상 찬성</b>으로 <b>부울경 → 한국 → 글로벌</b> 명칭·사무소·활동 범위를 넓힐 수 있습니다.</span></li>
+        </ol>
+        <p class="as-note">규약 사업 조항(제4조 7호)에 국제 교류·해외 진출·수출 지원·해외 협약을 넣어 두어, 나중에 이름을 넓힐 때 규약을 다시 고치지 않아도 됩니다. 주된 사무소는 경남 김해시(규약 제3조에 기재).</p>
+      </div>
+    </div>
+
+    <!-- ---------------------------------------------------------- 사업 축 -->
+    <h3 class="as-h">협회 사업 축 — <b>관제·출동·설치 + 교육 + 표준화</b></h3>
+    <div class="as-axis">
+      <article class="as-ax">
+        <span class="as-ax-ico" aria-hidden="true">🛡️</span>
+        <h4>관제·출동·설치<small>회원사 연합</small></h4>
+        <p>응급호출·24시간 관제·출동·방문돌봄을 회원사가 함께 수행합니다. 웰캅은 회원 1곳으로 참여해 설치·관제를 맡고, 협회는 표준과 교육·관리를 맡습니다.</p>
+        <span class="as-ax-state">1단계 주력</span>
+      </article>
+      <article class="as-ax">
+        <span class="as-ax-ico" aria-hidden="true">🎓</span>
+        <h4>교육<small>요양보호사부터</small></h4>
+        <p>현장 종사자를 교육해 ‘자격’이 아니라 <b>수료</b>로 시작하고, 지자체·기관이 인정하는 과정으로 키웁니다. 협회가 자기 재원을 만드는 첫 축입니다.</p>
+        <span class="as-ax-state on">커리큘럼 설계 중</span>
+      </article>
+      <article class="as-ax">
+        <span class="as-ax-ico" aria-hidden="true">📐</span>
+        <h4>표준화<small>표준안·체크리스트</small></h4>
+        <p>응급호출·관제·출동 프로토콜, 단말 설치 기준, 개인정보 처리 기준을 만들어 회원사가 같은 방식으로 일하게 합니다. 표준안 v0.9가 1월 산출물입니다.</p>
+        <span class="as-ax-state">1월 v0.9 → v1.0</span>
+      </article>
+    </div>
+
+    <!-- ---------------------------------------------------------- 교육 과정 -->
+    <div class="as-edu">
+      <div class="as-edu-head">
+        <span class="as-edu-badge">첫 과정</span>
+        <h4>「스마트 안전돌봄 실무」 — 요양보호사 대상</h4>
+        <span class="as-edu-state">커리큘럼 설계 중</span>
+      </div>
+      <div class="as-edu-meta">
+        <div><span>대상</span><b>요양보호사 · 방문요양 종사자</b><small>1차 대상 · 이후 센터장·돌봄 관리자로 확대</small></div>
+        <div><span>예상 시간</span><b>3~4시간 · 1일 과정</b><small>설계 초안 — 총회 승인 뒤 확정</small></div>
+        <div><span>운영 방식</span><b>강의 + 단말 실습</b><small>수료 기준 확인 · 수료증 발급</small></div>
+      </div>
+      <ol class="as-edu-subjects">
+        <li><b>긴급호출·관제·출동 체계</b><span>안심벨이 울린 뒤 무슨 일이 일어나는가 — 관제·출동·119 연계</span></li>
+        <li><b>응급 상황 판단과 초기 대응</b><span>안부 확인 순서, 연락 우선순위, 오작동과 실제 응급 구분</span></li>
+        <li><b>단말·센서 사용법</b><span>안심벨·팬틱·비상존 설치와 관리, 오작동을 줄이는 점검</span></li>
+        <li><b>개인정보·기록 관리</b><span>어르신 정보 보관·인계, 기록 남기기와 제3자 제공 금지</span></li>
+        <li><b>실습·평가</b><span>현장 시나리오 실습, 수료 기준 확인</span></li>
+      </ol>
+      <p class="as-edu-doc">📄 교육 커리큘럼 문서 — <b>준비 중</b>
+        <span id="as-edu-doc-slot">세부 과정안이 드라이브에 올라오면 이 자리에 바로 열기 링크를 답니다.</span>
+      </p>
+    </div>
+
+    <!-- ---------------------------------------------------------- 오늘 결정 -->
+    <h3 class="as-h">오늘 바로 결정할 3가지 <span class="as-h-chip">대표님 선택 대기</span></h3>
+    <div class="as-decide">
+      <article class="as-dc">
+        <span class="as-dc-num" aria-hidden="true">①</span>
+        <h4>발기인 5명 확정</h4>
+        <p>동명대 동창사·협력사 중에서 오늘 먼저 전화할 5명. 사무국이 대신 설득할 수 없는 부분입니다.</p>
+        <span class="as-dc-state">선택 대기</span>
+      </article>
+      <article class="as-dc">
+        <span class="as-dc-num" aria-hidden="true">②</span>
+        <h4>창립총회 방식</h4>
+        <p>12/17(목) 14:00 김해 대면 vs 화상. 화상이면 12/15까지 링크와 진행 순서를 확정합니다.</p>
+        <span class="as-dc-state">선택 대기</span>
+      </article>
+      <article class="as-dc">
+        <span class="as-dc-num" aria-hidden="true">③</span>
+        <h4>회비 기준</h4>
+        <p>초안은 가입비 30만 원 · 연회비 30만 원(회원 등급 구분 없이 동일). 총회 승인 사항입니다.</p>
+        <span class="as-dc-state">선택 대기</span>
+      </article>
+    </div>
+
+    <!-- ---------------------------------------------------------- 4일 로드맵 -->
+    <h3 class="as-h">4일 출범 로드맵 <span class="as-h-note">체크는 이 브라우저에 저장됩니다</span></h3>
+    <div class="as-road" id="as-road"></div>
+
+    <!-- ---------------------------------------------------------- 서식 8종 -->
+    <h3 class="as-h">출범 서식 8종 <span class="as-h-note">서식세트 15쪽 · 빈칸만 채우면 그대로 사용</span>
+      <span class="as-h-chip" id="as-form-count" style="border-color:rgba(126,224,184,.45);background:rgba(47,158,126,.18);color:#bff0da">준비 <b>0/8</b></span>
+    </h3>
+    <div class="as-forms" id="as-forms"></div>
+    <div class="as-docs">
+      <a class="btn small" href="https://drive.google.com/file/d/15EJezazfuziq7dZ_6iTwzyNVcy848tXn/view" target="_blank" rel="noopener noreferrer">📄 설립계획서 PDF (12쪽) ↗</a>
+      <a class="btn small ghost" href="https://docs.google.com/document/d/1_qSZCCrdO2gP0E6fPTUrA5iSgCNjKCkn/edit" target="_blank" rel="noopener noreferrer">📝 설립계획서 DOCX ↗</a>
+      <a class="btn small" href="https://drive.google.com/file/d/1sSWcViZuvQjW_0TgPx_MII_bfoikWnZM/view" target="_blank" rel="noopener noreferrer">📄 출범 서식세트 PDF (15쪽) ↗</a>
+      <a class="btn small ghost" href="https://docs.google.com/document/d/1cxxX4kAwgVqfdtMvBLEx9MQ5-RxDDDl1/edit" target="_blank" rel="noopener noreferrer">📝 출범 서식세트 DOCX ↗</a>
+    </div>
+    <p class="as-foot">이 화면에는 협회 이름·일정·서식 목록만 담았습니다. 발기인·회원의 이름과 연락처, 계좌, 사업자번호, 상세 주소는 공개 저장소에 넣지 않고 드라이브 서식에서 관리합니다. 회비 금액은 총회 승인 전 <b>초안</b>입니다. 설립 서류는 <a href="#submit" data-goto="submit">📤 제출 서류</a>의 「부울경 스마트안전돌봄협회 설립 서류」와 같은 건입니다.</p>
+  </section>
+
   <!-- ============================================================ 인쇄용 요약 -->
   <section class="section print-only" aria-label="인쇄 요약">
     <div class="card">
@@ -1652,6 +1779,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
     <h3 id="sb-modal-title">제출 서류</h3>
     <p class="lead" id="sb-modal-meta">–</p>
     <div class="rn-modal-dday" id="sb-modal-dday"></div>
+    <div class="sb-go-row" id="sb-go-row"></div>
     <div class="rn-status-row" id="sb-status-row"></div>
     <h4 class="rn-sub">준비물 체크리스트 <span id="sb-modal-progress"></span></h4>
     <ul class="rn-checklist" id="sb-modal-checklist"></ul>
@@ -1997,13 +2125,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line-soft);padding
   })();
 </script>
 <script src="./assets/backnav.js"></script>
-<script src="./assets/data.js?v=2.3.2&b=1"></script>
-<script src="./assets/cyworld.js?v=2.3.2&b=1" defer></script>
-<script src="./assets/bots-voice.js?v=2.3.2&b=1" defer></script>
-<script src="./assets/book-prompts.js?v=2.3.2" defer></script>
+<script src="./assets/data.js?v=2.3.3&b=1"></script>
+<script src="./assets/cyworld.js?v=2.3.3&b=1" defer></script>
+<script src="./assets/bots-voice.js?v=2.3.3&b=1" defer></script>
+<script src="./assets/book-prompts.js?v=2.3.3" defer></script>
 <script src="./assets/quote-room.js" defer></script>
-<script src="./assets/renewal-room.js?v=2.3.2b" defer></script>
-<script src="./assets/submit-room.js?v=2.3.2c" defer></script>
+<script src="./assets/renewal-room.js?v=2.3.3" defer></script>
+<script src="./assets/submit-room.js?v=2.3.3" defer></script>
+<script src="./assets/assoc-room.js?v=2.3.3" defer></script>
 <script src="./assets/bid-room.js" defer></script>
 <script src="./assets/rodix-room.js" defer></script>
 <script src="./assets/rooms.js" defer></script>
