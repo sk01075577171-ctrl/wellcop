@@ -340,7 +340,12 @@
     var rnItems = rn ? rn.items() : [];
     var rnCount = rn ? rn.counts() : null;
     var rnList = rnItems.filter(function (it) { return it.status !== '완료' && it.dday !== null; })
-      .sort(function (a, b) { return a.dday - b.dday; }).slice(0, 3);
+      .sort(function (a, b) {
+        var aUp = a.dday >= 0 ? 0 : 1;
+        var bUp = b.dday >= 0 ? 0 : 1;
+        if (aUp !== bUp) return aUp - bUp;
+        return aUp === 0 ? a.dday - b.dday : b.dday - a.dday;
+      }).slice(0, 3);
 
     var sbItems = sortedItems();
     var sbList = sbItems.slice(0, 3);
@@ -352,7 +357,7 @@
           '<span class="ops-b red2">D-30 ' + rnCount.urgent + '</span><span class="ops-b yellow">D-60 ' + rnCount.soon + '</span></span>' : '') +
           '<button class="ops-go" type="button" data-goto="renewal">전체 열기 ↘</button></div>' +
         '<ul class="ops-list">' + (rnList.length ? rnList.map(function (it) {
-          return '<li><span class="rn-dday ' + ddayClass(it.dday) + '">' + ddayText(it.dday) + '</span>' +
+          return '<li><span class="rn-dday ' + ddayClass(it.dday) + '">' + (it.dday < 0 ? '만료' : ddayText(it.dday)) + '</span>' +
             '<span class="ops-t">' + esc(it.title) + '</span>' +
             '<span class="ops-s">' + esc(it.cycleLabel ? it.cycleLabel + ' · ' : '') + (it.due ? fmtDate(it.due) : '기한 확인 필요') + '</span></li>';
         }).join('') : '<li class="ops-empty">기한이 잡힌 갱신 업무가 없습니다.</li>') + '</ul>' +
