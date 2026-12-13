@@ -375,8 +375,8 @@
               '<span class="ops-t">4일 로드맵 ' + ap.done + '/' + ap.total + '</span>' +
               '<span class="ops-s">체크 저장</span></li>' +
             '<li><span class="rn-dday ok">교육</span>' +
-              '<span class="ops-t">스마트 안전돌봄 실무</span>' +
-              '<span class="ops-s">커리큘럼 설계 중</span></li>' +
+              '<span class="ops-t">스마트 안전돌봄 실무과정 16시간</span>' +
+              '<span class="ops-s">설계안 완료 · 결정 대기</span></li>' +
           '</ul>' +
         '</div>';
     }
