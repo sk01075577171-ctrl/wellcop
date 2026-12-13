@@ -305,6 +305,9 @@ table.as-fnd{width:100%;min-width:900px;border-collapse:collapse;font-size:11.5p
 .as-pkg-card{position:relative;display:flex;flex-direction:column;min-width:0;
   padding:13px 14px 12px;border-radius:14px;border:1px solid var(--line-soft);
   background:linear-gradient(155deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+.as-pkg-card.wide{grid-column:1/-1;display:block}
+.as-pkg-wide-body{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;margin:2px 0 0}
+.as-pkg-wide-body>div{min-width:0}
 .as-pkg-card.core{border-color:rgba(217,178,106,.4);
   background:linear-gradient(155deg,rgba(217,178,106,.16),rgba(255,255,255,.02))}
 .as-pkg-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
@@ -323,13 +326,13 @@ table.as-fnd{width:100%;min-width:900px;border-collapse:collapse;font-size:11.5p
 .as-pkg-state.wait{border-color:rgba(217,178,106,.45);background:rgba(217,178,106,.14);color:var(--gold-soft)}
 .as-pkg-same{display:block;margin:7px 0 0;padding-top:7px;border-top:1px dashed rgba(255,255,255,.1);
   font-size:10px;line-height:1.45;color:rgba(126,224,184,.8)}
-.as-pkg-why{margin:8px 0 0;padding:8px 9px;border-radius:9px;font-size:10.2px;line-height:1.6;
+.as-pkg-why{margin:0 0 8px;padding:8px 9px;border-radius:9px;font-size:10.2px;line-height:1.6;
   border:1px solid rgba(126,224,184,.24);background:rgba(47,158,126,.1);color:rgba(246,239,225,.62)}
 .as-pkg-limit{margin:8px 0 0;padding:7px 9px;border-radius:9px;font-size:10.2px;line-height:1.55;
   border:1px solid rgba(212,87,95,.26);background:rgba(168,35,47,.14);color:rgba(255,214,217,.72)}
 .as-pkg-limit b{color:#ffcdd1}
 
-.as-pkg-rule{display:grid;grid-template-columns:1.02fr .98fr;gap:10px;margin-top:11px}
+.as-pkg-rule{display:grid;grid-template-columns:1.02fr .98fr;gap:10px;margin-top:11px;align-items:start}
 .as-pkg-box{min-width:0;padding:12px 13px;border-radius:13px;border:1px solid rgba(126,224,184,.28);
   background:rgba(47,158,126,.08)}
 .as-pkg-box.gold{border-color:rgba(217,178,106,.3);background:rgba(217,178,106,.07)}
@@ -359,6 +362,7 @@ table.as-fnd{width:100%;min-width:900px;border-collapse:collapse;font-size:11.5p
 }
 @media (max-width:900px){
   .as-pkg-rule{grid-template-columns:1fr}
+  .as-pkg-wide-body{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   .as-pkg-grid{grid-template-columns:1fr}
