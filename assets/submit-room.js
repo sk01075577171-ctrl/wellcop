@@ -339,7 +339,7 @@
     var rn = (window.WELLCOP && window.WELLCOP.renewal) ? window.WELLCOP.renewal : null;
     var rnItems = rn ? rn.items() : [];
     var rnCount = rn ? rn.counts() : null;
-    var rnList = rnItems.filter(function (it) { return it.status !== '완료' && it.dday !== null; })
+    var rnList = rnItems.filter(function (it) { return it.status !== '완료' && it.dday !== null && it.dday <= 90; })
       .sort(function (a, b) {
         var aUp = a.dday >= 0 ? 0 : 1;
         var bUp = b.dday >= 0 ? 0 : 1;
