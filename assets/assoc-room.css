@@ -81,6 +81,13 @@
   font-size:11px;color:rgba(246,239,225,.52)}
 .as-edu-doc b{color:var(--gold-soft)}
 .as-edu-doc a{color:#bff0da;text-decoration:underline;text-underline-offset:2px}
+.as-edu-doc-wait{color:rgba(246,239,225,.42)}
+.as-edu-doc .as-edu-doc-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.as-edu-doc .btn.small{font-size:11.5px;text-decoration:none;color:var(--cream)}
+.as-edu-doc .btn.small.ghost{color:rgba(246,239,225,.8)}
+.as-edu-law{margin:12px 0 0;padding:7px 10px;border-radius:9px;border:1px solid rgba(217,178,106,.28);
+  background:rgba(217,178,106,.09);font-size:10.5px;line-height:1.55;color:rgba(246,239,225,.66)}
+.as-edu-law b{color:var(--gold-soft)}
 
 /* ---------------------------------------------------------------- 오늘 결정 */
 .as-decide{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -169,6 +176,6 @@
   .as-ident-main,.as-ident-side,.as-ax,.as-edu,.as-dc,.as-day,.as-form{
     border:1px solid #bbb !important;background:#fff !important;box-shadow:none !important}
   .as-name,.as-ax h4,.as-day-title,.as-form-body b,.as-edu-head h4{color:#111 !important}
-  .as-line,.as-ax p,.as-day-tasks label,.as-form-body span,.as-foot{color:#333 !important}
+  .as-line,.as-ax p,.as-day-tasks label,.as-form-body span,.as-foot,.as-edu-doc,.as-edu-law{color:#333 !important}
   .as-road{grid-template-columns:repeat(5,1fr)}
 }
