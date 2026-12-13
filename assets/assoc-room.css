@@ -4,7 +4,7 @@
    다크 에메랄드 + 골드 테마. 카드·배지류는 이 화면 전용(as-)으로 둡니다.
    ========================================================================== */
 
-#assoc{scroll-margin-top:100px}
+#assoc{scroll-margin-top:132px}
 
 .as-h{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:20px 0 10px;
   font-family:var(--font-display);font-size:16.5px;letter-spacing:.01em;color:var(--cream)}
