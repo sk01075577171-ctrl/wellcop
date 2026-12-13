@@ -1,5 +1,5 @@
 /* ============================================================================
-   WELLCOP LAB · 🏛️ 협회 설립실 (assoc-room.css)  v2.3.3
+   WELLCOP LAB · 🏛️ 협회 설립실 (assoc-room.css)  v2.3.5
    부울경 스마트안전돌봄협회(BSCA) — 4일 출범 진행판.
    다크 에메랄드 + 골드 테마. 카드·배지류는 이 화면 전용(as-)으로 둡니다.
    ========================================================================== */
@@ -178,4 +178,114 @@
   .as-name,.as-ax h4,.as-day-title,.as-form-body b,.as-edu-head h4{color:#111 !important}
   .as-line,.as-ax p,.as-day-tasks label,.as-form-body span,.as-foot,.as-edu-doc,.as-edu-law{color:#333 !important}
   .as-road{grid-template-columns:repeat(5,1fr)}
+}
+
+/* ================================================================ v2.3.5
+   핵심 운영 원칙 배너 · 발기인 6인 구성안 표 · 임원/감사 구성 · 회신 요청 문구
+   ================================================================ */
+
+/* ---------------------------------------------------------------- 원칙 배너 */
+.as-pledge{display:grid;grid-template-columns:1fr 1.08fr;gap:14px;margin-top:2px;padding:15px 17px;
+  border-radius:16px;border:1px solid rgba(217,178,106,.34);
+  background:linear-gradient(150deg,rgba(217,178,106,.15),rgba(255,255,255,.016));min-width:0}
+.as-pledge-main{min-width:0}
+.as-pledge-tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:700;
+  letter-spacing:.06em;color:#06251c;background:var(--gold-soft)}
+.as-pledge-main b{display:block;margin:8px 0 3px;font-family:var(--font-display);font-size:19px;
+  letter-spacing:.01em;color:#fff}
+.as-pledge-line{display:block;font-size:12px;line-height:1.55;color:var(--gold-soft)}
+.as-pledge-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
+.as-pledge-list li{padding:7px 9px 7px 11px;border-radius:9px;border-left:2px solid rgba(217,178,106,.5);
+  background:rgba(0,0,0,.18);font-size:11px;line-height:1.5;color:rgba(246,239,225,.64)}
+.as-pledge-list li b{display:block;margin-bottom:1px;font-size:10.5px;letter-spacing:.05em;color:var(--gold-soft)}
+.as-pledge-quote{margin:9px 0 0;font-size:11px;line-height:1.6;font-style:italic;color:rgba(246,239,225,.5)}
+
+/* ---------------------------------------------------------------- 발기인 6인 표 */
+.as-fnd-wrap{margin-top:2px;border:1px solid var(--line-soft);border-radius:14px;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:linear-gradient(168deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+table.as-fnd{width:100%;min-width:900px;border-collapse:collapse;font-size:11.5px;line-height:1.5;
+  color:rgba(246,239,225,.7)}
+.as-fnd thead th{position:sticky;top:0;z-index:1;padding:8px 10px;text-align:left;white-space:nowrap;
+  font-family:var(--font);font-size:10.5px;font-weight:600;letter-spacing:.04em;color:rgba(246,239,225,.55);
+  background:var(--emerald-800);border-bottom:1px solid var(--line-soft)}
+.as-fnd tbody tr{border-bottom:1px solid rgba(255,255,255,.06)}
+.as-fnd tbody tr:last-child{border-bottom:0}
+.as-fnd tbody tr:hover{background:rgba(217,178,106,.05)}
+.as-fnd td{padding:9px 10px;vertical-align:top}
+.as-fnd tr:first-child td{background:rgba(217,178,106,.07)}
+.as-fnd-who b{display:block;font-family:var(--font-display);font-size:13.5px;color:var(--cream);letter-spacing:.01em}
+.as-fnd-who b em{font-style:normal;margin-left:5px;padding:1px 6px;border-radius:999px;font-family:var(--font);
+  font-size:9.5px;font-weight:600;letter-spacing:.03em;color:#06251c;background:var(--gold-soft);vertical-align:2px}
+.as-fnd-who span{display:block;font-size:10.5px;color:rgba(246,239,225,.5)}
+.as-fnd-reg{display:inline-block;padding:1px 7px;border-radius:999px;font-size:10px;white-space:nowrap;
+  border:1px solid rgba(212,87,95,.45);background:rgba(168,35,47,.16);color:#ffcdd1}
+.as-fnd-reg.ok{border-color:rgba(126,224,184,.4);background:rgba(47,158,126,.16);color:#bff0da}
+.as-fnd-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px 3px 0;cursor:pointer;
+  font-size:10.5px;color:rgba(246,239,225,.62);white-space:nowrap}
+.as-fnd-pick input{position:absolute;opacity:0;width:1px;height:1px}
+.as-fnd-pick .as-tick{width:14px;height:14px;font-size:9.5px}
+.as-fnd-pick input:checked+.as-tick{background:var(--emerald-400);border-color:var(--emerald-400);color:#04201a}
+.as-fnd-pick input:checked~span:last-child{color:var(--cream)}
+.as-fnd td.as-fnd-att .as-fnd-pick input:checked+.as-tick{background:var(--gold);border-color:var(--gold);color:#06251c}
+.as-fnd-foot{margin:8px 0 0;font-size:10.5px;line-height:1.6;color:rgba(246,239,225,.45)}
+.as-fnd-foot b{color:var(--gold-soft);font-weight:600}
+
+/* ---------------------------------------------------------------- 임원·감사 구성 */
+.as-org{display:grid;grid-template-columns:1.1fr .9fr;gap:10px}
+.as-org-card{padding:14px 15px;border-radius:14px;border:1px solid var(--line-soft);min-width:0;
+  background:linear-gradient(168deg,rgba(255,255,255,.05),rgba(255,255,255,.012))}
+.as-org-card.audit{border-color:rgba(126,224,184,.3);
+  background:linear-gradient(168deg,rgba(47,158,126,.13),rgba(255,255,255,.012))}
+.as-org-card h4{margin:0 0 9px;font-family:var(--font-display);font-size:13.5px;color:var(--cream);line-height:1.4}
+.as-org-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.as-org-list li{font-size:11px;line-height:1.5;color:rgba(246,239,225,.66);padding-left:9px;position:relative}
+.as-org-list li::before{content:"";position:absolute;left:0;top:7px;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.as-org-list li b{display:block;font-size:10.5px;letter-spacing:.03em;color:var(--gold-soft)}
+.as-org-note{margin:9px 0 0;font-size:10.5px;line-height:1.55;color:rgba(246,239,225,.5)}
+.as-org-note b{color:var(--gold-soft)}
+.as-org-opt{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.as-org-opt li{padding:7px 9px;border-radius:9px;font-size:10.8px;line-height:1.5;color:rgba(246,239,225,.64);
+  border:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.18)}
+.as-org-opt li b{display:block;font-size:10.5px;color:#bff0da}
+.as-org-opt li.reco{border-color:rgba(126,224,184,.45);background:rgba(47,158,126,.16)}
+
+/* ---------------------------------------------------------------- 회신 요청 문구 */
+.as-copy{margin-top:12px;padding:14px 15px 13px;border-radius:16px;border:1px solid rgba(217,178,106,.28);
+  background:linear-gradient(168deg,rgba(217,178,106,.09),rgba(255,255,255,.014))}
+.as-copy-head{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:9px}
+.as-copy-head h4{margin:0;font-family:var(--font-display);font-size:14.5px;color:var(--cream)}
+.as-copy-note{font-size:10.5px;color:rgba(246,239,225,.44)}
+.as-copy-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.as-copy-tabs button{padding:4px 11px;border-radius:999px;cursor:pointer;font-family:var(--font);font-size:11px;
+  border:1px solid rgba(217,178,106,.3);background:rgba(0,0,0,.22);color:rgba(246,239,225,.7)}
+.as-copy-tabs button:hover{border-color:var(--gold);color:var(--cream)}
+.as-copy-tabs button[aria-pressed="true"]{border-color:var(--gold);background:rgba(217,178,106,.24);color:#fff}
+.as-copy-text{display:block;width:100%;box-sizing:border-box;padding:11px 12px;border-radius:11px;
+  border:1px solid rgba(217,178,106,.22);background:rgba(0,0,0,.34);color:rgba(246,239,225,.86);
+  font-family:var(--font);font-size:12px;line-height:1.72;resize:vertical;min-height:190px}
+.as-copy-foot{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}
+.as-copy-state{font-size:10.5px;line-height:1.5;color:rgba(246,239,225,.45)}
+.as-copy-state.ok{color:#bff0da}
+.as-copy-state.warn{color:#ffcdd1}
+
+.as-dc-state.done{border-color:rgba(126,224,184,.5);background:rgba(47,158,126,.18);color:#bff0da}
+
+@media (max-width:1100px){
+  .as-pledge{grid-template-columns:1fr}
+  .as-org{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .as-org-list{grid-template-columns:1fr}
+  .as-copy-text{min-height:230px}
+}
+@media print{
+  .as-pledge,.as-org-card{background:#fff !important;border:1px solid #bbb !important}
+  .as-pledge-main b,.as-org-card h4{color:#111 !important}
+  .as-pledge-line,.as-pledge-quote,.as-pledge-list li,.as-org-list li,.as-org-note,.as-fnd-foot{color:#333 !important}
+  .as-fnd-wrap{border:1px solid #bbb !important;background:#fff !important;overflow:visible}
+  table.as-fnd{min-width:0 !important;color:#222 !important;font-size:9.5px}
+  .as-fnd thead th{background:#eee !important;color:#111 !important;position:static}
+  .as-fnd-who b{color:#111 !important}
+  .as-fnd-reg{border:1px solid #999 !important;color:#333 !important;background:#f4f4f4 !important}
+  .as-copy{display:none !important}
 }

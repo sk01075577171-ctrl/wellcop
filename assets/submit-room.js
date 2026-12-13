@@ -60,7 +60,7 @@
       next: '규약·발기인 명부·창립총회 의사록·가입신청서 초안 완성',
       note: '임의단체 협회라 규약·발기인 명부·창립총회 의사록·가입신청서가 출범 서류의 전부입니다. 정관에 국제 교류·해외 진출 조항을 넣고, 쌓이면 경남도에 사단법인 허가를 냅니다.',
       checklist: [
-        '발기인 5~10명 동의·명부 작성',
+        '발기인 6인 동의·명부 작성',
         '규약(정관) 초안 — 국제 교류·해외 진출 조항 포함',
         '창립총회 의사록',
         '가입신청서',
@@ -364,13 +364,13 @@
       asCol =
         '<div class="ops-col ops-assoc">' +
           '<div class="ops-head"><b>🏛️ 협회 설립</b>' +
-            '<span class="ops-badges"><span class="ops-b gold">오늘 결정 3</span>' +
-            '<span class="ops-b blue">서식 ' + ap.forms + '/8</span></span>' +
+            '<span class="ops-badges"><span class="ops-b gold">발기인 ' + ap.founders + '인</span>' +
+            '<span class="ops-b blue">동의서 ' + ap.consent + '/' + ap.founders + '</span></span>' +
             '<button class="ops-go" type="button" data-goto="assoc">전체 열기 ↘</button></div>' +
           '<ul class="ops-list">' +
             '<li><span class="rn-dday ' + (ad !== null && ad <= 3 ? 'urgent' : 'ok') + '">' + adLabel + '</span>' +
-              '<span class="ops-t">창립총회 12/17(목) 14:00</span>' +
-              '<span class="ops-s">김해 · 임의단체</span></li>' +
+              '<span class="ops-t">창립총회 12/17(목) 14:00~16:00</span>' +
+              '<span class="ops-s">김해 · 발기인 6인</span></li>' +
             '<li><span class="rn-dday ok">준비</span>' +
               '<span class="ops-t">4일 로드맵 ' + ap.done + '/' + ap.total + '</span>' +
               '<span class="ops-s">체크 저장</span></li>' +
