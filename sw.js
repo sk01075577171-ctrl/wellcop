@@ -7,8 +7,8 @@
    ============================================================================ */
 'use strict';
 
-var CACHE_NAME = 'wellcop-lab-v2.3.1';
-var APP_VERSION = '2.3.1';
+var CACHE_NAME = 'wellcop-lab-v2.3.2';
+var APP_VERSION = '2.3.2';
 /* BUILD 는 셸 자산이 바뀔 때마다 갱신합니다 — 값이 바뀌면 새 워커가 설치되며
    CORE_ASSETS 를 다시 받아 옵니다(캐시 이름은 버전 그대로). */
 var BUILD = '2026-12-12T14:40';

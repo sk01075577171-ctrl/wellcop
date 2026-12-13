@@ -1858,7 +1858,7 @@ const U = window.WELLCOP && window.WELLCOP.util;
       plant(3.9, 3.6, g, 0.9);
       tree(-4.6, 3.9, 0.6, g);
       garland(g, 6.4, 3.35, -5.7);
-      addInteractive(g, def, 0, 1.8, -3.6, '법인 갱신 관리 · D-Day');
+      addInteractive(g, def, 0, 1.8, -3.6, '갱신 업무 · D-Day');
     }
 
     /* ---------------------------------------------------------------- 📅 웰캅 공사일정실 */
@@ -2917,8 +2917,9 @@ const U = window.WELLCOP && window.WELLCOP.util;
       if (R) {
         return '<p>' + escHtml(meta.desc) + '</p>' + R.hudHtml();
       }
-      html += '<h5>갱신 항목</h5><p>공동인증서 · 직접생산확인 · 경비업허가 · 임대차계약을 D-Day로 관리합니다.</p>';
-      html += '<div class="hud-links"><a href="#renewal" data-goto="renewal"><span aria-hidden="true">⚖️</span><span>법인 갱신 관리 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
+      html += '<h5>갱신 업무</h5><p>경비업 허가 · 직접생산확인 · 입찰자격 · 도메인을 항목별 D-Day로 관리합니다.</p>';
+      html += '<div class="hud-links"><a href="#renewal" data-goto="renewal"><span aria-hidden="true">🔄</span><span>갱신 업무 열기</span><span class="out" aria-hidden="true">↘</span></a>' +
+        '<a href="#submit" data-goto="submit"><span aria-hidden="true">📤</span><span>제출 서류 열기</span><span class="out" aria-hidden="true">↘</span></a></div>';
       return html;
     }
     if (zoneId === 'gongsa') {
