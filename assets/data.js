@@ -26,9 +26,9 @@
       ],
       assistantMood: '오늘도 대표님 곁에서 환하게 웃으며 함께해요!',
       tagline: '사장님의 시작부터 운영까지, 안심을 잇다.',
-      version: '2.3.5',
+      version: '2.3.6',
       season: '2026 Christmas Edition',
-      updated: '2026-12-13'
+      updated: '2026-12-14'
     },
 
     profile: {

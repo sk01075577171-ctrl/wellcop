@@ -361,11 +361,13 @@
       var ap = as.progress();
       var ad = as.dday();
       var adLabel = ad === null ? 'D-?' : (ad > 0 ? 'D-' + ad : (ad === 0 ? 'D-DAY' : 'D+' + Math.abs(ad)));
+      var pkgN = (as.packageAxes ? as.packageAxes().length : 7);
       asCol =
         '<div class="ops-col ops-assoc">' +
           '<div class="ops-head"><b>🏛️ 협회 설립</b>' +
             '<span class="ops-badges"><span class="ops-b gold">발기인 ' + ap.founders + '인</span>' +
-            '<span class="ops-b blue">동의서 ' + ap.consent + '/' + ap.founders + '</span></span>' +
+            '<span class="ops-b blue">동의서 ' + ap.consent + '/' + ap.founders + '</span>' +
+            '<span class="ops-b">v2.3.6</span></span>' +
             '<button class="ops-go" type="button" data-goto="assoc">전체 열기 ↘</button></div>' +
           '<ul class="ops-list">' +
             '<li><span class="rn-dday ' + (ad !== null && ad <= 3 ? 'urgent' : 'ok') + '">' + adLabel + '</span>' +
@@ -377,6 +379,9 @@
             '<li><span class="rn-dday ok">교육</span>' +
               '<span class="ops-t">스마트 안전돌봄 실무과정 16시간</span>' +
               '<span class="ops-s">설계안 완료 · 결정 대기</span></li>' +
+            '<li><span class="rn-dday ok">상품</span>' +
+              '<span class="ops-t">회원 서비스 표준 패키지 ' + pkgN + '개 축</span>' +
+              '<span class="ops-s">웰캅 상품군 · 회원사 동등 등재</span></li>' +
           '</ul>' +
         '</div>';
     }
