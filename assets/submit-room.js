@@ -380,8 +380,8 @@
               '<span class="ops-t">스마트 안전돌봄 실무과정 16시간</span>' +
               '<span class="ops-s">설계안 완료 · 결정 대기</span></li>' +
             '<li><span class="rn-dday ok">상품</span>' +
-              '<span class="ops-t">회원 서비스 표준 패키지 ' + pkgN + '개 축</span>' +
-              '<span class="ops-s">웰캅 상품군 · 회원사 동등 등재</span></li>' +
+              '<span class="ops-t">표준 패키지 ' + pkgN + '개 축</span>' +
+              '<span class="ops-s">웰캅 상품군 · 동등 등재</span></li>' +
           '</ul>' +
         '</div>';
     }
