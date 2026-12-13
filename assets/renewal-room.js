@@ -301,13 +301,14 @@
   var openId = null;
 
   function load() {
-    var base = { status: {}, checks: {}, notes: {}, extras: [], deleted: [] };
+    var base = { status: {}, prev: {}, checks: {}, notes: {}, extras: [], deleted: [] };
     try {
       var raw = localStorage.getItem(KEY);
       if (!raw) return base;
       var p = JSON.parse(raw) || {};
       return {
         status: p.status || {},
+        prev: p.prev || {},
         checks: p.checks || {},
         notes: p.notes || {},
         extras: Array.isArray(p.extras) ? p.extras : [],
@@ -671,11 +672,17 @@
     renderAll();
   }
 
-  /* 완료 체크 — 카드에서 한 번에 '완료'로 표시하거나 되돌립니다. */
+  /* 완료 체크 — 카드에서 한 번에 '완료'로 표시하고, 다시 누르면 원래 상태로 되돌립니다. */
   function toggleDone(id) {
     var it = findItem(id);
     if (!it) return;
-    state.status[id] = it.status === '완료' ? '점검' : '완료';
+    if (it.status === '완료') {
+      state.status[id] = state.prev[id] || '진행중';
+      delete state.prev[id];
+    } else {
+      state.prev[id] = it.status;
+      state.status[id] = '완료';
+    }
     save();
     renderAll();
     if (openId === id) openDetail(id);
@@ -695,6 +702,7 @@
     }
     delete state.checks[id];
     delete state.status[id];
+    delete state.prev[id];
     delete state.notes[id];
     save();
     closeDetail();
